@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Veil pre-commit guards. Fails the commit on any violation.
+# Source: docs/constraints.md §12.3. Patterns were exercised in a throwaway repo (see the handover note);
+# a guard that never fires is worse than none because it is trusted.
+set -euo pipefail
+
+# --no-renames: a rename shows as delete + add, so a moved protected file cannot slip past guards 1 and 2.
+changed=$(git diff --cached --no-renames --name-only)
+
+# 1. Files agents must never modify. The guard script and its installer are on the list: a change that weakens a guard
+# must not pass the guard it weakens. The owner edits those two on purpose with VEIL_GUARDS_EDIT=1 (the same kind of
+# switch as VEIL_CIRCUIT_BUILD in guard 3); constraints.md has no switch. This works only once the hook is installed
+# (npm run hooks:install, once per clone; CHECKLIST O-11): a clone without the hook runs no guard at all.
+for f in docs/constraints.md scripts/check-guards scripts/install-hooks.mjs; do
+  if echo "$changed" | grep -qx "$f"; then
+    if [ "$f" = docs/constraints.md ]; then
+      echo "BLOCKED: $f is owner-only."; exit 1
+    elif [ "${VEIL_GUARDS_EDIT:-0}" != "1" ]; then
+      echo "BLOCKED: $f is a guard; only the owner edits it (VEIL_GUARDS_EDIT=1)."; exit 1
+    fi
+  fi
+done
+
+# 2. Contract tests may be added, never edited or removed
+# VEIL_OWNER_APPROVED_CONTRACT=1 lets one commit edit (M) a contract test the owner approved, such as adding a resolver
+# name to the documented list (owner decision 2026-12-18). Deleting or replacing one (D, T) stays blocked. Every use is
+# recorded in docs/decisions.md with the commit it covers.
+if [ "${VEIL_OWNER_APPROVED_CONTRACT:-0}" = "1" ]; then
+  if git diff --cached --no-renames --name-status | grep -E '^(D|T)\s+test/contracts/' ; then
+    echo "BLOCKED: contract tests are protected (the owner override allows edits only, never deletion)."; exit 1
+  fi
+  if git diff --cached --no-renames --name-status | grep -E '^M\s+test/contracts/' ; then
+    echo "NOTE: contract test edited under VEIL_OWNER_APPROVED_CONTRACT=1; record it in docs/decisions.md."
+  fi
+elif git diff --cached --no-renames --name-status | grep -E '^(M|D|T)\s+test/contracts/' ; then
+  echo "BLOCKED: contract tests are protected."; exit 1
+fi
+
+# 3. Generated circuit artefacts only via the build script
+if echo "$changed" | grep -q '^circuits/build/' && [ "${VEIL_CIRCUIT_BUILD:-0}" != "1" ]; then
+  echo "BLOCKED: circuits/build is generated. Run npm run build:circuits."; exit 1
+fi
+
+# 4. Secrets
+# Added lines only (so that removing a leaked key can be committed), and this script is excluded so its own
+# patterns do not trip it. Matches are not echoed: the line is the secret.
+# A diff line is "+" plus the file's line, so a file line that starts with "++ " is a diff line that starts with "+++ ". A
+# filter on that text drops it as if it were a file header, and a secret behind two plus signs is never read. The awk
+# below skips only the real header, which runs from "diff --git" to the first hunk ("@@") of each file.
+added=$(git diff --cached -U0 --no-renames --no-color -- . ':(exclude)scripts/check-guards' | awk '/^diff --git /{h=1; next} h && /^@@/{h=0; next} !h && /^\+/{print}')
+# Anthropic: any sk-ant- key (api, usr, admin, oat, sid) of real length, or a named-prefix key even when truncated.
+# Atlassian API token: the ATATT prefix followed by a long base64url run (real tokens are about 190 characters).
+# Also: a JSON web token (Nebius Token Factory keys are one), GitHub tokens, and a *_API_KEY assignment with its value
+# unquoted (.env style) or quoted.
+if echo "$added" | grep -qE '(sk-ant-[A-Za-z0-9_-]{20,}|sk-ant-(api|usr|admin|oat|sid)[0-9]*-[A-Za-z0-9_-]{8,}|ATATT[A-Za-z0-9_=-]{30,}|AIza[0-9A-Za-z_-]{20,}|-----BEGIN ([A-Z]+ )*PRIVATE KEY-----|_API_KEY["'\'']?\s*[=:]\s*["'\''][^"'\'']{12,}|_API_KEY["'\'']?\s*[=:]\s*[A-Za-z0-9_+/=-]{16,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})'; then
+  echo "BLOCKED: possible secret in staged diff (not shown). Inspect it with: git diff --cached"; exit 1
+fi
+if echo "$changed" | grep -E '(^|/)\.env(\..*)?$' | grep -v '\.example$' ; then
+  echo "BLOCKED: env file staged."; exit 1
+fi
+
+# 5. Protected regions (docs are excluded: they quote the markers). Removed lines are read the way guard 4 reads added ones:
+# only the real file header is skipped, so a removed marker on a line that itself starts with "-" is still seen.
+removed=$(git diff --cached -U0 --no-renames --no-color -- . ':(exclude)docs' ':(exclude)scripts/check-guards' | awk '/^diff --git /{h=1; next} h && /^@@/{h=0; next} !h && /^-/{print}')
+if echo "$removed" | grep -E '(>>>|<<<) PROTECTED' ; then
+  echo "BLOCKED: protected region markers changed."; exit 1
+fi
+
+# 6. Tests not skipped (test files only: docs may mention .skip)
+if git diff --cached -U0 --no-renames -- 'test/*.ts' '*.test.ts' | grep -nE '^\+.*\b(it|test|describe|suite)\.(skip|only|skipIf|runIf|todo)\b|^\+.*\bx(it|test|describe)\b'; then
+  echo "BLOCKED: skipped or focused test."; exit 1
+fi
+
+npm run -s check

@@ -1,0 +1,338 @@
+# Veil Forge manifest. The module shapes below were first checked with the offline validator in @forge/cli 14.2.0
+# (spikes/_forge-cli/variants/u04-all-modules). The build machine now runs Forge CLI 16.2.0: `forge lint` and
+# `forge deploy` accepted the manifest through development versions 2.1.0 to 2.9.0, and on 2026-12-18 `forge lint`
+# on this manifest with the six held features merged gave 0 errors, one warning (the wildcard egress) and one approval
+# (a major version upgrade). Anything not yet confirmed on a site is marked `VERIFY` and stays unverified until
+# `forge deploy` and an install have run (CLAUDE.md §5.4).
+# `app.id` is the registered app (`forge register`, 2026-12-17); its id is on the `app:` line below and in docs/handover.md §13.
+
+modules:
+  # Where the counterparty works a ticket: probes, answers, the Inspector. VERIFY U-04: `icon` is required by the schema.
+  jira:issuePanel:
+    - key: veil-issue-panel
+      title: Veil
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: panel
+      resolver:
+        function: resolver-fn
+
+  # Where the data owner drops a file and approves probes; the file is parsed in this iframe and never uploaded.
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: veil-portal-panel
+      title: Veil
+      resource: portal
+      resolver:
+        function: resolver-fn
+
+  # The Veil page: partners, fingerprints, budgets, the witness log. Admin actions are re-checked in the backend.
+  jira:globalPage:
+    - key: veil-page
+      title: Veil
+      layout: blank
+      resource: veil
+      resolver:
+        function: resolver-fn
+
+  # Issue events become witness-log leaves (ids and digests only).
+  trigger:
+    - key: veil-issue-events
+      function: issue-events-fn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+
+  # Hourly: records that it ran and retries every partner's outbox. VERIFY U-04: `hour` is the shortest useful interval.
+  scheduledTrigger:
+    - key: veil-heartbeat
+      function: heartbeat-fn
+      interval: hour
+
+  # The only door for partner sites. The module key `veil-inbound` is what `webTrigger.getUrl` is asked for in
+  # src/store/platform.ts. Dynamic response: the handler computes the status code. VERIFY U-03: v2 URL host pattern.
+  webtrigger:
+    - key: veil-inbound
+      function: inbound-fn
+      urlFormat: v2
+      response:
+        type: dynamic
+
+  # The Rovo agent. It asks typed probes through the same gate as a person; it never sees a file. VERIFY U-09.
+  rovo:agent:
+    - key: veil-agent
+      name: Veil diagnosis agent
+      description: Picks the next typed question to ask a customer's device and
+        explains what the answers rule out.
+      prompt: >-
+        You help a support engineer find the cause of a problem without seeing
+        the customer's file. The file stays on the customer's device. You can
+        only ask small typed questions called probes, and each one is checked by
+        the customer's own gate before any answer leaves. Use the next-probe
+        action to get the next question, and the ask-probe action to send it.
+        Report only what the released answers say, cite each answer by its probe
+        id, and say "undetermined" when the answers do not settle it. Never ask
+        for file contents.
+      conversationStarters:
+        - What should we ask next about this ticket?
+        - What do the answers so far rule out?
+      actions:
+        - veil-next-probe
+        - veil-ask-probe
+
+  # Partner query tools (roadmap P1 item 9). An outside AI agent reaches these through Atlassian's MCP endpoint once a site
+  # admin turns on external exposure for this app in Atlassian Administration. Four tools, each a function in
+  # src/agent/mcp-tools.ts that calls the same code as the issue panel; none reads a file. Preview module, one per app.
+  # VERIFY U-09: key shape, `name` (30 characters at most) and `tools` (action keys) are from the Rovo MCP module reference.
+  rovo:mcp:
+    - key: veil-mcp
+      name: Veil partner query
+      tools:
+        - veil-mcp-check-probe
+        - veil-mcp-send-probe
+        - veil-mcp-list-answers
+        - veil-mcp-verified-dates
+
+  action:
+    - key: veil-next-probe
+      name: Next probe
+      description: Returns the next probe text the planner would ask for a ticket
+        scope, or a diagnosis when none remains.
+      function: next-probe-fn
+      actionVerb: GET
+      inputs:
+        scope:
+          title: Ticket scope
+          type: string
+          required: true
+          description: The data owner's ticket as `ticket:KEY-123`.
+        schema:
+          title: Schema
+          type: string
+          required: false
+          description: The kind of the ticket's file, as a schema id (for example zendesk-tickets/1).
+            Defaults to the standard request-log schema, har/1.
+    - key: veil-ask-probe
+      name: Ask probe
+      description: Sends one typed probe to a partner. The partner's gate decides
+        whether it may be answered.
+      function: ask-probe-fn
+      actionVerb: CREATE
+      inputs:
+        partner:
+          title: Partner
+          type: string
+          required: true
+          description: The partner's organisation id (32 hex characters).
+        scope:
+          title: Ticket scope
+          type: string
+          required: true
+          description: The data owner's ticket as `ticket:KEY-123`.
+        text:
+          title: Probe
+          type: string
+          required: true
+          description: The probe text, from the next-probe action.
+        schema:
+          title: Schema
+          type: string
+          required: false
+          description: The kind of the ticket's file, as a schema id. Give the same value as for the next-probe action.
+
+    # The four actions the `rovo:mcp` module above lists. Descriptions are what an outside agent reads to choose a tool.
+    # VERIFY U-09: the docs say a non-GET verb may be refused for MCP and agent flows ("work in progress"); the send tool
+    # is CREATE because it writes a record and charges a budget, and is not marked GET to look read-only.
+    - key: veil-mcp-check-probe
+      name: Check a probe
+      description: Checks whether a typed probe would be released by the data owner's gate, and its cost in bits.
+        Reads nothing from any file. Use it before sending a probe.
+      function: mcp-check-fn
+      actionVerb: GET
+      inputs:
+        text:
+          title: Probe
+          type: string
+          required: true
+          description: The probe text.
+        schema:
+          title: Schema
+          type: string
+          required: false
+          description: Schema id. Defaults to the standard request-log schema, har/1.
+    - key: veil-mcp-send-probe
+      name: Send a probe
+      description: Sends one typed probe to a paired partner. The partner's gate decides whether it is answered and
+        what it costs against your budget with them. Returns a probe id; list the answers to see the outcome.
+      function: mcp-send-fn
+      actionVerb: CREATE
+      inputs:
+        scope:
+          title: Ticket
+          type: string
+          required: true
+          description: The partner's ticket key, such as ACME-12.
+        text:
+          title: Probe
+          type: string
+          required: true
+          description: The probe text. Check it first with the check tool.
+        partner:
+          title: Partner
+          type: string
+          required: false
+          description: The partner's id (32 hex characters). Optional when exactly one partner is paired.
+        schema:
+          title: Schema
+          type: string
+          required: false
+          description: Schema id. Defaults to har/1.
+    - key: veil-mcp-list-answers
+      name: List answers
+      description: Lists the answers that came back for one ticket, and the probes sent with no answer (waiting,
+        refused, withheld or expired). Answers are typed values such as yes or no, never file content.
+      function: mcp-answers-fn
+      actionVerb: GET
+      inputs:
+        scope:
+          title: Ticket
+          type: string
+          required: true
+          description: The partner's ticket key, such as ACME-12.
+    - key: veil-mcp-verified-dates
+      name: Verified dates
+      description: Lists the verified dates this site holds from partners, as a number of working days per milestone.
+        A verified date is not a delivery guarantee.
+      function: mcp-dates-fn
+      actionVerb: GET
+      inputs:
+        partner:
+          title: Partner
+          type: string
+          required: false
+          description: The partner's id (32 hex characters). Omit to list every partner.
+  # P1 item 5. Verified bounds appear in the Teamwork Graph of the customer's own site, as documents linked to the
+  # customer's own issue. An organisation administrator must press Connect (Atlassian Administration, Connected apps,
+  # Connections); until then nothing is written. No form: Veil's connector has no outside system to sign in to.
+  # VERIFY IN FORGE: `forge lint` and `forge deploy` accept this block (it passed the offline validator in @forge/manifest
+  # 13.11.0). `icons` are the placeholder the issue panel already uses; replace them with Veil's own before submission.
+  graph:connector:
+    - key: veil-graph
+      name: Veil
+      icons:
+        light: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+        dark: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      capabilities:
+        # Objects are visible to everyone in the workspace (principal ATLASSIAN_WORKSPACE); no source ACLs are copied.
+        replicatesPermissions: false
+        # Creates and updates one object per supplier and milestone. Nothing is deleted from the graph by this app.
+        syncFidelity: upsert
+        supportsIncrementalSync: false
+      objectTypes:
+        - atlassian:document
+      datasource:
+        onConnectionChange:
+          function: graph-connection-fn
+
+  function:
+    - key: resolver-fn
+      handler: index.resolverHandler
+    - key: inbound-fn
+      handler: index.inboundHandler
+    - key: issue-events-fn
+      handler: index.issueEventsHandler
+    - key: heartbeat-fn
+      handler: index.heartbeatHandler
+    - key: next-probe-fn
+      handler: index.nextProbeActionHandler
+    - key: ask-probe-fn
+      handler: index.askProbeActionHandler
+    - key: mcp-check-fn
+      handler: index.mcpDraftProbeCheckHandler
+    - key: mcp-send-fn
+      handler: index.mcpSendProbeHandler
+    - key: mcp-answers-fn
+      handler: index.mcpListAnswersHandler
+    - key: mcp-dates-fn
+      handler: index.mcpVerifiedDatesHandler
+    - key: graph-connection-fn
+      handler: index.graphConnectionHandler
+
+resources:
+  - key: panel
+    path: static/panel/build
+  - key: portal
+    path: static/portal/build
+  - key: veil
+    path: static/veil/build
+
+app:
+  id: ari:cloud:ecosystem::app/cbd58da0-36f7-4464-80e6-728b8b903873
+  # P2 Marketplace billing (docs/plans/p2-marketplace-billing.md §7): `app.licensing.enabled: true` is NOT set, on purpose.
+  # Atlassian's docs (read 2026-12-18): after licensing is enabled "you won't be able to install the app from the production
+  # environment until your Marketplace listing is approved" (developer.atlassian.com/platform/marketplace/listing-forge-apps/),
+  # and an app with a licence in its manifest "can't be shared via installation link" (.../forge/distribute-your-apps/). A judge
+  # installs from an install link, so the key waits for the listing. Add it back together with LICENCE_GATING_ENABLED = true;
+  # test/backend/licence.test.ts fails if only one of the two moves. Existing installs become unlicensed until a site admin
+  # subscribes, which is another reason to hold it.
+  # Required with a `rovo:mcp` module (forge lint warning; deploys are blocked without it from 2027-01-05). Manifest
+  # reference "Rovo metadata": tag at most 8 characters, description at most 100, keywords at most 50 characters in all.
+  rovo:
+    tag: veil
+    description: Typed, budgeted questions to a paired partner's logs; gated answers and verified dates
+    keywords:
+      - gated-probes
+      - verified-dates
+      - partners
+  runtime:
+    name: nodejs22.x
+
+permissions:
+  # Minimal scopes, each with its reason. VERIFY U-04: the exact scope names against `forge lint` output.
+  scopes:
+    # Read issue summary, estimates and links for the schedule bound, and `mypermissions` for the admin check.
+    - read:jira-work
+    # Add the one comment that tells the customer a bound arrived. Nothing else is written to Jira.
+    - write:jira-work
+    # NEEDS OWNER APPROVAL (Agent Gate, P2). Read Confluence pages as the signed-in person, in the browser, so a partner's agent
+    # can ask typed questions about them. Nothing is written to Confluence. VERIFY U-04: `requestConfluence` in the frame.
+    - read:page:confluence
+    # Forge key-value storage and the secret store: the ledger, the witness log, partners, the site keys.
+    - storage:app
+    # Teamwork Graph connector: `graph.setObjects` writes one document per verified bound. An organisation administrator
+    # approves the three object scopes at install; Jira installs only. The connector reference lists them together.
+    - write:object:jira
+    # Listed with the write scope in the connector reference; this app does not read the graph.
+    # VERIFY IN FORGE: whether `write:object:jira` alone is accepted, which would drop this scope and the next.
+    - read:object:jira
+    # Listed with the write scope in the connector reference; this app deletes nothing from the graph.
+    - delete:object:jira
+  content:
+    # D-42. The proving engine is WebAssembly and runs in a worker. VERIFY U-01: Forge honours both entries. The CLI
+    # rejects `wasm-unsafe-eval`, so `unsafe-eval` is the narrowest value that validates.
+    scripts:
+      - unsafe-eval
+      - 'blob:'
+    # Seen live on 2026-12-17: the frame's CSP blocked inline styles ("Applying inline style violates ... style-src"),
+    # which Atlaskit components inject. Styles only; scripts stay as above.
+    styles:
+      - unsafe-inline
+  external:
+    fetch:
+      backend:
+        # D-44. Partner sites' web triggers (envelopes and the pairing identity read). VERIFY U-03.
+        - address: '*.webtrigger.atlassian.app'
+        # Optional model providers (D-26). Used only when the owner sets a provider key as a Forge variable; the
+        # request carries a probe pack, typed answers and the ticket text, never file content (I-6).
+        - address: api.anthropic.com
+        - address: api.tokenfactory.nebius.com
+        - address: api.meta.ai
+        # Roadmap §2.2 #10 (public anchoring). The one host of the public RFC 3161 time-stamp service FreeTSA. The hourly heartbeat, and
+        # closing a ticket's exchange, POST to https://freetsa.org/tsr the 59-byte request for one SHA-256 digest of a signed log head
+        # (src/state/anchor.ts, src/store/platform.ts forgeFetchTimestamp); the reply is a signed time stamp of that digest. Nothing
+        # but the digest is sent: no head, size, partner, ticket, name or file content. OWNER APPROVED 2026-12-18. The bare `*` below
+        # already allows every host for the domain lookup; this named line is what the anchoring needs if that one is ever narrowed.
+        # test/backend/anchor-egress.test.ts fails if this line, ANCHOR_EGRESS and ANCHOR_URL disagree. VERIFY: `forge lint` accepts it.
+        - address: freetsa.org
+        # Roadmap §2.2 #8 (domain-bound identity). One GET of https://<domain>/.well-known/veil-identity.json for a domain
+        # an administrator types on the Partners page. A fixed host cannot be named, so this is the bare wildcard. The only
+        # call that uses it is forgeFetchIdentityFile (src/store/platform.ts). VERIFY U-17: `forge lint` accepts a bare `*`.
+        - address: '*'

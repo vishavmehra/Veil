@@ -1,0 +1,111 @@
+{
+  "v": 2,
+  "owner": {
+    "org": "feac97e905b70cb7f3dd988a21371f39",
+    "signKey": "99ff62726063001a113935c21ed80fa1cc30706f6d6fed0e2a897ac78adf20c5",
+    "fingerprint": "41a74134e2cce65f"
+  },
+  "partner": {
+    "org": "3c14de53e22eeb5b473c43869ef41c78",
+    "fingerprint": "24b7d648407818e5"
+  },
+  "scope": "ticket:ACME-142",
+  "entries": [
+    {
+      "n": 0,
+      "ticket": "ACME-142",
+      "fileHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "probeId": "01MA1KNMM0T3ND56WG4DA633T8",
+      "probeText": "from requests where status == 401 return count() in buckets [0, 1, 5, 20]",
+      "decision": {
+        "kind": "release",
+        "costBits": 0
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c878629cd8b4639a7ae5fdda5f9a892e737e04beb8ccafe2157f66144d8ac44a"
+    },
+    {
+      "n": 1,
+      "ticket": "ACME-142",
+      "fileHash": "6c3dfefe941634b24e4bb096fc1ec50cfc398530b32434a5423ebb1a19a5327f",
+      "probeId": "01MA1KNMM0T3ND56WG4DA633T8",
+      "probeText": "from requests where status == 401 return count() in buckets [0, 1, 5, 20]",
+      "decision": {
+        "kind": "release",
+        "costBits": 0
+      },
+      "answer": 2,
+      "prevHash": "c878629cd8b4639a7ae5fdda5f9a892e737e04beb8ccafe2157f66144d8ac44a",
+      "hash": "104e21068ca697964c76686eb87a832234e7f6a0b8be58fde81015f12fdf25fd"
+    },
+    {
+      "n": 2,
+      "ticket": "ACME-142",
+      "fileHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "probeId": "01MA1KNMM0MBNR2TW84WK4ZKTK",
+      "probeText": "from requests where status == 503 return exists() as bool",
+      "decision": {
+        "kind": "release",
+        "costBits": 0
+      },
+      "prevHash": "104e21068ca697964c76686eb87a832234e7f6a0b8be58fde81015f12fdf25fd",
+      "hash": "03ba066a786ca41b154ce8b9c177698dbd068e08a1478eb7840a1de2d1c2c503"
+    },
+    {
+      "n": 3,
+      "ticket": "ACME-142",
+      "fileHash": "6c3dfefe941634b24e4bb096fc1ec50cfc398530b32434a5423ebb1a19a5327f",
+      "probeId": "01MA1KNMM0MBNR2TW84WK4ZKTK",
+      "probeText": "from requests where status == 503 return exists() as bool",
+      "decision": {
+        "kind": "release",
+        "costBits": 0
+      },
+      "answer": true,
+      "prevHash": "03ba066a786ca41b154ce8b9c177698dbd068e08a1478eb7840a1de2d1c2c503",
+      "hash": "6772a66d63a356ed6927b18668e1fc9b132445b589866d27c85b3235c8e4d22d"
+    },
+    {
+      "n": 4,
+      "ticket": "ACME-142",
+      "fileHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "probeId": "01MA1KNMM02J5H8B5RGGAGR03T",
+      "probeText": "from requests return same(first.header(\"x-user-id\"), last.header(\"x-user-id\")) as bool",
+      "decision": {
+        "kind": "refuse",
+        "rule": "sealed-dependency",
+        "detail": "the result depends on a Sealed field"
+      },
+      "prevHash": "6772a66d63a356ed6927b18668e1fc9b132445b589866d27c85b3235c8e4d22d",
+      "hash": "80a722f25bdd21ec5fcf65db10ee3d66aa8b01d3513e37624e91b0e099e417e0"
+    }
+  ],
+  "count": 5,
+  "finalHash": "80a722f25bdd21ec5fcf65db10ee3d66aa8b01d3513e37624e91b0e099e417e0",
+  "at": "2026-12-17T09:00:00.000Z",
+  "closed": {
+    "leaf": {
+      "type": "transcript.closed",
+      "subject": "ticket:ACME-142",
+      "actorHash": "17987561457128184337001819608680824923934813562350418494467188273739508501819",
+      "sourceAt": 1797498000000,
+      "sourceId": "close:ticket:ACME-142:5:80a722f25bdd21ec",
+      "digest": "287323467606380451496614570622635775823533838418156943862525496112982524547",
+      "seq": 0,
+      "salt": "1459e07c8bdb53bb54879addd137a723"
+    },
+    "inclusion": {
+      "seq": 0,
+      "size": 1,
+      "path": []
+    },
+    "head": {
+      "org": "feac97e905b70cb7f3dd988a21371f39",
+      "size": 1,
+      "root": "7254590361757398615032317499644521087779076152662469765173044899460465341023",
+      "at": "2026-12-17T09:00:00.000Z",
+      "sig": "7c3366d0f4a88fca3ac643f47cda02e24f55648e89da6d02d0b1d08c70b5d7423844e06945ac37db6454b9d68dae290f5aa7e5a3ba4d9d28e4ea48cc811bed00"
+    }
+  },
+  "sig": "7c5236dba7ae141496f517632f2e9cdbe0017ee05be8c9ce5eedad58fcc3bb830e169cf27d1d7cbc887864593f29d24350a9b1a3dfae1d8d9798f15358481401"
+}

@@ -1,0 +1,15 @@
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 14.2.0 to 16.2.0.
+
+
+Error: Not logged in. If a local keychain is available, run forge login, otherwise set environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Error: Not logged in. If a local keychain is available, run forge login, otherwise set environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+    at CredentialStoreImpl.getCredentials (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\node_modules\@forge\cli-shared\out\auth\personal\credential-store.js:159:15)
+    at async DefaultEnvironmentController.run (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\controller\default-environment-controller.js:38:29)
+    at async D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\command.js:512:48
+    at async Command.checkPreconditions (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\command.js:345:27)
+    at async Command.actionProcessor (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\command.js:295:49)
+    at async Command.parseAsync (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\node_modules\commander\lib\command.js:1122:5)
+    at async Command.parse (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\command.js:198:13)
+    at async main (D:\Development\AI ML\Veil\spikes\_forge-cli\node_modules\@forge\cli\out\command-line\index.js:130:5)

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser enforces "no network": nothing may connect, load an image, frame, worker or plugin. Scripts and styles
+         are this folder's own files, and WebAssembly may compile (snarkjs's curve code needs it). The same page opens from
+         disk and from a static host. test/verifier/offline.test.ts checks these lines. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Veil</title>
+    <link rel="stylesheet" href="verifier.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Classic scripts, not modules: a module script is refused when a page is opened from disk. -->
+    <script src="snarkjs.min.js"></script>
+    <script src="verifier.js"></script>
+  </body>
+</html>

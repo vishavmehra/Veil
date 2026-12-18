@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "jsx": "react-jsx", "lib": ["ES2023", "DOM", "DOM.Iterable"] },
+  "include": ["packages/*/src/**/*.ts", "src/**/*.ts", "test/**/*.ts", "vitest.config.ts", "vitest.circuits.config.ts", "types/**/*.d.ts", "static/**/*.ts", "static/**/*.tsx", "verifier/**/*.ts"],
+  "exclude": ["static/*/build"]
+}

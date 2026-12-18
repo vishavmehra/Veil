@@ -1,0 +1,89 @@
+{
+  "16": {
+    "maxTasks": 16,
+    "maxEdges": 32,
+    "nonLinearConstraints": 9508,
+    "linearConstraints": 0,
+    "wires": 9395,
+    "r1csConstraints": 9508,
+    "domainSize": 16384,
+    "compileMs": 11475,
+    "setupMs": {
+      "newZKey": 46505,
+      "contribute": 2141
+    },
+    "sizesMB": {
+      "wasm": 4.1,
+      "zkey": 11.36,
+      "r1cs": 6.98
+    },
+    "nodeProveMs": [
+      1673,
+      1518,
+      2750
+    ],
+    "nodeVerifyMs": [
+      17,
+      13,
+      19
+    ]
+  },
+  "32": {
+    "maxTasks": 32,
+    "maxEdges": 64,
+    "nonLinearConstraints": 24104,
+    "linearConstraints": 0,
+    "wires": 23879,
+    "r1csConstraints": 24104,
+    "domainSize": 32768,
+    "compileMs": 11282,
+    "setupMs": {
+      "newZKey": 48997,
+      "contribute": 3955
+    },
+    "sizesMB": {
+      "wasm": 4.15,
+      "zkey": 25.51,
+      "r1cs": 15.24
+    },
+    "nodeProveMs": [
+      3928,
+      2727,
+      3468
+    ],
+    "nodeVerifyMs": [
+      16,
+      18,
+      15
+    ]
+  },
+  "64": {
+    "maxTasks": 64,
+    "maxEdges": 128,
+    "nonLinearConstraints": 68092,
+    "linearConstraints": 0,
+    "wires": 67643,
+    "r1csConstraints": 68092,
+    "domainSize": 131072,
+    "compileMs": 19809,
+    "setupMs": {
+      "newZKey": 82905,
+      "contribute": 15473
+    },
+    "sizesMB": {
+      "wasm": 4.33,
+      "zkey": 65.58,
+      "r1cs": 34.96
+    },
+    "nodeProveMs": [
+      6541,
+      4400,
+      6894
+    ],
+    "nodeVerifyMs": [
+      12,
+      8,
+      13
+    ]
+  }
+}

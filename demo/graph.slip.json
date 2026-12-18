@@ -1,0 +1,6 @@
+{
+  "id": "dm.graph.slip",
+  "note": "The one extra task the slip control adds (content.md 3.4). It blocks 'fix', so the longest path grows from 9 to 11 working days and the smallest ladder step moves from 10 to 14.",
+  "task": { "id": "migration", "summary": "Database migration", "hours": 24 },
+  "blocks": ["fix"]
+}

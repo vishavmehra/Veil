@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>U-02 Groth16 proving bench</title>
+<script src="/node_modules/snarkjs/build/snarkjs.min.js"></script>
+<script>
+  const urls = (n) => ({
+    wasm: `/build/schedule_${n}_js/schedule_${n}.wasm`,
+    zkey: `/build/schedule_${n}.zkey`,
+    input: `/build/input_${n}.json`,
+    vkey: `/build/schedule_${n}_vkey.json`,
+  });
+
+  async function fetchTimed(url) {
+    const t = performance.now();
+    const bytes = (await (await fetch(url, { cache: 'no-store' })).arrayBuffer()).byteLength;
+    return { ms: Math.round(performance.now() - t), bytes };
+  }
+
+  function proveInWorker(input, u, singleThread) {
+    return new Promise((resolve, reject) => {
+      const w = new Worker('/web/worker.js');
+      w.onmessage = (e) => { w.terminate(); e.data.error ? reject(new Error(e.data.error)) : resolve(e.data); };
+      w.onerror = (e) => { w.terminate(); reject(new Error(e.message)); };
+      w.postMessage({ input, wasm: u.wasm, zkey: u.zkey, singleThread });
+    });
+  }
+
+  // One measurement on a fresh page. mode: 'worker' | 'main' | 'worker-1t'.
+  // 'worker-1t' forces snarkjs to one thread: the fallback if blob: workers are blocked by CSP.
+  // proveMs is fullProve(input, wasmUrl, zkeyUrl) as the caller sees it; for 'worker'
+  // it includes starting the worker and loading snarkjs into it.
+  window.bench = async (n, mode) => {
+    const u = urls(n);
+    const input = await (await fetch(u.input)).json();
+    const vkey = await (await fetch(u.vkey)).json();
+    const zkeyFetch = await fetchTimed(u.zkey);
+    const wasmFetch = await fetchTimed(u.wasm);
+
+    const t0 = performance.now();
+    const r = mode === 'main' ? await snarkjs.groth16.fullProve(input, u.wasm, u.zkey) : await proveInWorker(input, u, mode === 'worker-1t');
+    const proveMs = performance.now() - t0;
+
+    const t1 = performance.now();
+    const ok = await snarkjs.groth16.verify(vkey, r.publicSignals, r.proof);
+    const verifyFirstMs = performance.now() - t1;
+    const t2 = performance.now();
+    await snarkjs.groth16.verify(vkey, r.publicSignals, r.proof);
+    const verifyWarmMs = performance.now() - t2;
+
+    return {
+      n, mode, ok,
+      proveMs: Math.round(proveMs),
+      workerInnerMs: r.innerMs ? Math.round(r.innerMs) : null,
+      verifyFirstMs: Math.round(verifyFirstMs),
+      verifyWarmMs: Math.round(verifyWarmMs),
+      zkeyFetch, wasmFetch,
+      hardwareConcurrency: navigator.hardwareConcurrency,
+    };
+  };
+</script>

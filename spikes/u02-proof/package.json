@@ -1,0 +1,12 @@
+{
+  "name": "veil-spike-u02-proof",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway spike: Groth16 proving time in the browser for the schedule-bound circuit (U-02)",
+  "dependencies": {
+    "circomlib": "2.0.5",
+    "playwright-core": "1.66.0",
+    "poseidon-lite": "0.3.0",
+    "snarkjs": "0.8.0"
+  }
+}

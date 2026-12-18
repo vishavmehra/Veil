@@ -1,0 +1,4475 @@
+{
+ "meta": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 8889,
+  "seconds": 296.3,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "flags": {
+   "TWO_SITES": true,
+   "S08": true,
+   "S13": true,
+   "S15": true,
+   "S18": true,
+   "S19": true,
+   "ANCHOR": true,
+   "NET": true
+  },
+  "allConditionals": true,
+  "noConditionals": false
+ },
+ "shots": [
+  {
+   "id": "cold1",
+   "kind": "motion",
+   "comp": "ColdAsk",
+   "pre": 0.4,
+   "post": 0.2,
+   "music": "cold",
+   "chips": [],
+   "from": 0,
+   "to": 170
+  },
+  {
+   "id": "cold2",
+   "kind": "motion",
+   "comp": "ColdLog",
+   "pre": 0.2,
+   "post": 0.3,
+   "music": "cold",
+   "chips": [],
+   "from": 170,
+   "to": 454
+  },
+  {
+   "id": "cold3",
+   "kind": "motion",
+   "comp": "ColdCross",
+   "pre": 0.2,
+   "post": 0.2,
+   "music": "cold",
+   "chips": [],
+   "from": 454,
+   "to": 695
+  },
+  {
+   "id": "title",
+   "kind": "motion",
+   "comp": "Title",
+   "pre": 0.5,
+   "post": 0.6,
+   "min": 5,
+   "music": "intro",
+   "hit": "title",
+   "under": "S02",
+   "chips": [],
+   "from": 695,
+   "to": 948
+  },
+  {
+   "id": "cast",
+   "kind": "motion",
+   "comp": "Cast",
+   "pre": 0.4,
+   "post": 0.5,
+   "music": "intro",
+   "chips": [
+    "Fictional companies, real Atlassian sites"
+   ],
+   "from": 948,
+   "to": 1305
+  },
+  {
+   "id": "S02",
+   "kind": "live",
+   "slot": "S02",
+   "pre": 0.6,
+   "post": 0.9,
+   "music": "main",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Jira Service Management · Harbor's own service desk · Veil panel"
+   },
+   "chips": [
+    "Sample trace file, generated for the demo"
+   ],
+   "overlay": "Net",
+   "from": 1305,
+   "to": 1550,
+   "slotInfo": {
+    "slot": "S02",
+    "captured": false,
+    "file": "captures/S02.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "insert",
+   "comp": "Labels",
+   "pre": 0.3,
+   "post": 0.4,
+   "music": "main",
+   "chips": [],
+   "from": 1550,
+   "to": 1812
+  },
+  {
+   "id": "S03",
+   "kind": "live",
+   "slot": "S03",
+   "pre": 0.5,
+   "post": 0.9,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Jira · issue panel · Diagnose"
+   },
+   "chips": [],
+   "from": 1812,
+   "to": 2143,
+   "slotInfo": {
+    "slot": "S03",
+    "captured": false,
+    "file": "captures/S03.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "I2",
+   "kind": "insert",
+   "comp": "Gate",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "main",
+   "chips": [],
+   "from": 2143,
+   "to": 2517
+  },
+  {
+   "id": "S04",
+   "kind": "split",
+   "left": "S04L",
+   "right": "S04R",
+   "pre": 0.4,
+   "post": 0.8,
+   "music": "main",
+   "labels": [
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "questions arrive"
+    },
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "answers arrive"
+    }
+   ],
+   "chips": [
+    "Waits shortened"
+   ],
+   "from": 2517,
+   "to": 2762,
+   "leftInfo": {
+    "slot": "S04L",
+    "captured": false,
+    "file": "captures/S04L.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   },
+   "rightInfo": {
+    "slot": "S04R",
+    "captured": false,
+    "file": "captures/S04R.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S05",
+   "kind": "live",
+   "slot": "S05",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Jira · issue panel · diagnosis"
+   },
+   "chips": [],
+   "from": 2762,
+   "to": 2992,
+   "slotInfo": {
+    "slot": "S05",
+    "captured": false,
+    "file": "captures/S05.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "live",
+   "slot": "S06",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "tense",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "two questions meant to be refused"
+   },
+   "chips": [
+    "Typing trimmed"
+   ],
+   "from": 2992,
+   "to": 3372,
+   "slotInfo": {
+    "slot": "S06",
+    "captured": false,
+    "file": "captures/S06.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "split",
+   "left": "S07L",
+   "right": "S07R",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "labels": [
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "budget meter"
+    },
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "Priya asks about a Secret value"
+    }
+   ],
+   "chips": [
+    "Typing trimmed"
+   ],
+   "from": 3372,
+   "to": 3728,
+   "leftInfo": {
+    "slot": "S07L",
+    "captured": false,
+    "file": "captures/S07L.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   },
+   "rightInfo": {
+    "slot": "S07R",
+    "captured": false,
+    "file": "captures/S07R.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "I3",
+   "kind": "insert",
+   "comp": "Ledger",
+   "pre": 0.2,
+   "post": 0.6,
+   "music": "main",
+   "chips": [],
+   "from": 3728,
+   "to": 3966
+  },
+  {
+   "id": "I4",
+   "kind": "insert",
+   "comp": "Model",
+   "pre": 0.2,
+   "post": 0.5,
+   "music": "main",
+   "chips": [],
+   "from": 3966,
+   "to": 4198
+  },
+  {
+   "id": "S08",
+   "kind": "live",
+   "slot": "S08",
+   "pre": 0.3,
+   "post": 1.6,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Rovo chat · Veil diagnosis agent"
+   },
+   "pair": "R1",
+   "chips": [
+    "Reply trimmed"
+   ],
+   "from": 4198,
+   "to": 4434,
+   "slotInfo": {
+    "slot": "S08",
+    "captured": false,
+    "file": "captures/S08.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S18",
+   "kind": "live",
+   "slot": "S18",
+   "pair": "M1",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · an outside AI agent",
+    "where": "Atlassian MCP server · Veil partner query tools"
+   },
+   "chips": [
+    "Client window cropped"
+   ],
+   "from": 4434,
+   "to": 4686,
+   "slotInfo": {
+    "slot": "S18",
+    "captured": false,
+    "file": "captures/S18.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "num": "II",
+   "title": "The date",
+   "min": 1.7,
+   "music": "quiet",
+   "chips": [],
+   "from": 4686,
+   "to": 4737
+  },
+  {
+   "id": "S09",
+   "kind": "live",
+   "slot": "S09",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "quiet",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Veil · ask for a verified date"
+   },
+   "chips": [],
+   "from": 4737,
+   "to": 4969,
+   "slotInfo": {
+    "slot": "S09",
+    "captured": false,
+    "file": "captures/S09.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "live",
+   "slot": "S10",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "build",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · supplier",
+    "where": "Veil · prepare and send, in this browser"
+   },
+   "chips": [
+    "Proving sped up"
+   ],
+   "from": 4969,
+   "to": 5287,
+   "slotInfo": {
+    "slot": "S10",
+    "captured": false,
+    "file": "captures/S10.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "I5",
+   "kind": "insert",
+   "comp": "Proof",
+   "pre": 0.2,
+   "post": 0.5,
+   "music": "build",
+   "hit": "proof",
+   "chips": [],
+   "from": 5287,
+   "to": 5646
+  },
+  {
+   "id": "S11",
+   "kind": "live",
+   "slot": "S11",
+   "pre": 0.3,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "the verified date, then its Jira comment on the request"
+   },
+   "chips": [],
+   "from": 5646,
+   "to": 6012,
+   "slotInfo": {
+    "slot": "S11",
+    "captured": false,
+    "file": "captures/S11.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S19",
+   "kind": "live",
+   "slot": "S19",
+   "pair": "G1",
+   "pre": 0.3,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Teamwork Graph · the verified date as an object"
+   },
+   "chips": [],
+   "from": 6012,
+   "to": 6211,
+   "slotInfo": {
+    "slot": "S19",
+    "captured": false,
+    "file": "captures/S19.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S13",
+   "kind": "split",
+   "left": "S13L",
+   "right": "S13R",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "tense",
+   "labels": [
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "a blocking task in Jira, then the re-prove"
+    },
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "the new step arrives"
+    }
+   ],
+   "chips": [
+    "Next day, after the daily check",
+    "Jira typing trimmed",
+    "Proving sped up"
+   ],
+   "pair": "D1",
+   "from": 6211,
+   "to": 6516,
+   "leftInfo": {
+    "slot": "S13L",
+    "captured": false,
+    "file": "captures/S13L.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   },
+   "rightInfo": {
+    "slot": "S13R",
+    "captured": false,
+    "file": "captures/S13R.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "I6",
+   "kind": "insert",
+   "comp": "Log",
+   "pre": 0.2,
+   "post": 0.6,
+   "music": "resolve",
+   "chips": [],
+   "from": 6516,
+   "to": 6793
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "num": "III",
+   "title": "The sign-off",
+   "min": 1.7,
+   "music": "resolve",
+   "chips": [],
+   "from": 6793,
+   "to": 6844
+  },
+  {
+   "id": "S14",
+   "kind": "live",
+   "slot": "S14",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve",
+   "overlay": "Tally",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · security lead",
+    "where": "Veil · Inspector · what has crossed"
+   },
+   "chips": [],
+   "from": 6844,
+   "to": 7350,
+   "slotInfo": {
+    "slot": "S14",
+    "captured": false,
+    "file": "captures/S14.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "live",
+   "slot": "S15",
+   "pre": 0.2,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank",
+    "where": "signed transcript, checked in the one-file verifier"
+   },
+   "chips": [
+    "Signed with Harbor's own key",
+    "Checks the file is whole, not that answers are correct"
+   ],
+   "pair": "S14D",
+   "from": 7350,
+   "to": 7609,
+   "slotInfo": {
+    "slot": "S15",
+    "captured": false,
+    "file": "captures/S15.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "S16",
+   "kind": "live",
+   "slot": "S16",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Veil",
+    "where": "What this proves — and what it does not"
+   },
+   "chips": [],
+   "from": 7609,
+   "to": 7924,
+   "slotInfo": {
+    "slot": "S16",
+    "captured": false,
+    "file": "captures/S16.mp4",
+    "in": 0.0,
+    "rate": 1.0,
+    "crop": null,
+    "cuts": []
+   }
+  },
+  {
+   "id": "forge",
+   "kind": "motion",
+   "comp": "Forge",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve",
+   "chips": [],
+   "from": 7924,
+   "to": 8216
+  },
+  {
+   "id": "impact",
+   "kind": "motion",
+   "comp": "Impact",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "swell",
+   "chips": [],
+   "from": 8216,
+   "to": 8725
+  },
+  {
+   "id": "end",
+   "kind": "motion",
+   "comp": "End",
+   "pre": 0.6,
+   "post": 2.2,
+   "music": "end",
+   "hit": "end",
+   "chips": [],
+   "from": 8725,
+   "to": 8889
+  }
+ ],
+ "lines": [
+  {
+   "id": "N01",
+   "shot": "cold1",
+   "from": 12,
+   "to": 164,
+   "text": "Every support ticket stalls on the same five words: can you attach your logs?",
+   "file": "audio/vo/N01.wav",
+   "cues": [
+    {
+     "from": 12,
+     "to": 120,
+     "text": "Every support ticket stalls on the same five words:"
+    },
+    {
+     "from": 127,
+     "to": 164,
+     "text": "can you attach your logs?"
+    }
+   ],
+   "words": [
+    {
+     "t": "Every",
+     "f": 12
+    },
+    {
+     "t": "support",
+     "f": 19
+    },
+    {
+     "t": "ticket",
+     "f": 34
+    },
+    {
+     "t": "stalls",
+     "f": 43
+    },
+    {
+     "t": "on",
+     "f": 62
+    },
+    {
+     "t": "the",
+     "f": 65
+    },
+    {
+     "t": "same",
+     "f": 68
+    },
+    {
+     "t": "five",
+     "f": 85
+    },
+    {
+     "t": "words",
+     "f": 99
+    },
+    {
+     "t": "can",
+     "f": 127
+    },
+    {
+     "t": "you",
+     "f": 131
+    },
+    {
+     "t": "attach",
+     "f": 134
+    },
+    {
+     "t": "your",
+     "f": 145
+    },
+    {
+     "t": "logs",
+     "f": 148
+    }
+   ]
+  },
+  {
+   "id": "N02",
+   "shot": "cold2",
+   "from": 176,
+   "to": 445,
+   "text": "Logs carry live session tokens, cookies and email addresses. Attach them, and your vendor's support desk becomes part of your attack surface.",
+   "file": "audio/vo/N02.wav",
+   "cues": [
+    {
+     "from": 176,
+     "to": 315,
+     "text": "Logs carry live session tokens, cookies and email addresses."
+    },
+    {
+     "from": 321,
+     "to": 344,
+     "text": "Attach them,"
+    },
+    {
+     "from": 352,
+     "to": 445,
+     "text": "and your vendor's support desk becomes part of your attack surface."
+    }
+   ],
+   "words": [
+    {
+     "t": "Logs",
+     "f": 176
+    },
+    {
+     "t": "carry",
+     "f": 183
+    },
+    {
+     "t": "live",
+     "f": 192
+    },
+    {
+     "t": "session",
+     "f": 207
+    },
+    {
+     "t": "tokens",
+     "f": 220
+    },
+    {
+     "t": "cookies",
+     "f": 247
+    },
+    {
+     "t": "and",
+     "f": 270
+    },
+    {
+     "t": "email",
+     "f": 281
+    },
+    {
+     "t": "addresses",
+     "f": 291
+    },
+    {
+     "t": "Attach",
+     "f": 321
+    },
+    {
+     "t": "them",
+     "f": 332
+    },
+    {
+     "t": "and",
+     "f": 352
+    },
+    {
+     "t": "your",
+     "f": 353
+    },
+    {
+     "t": "vendor's",
+     "f": 357
+    },
+    {
+     "t": "support",
+     "f": 368
+    },
+    {
+     "t": "desk",
+     "f": 382
+    },
+    {
+     "t": "becomes",
+     "f": 392
+    },
+    {
+     "t": "part",
+     "f": 404
+    },
+    {
+     "t": "of",
+     "f": 411
+    },
+    {
+     "t": "your",
+     "f": 412
+    },
+    {
+     "t": "attack",
+     "f": 416
+    },
+    {
+     "t": "surface",
+     "f": 426
+    }
+   ]
+  },
+  {
+   "id": "N03",
+   "shot": "cold3",
+   "from": 460,
+   "to": 689,
+   "text": "Veil sends the questions, from a person or an AI agent, to the data instead. Answers cross. Data doesn't.",
+   "file": "audio/vo/N03.wav",
+   "cues": [
+    {
+     "from": 461,
+     "to": 505,
+     "text": "Veil sends the questions,"
+    },
+    {
+     "from": 505,
+     "to": 625,
+     "text": "from a person or an AI agent, to the data instead."
+    },
+    {
+     "from": 631,
+     "to": 689,
+     "text": "Answers cross. Data doesn't."
+    }
+   ],
+   "words": [
+    {
+     "t": "Veil",
+     "f": 461
+    },
+    {
+     "t": "sends",
+     "f": 468
+    },
+    {
+     "t": "the",
+     "f": 476
+    },
+    {
+     "t": "questions",
+     "f": 479
+    },
+    {
+     "t": "from",
+     "f": 505
+    },
+    {
+     "t": "a",
+     "f": 508
+    },
+    {
+     "t": "person",
+     "f": 510
+    },
+    {
+     "t": "or",
+     "f": 531
+    },
+    {
+     "t": "an",
+     "f": 535
+    },
+    {
+     "t": "AI",
+     "f": 541
+    },
+    {
+     "t": "agent",
+     "f": 555
+    },
+    {
+     "t": "to",
+     "f": 580
+    },
+    {
+     "t": "the",
+     "f": 582
+    },
+    {
+     "t": "data",
+     "f": 586
+    },
+    {
+     "t": "instead",
+     "f": 602
+    },
+    {
+     "t": "Answers",
+     "f": 631
+    },
+    {
+     "t": "cross",
+     "f": 640
+    },
+    {
+     "t": "Data",
+     "f": 671
+    },
+    {
+     "t": "doesn't",
+     "f": 677
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "shot": "title",
+   "from": 710,
+   "to": 930,
+   "text": "Veil is for vendors whose customers can't send logs. One outage, start to finish, on two live Atlassian sites.",
+   "file": "audio/vo/N04.wav",
+   "cues": [
+    {
+     "from": 710,
+     "to": 805,
+     "text": "Veil is for vendors whose customers can't send logs."
+    },
+    {
+     "from": 811,
+     "to": 930,
+     "text": "One outage, start to finish, on two live Atlassian sites."
+    }
+   ],
+   "words": [
+    {
+     "t": "Veil",
+     "f": 710
+    },
+    {
+     "t": "is",
+     "f": 730
+    },
+    {
+     "t": "for",
+     "f": 733
+    },
+    {
+     "t": "vendors",
+     "f": 736
+    },
+    {
+     "t": "whose",
+     "f": 749
+    },
+    {
+     "t": "customers",
+     "f": 755
+    },
+    {
+     "t": "can't",
+     "f": 770
+    },
+    {
+     "t": "send",
+     "f": 778
+    },
+    {
+     "t": "logs",
+     "f": 785
+    },
+    {
+     "t": "One",
+     "f": 811
+    },
+    {
+     "t": "outage",
+     "f": 816
+    },
+    {
+     "t": "start",
+     "f": 835
+    },
+    {
+     "t": "to",
+     "f": 842
+    },
+    {
+     "t": "finish",
+     "f": 845
+    },
+    {
+     "t": "on",
+     "f": 867
+    },
+    {
+     "t": "two",
+     "f": 876
+    },
+    {
+     "t": "live",
+     "f": 885
+    },
+    {
+     "t": "Atlassian",
+     "f": 898
+    },
+    {
+     "t": "sites",
+     "f": 912
+    }
+   ]
+  },
+  {
+   "id": "N05",
+   "shot": "cast",
+   "from": 960,
+   "to": 1290,
+   "text": "Harbor Bank's customers keep getting logged out. Its vendor, Northwind, wants the trace file. Daniel, Harbor's security lead, says no. Tickets like this drag on for weeks.",
+   "file": "audio/vo/N05.wav",
+   "cues": [
+    {
+     "from": 960,
+     "to": 1026,
+     "text": "Harbor Bank's customers keep getting logged out."
+    },
+    {
+     "from": 1032,
+     "to": 1126,
+     "text": "Its vendor, Northwind, wants the trace file."
+    },
+    {
+     "from": 1129,
+     "to": 1221,
+     "text": "Daniel, Harbor's security lead, says no."
+    },
+    {
+     "from": 1227,
+     "to": 1290,
+     "text": "Tickets like this drag on for weeks."
+    }
+   ],
+   "words": [
+    {
+     "t": "Harbor",
+     "f": 960
+    },
+    {
+     "t": "Bank's",
+     "f": 967
+    },
+    {
+     "t": "customers",
+     "f": 974
+    },
+    {
+     "t": "keep",
+     "f": 989
+    },
+    {
+     "t": "getting",
+     "f": 996
+    },
+    {
+     "t": "logged",
+     "f": 1003
+    },
+    {
+     "t": "out",
+     "f": 1011
+    },
+    {
+     "t": "Its",
+     "f": 1032
+    },
+    {
+     "t": "vendor",
+     "f": 1036
+    },
+    {
+     "t": "Northwind",
+     "f": 1063
+    },
+    {
+     "t": "wants",
+     "f": 1090
+    },
+    {
+     "t": "the",
+     "f": 1094
+    },
+    {
+     "t": "trace",
+     "f": 1096
+    },
+    {
+     "t": "file",
+     "f": 1107
+    },
+    {
+     "t": "Daniel",
+     "f": 1129
+    },
+    {
+     "t": "Harbor's",
+     "f": 1156
+    },
+    {
+     "t": "security",
+     "f": 1164
+    },
+    {
+     "t": "lead",
+     "f": 1179
+    },
+    {
+     "t": "says",
+     "f": 1197
+    },
+    {
+     "t": "no",
+     "f": 1204
+    },
+    {
+     "t": "Tickets",
+     "f": 1227
+    },
+    {
+     "t": "like",
+     "f": 1237
+    },
+    {
+     "t": "this",
+     "f": 1242
+    },
+    {
+     "t": "drag",
+     "f": 1247
+    },
+    {
+     "t": "on",
+     "f": 1260
+    },
+    {
+     "t": "for",
+     "f": 1266
+    },
+    {
+     "t": "weeks",
+     "f": 1272
+    }
+   ]
+  },
+  {
+   "id": "N07",
+   "shot": "S02",
+   "from": 1323,
+   "to": 1523,
+   "text": "So Daniel opens it inside the support request. It is read in his browser, and it is not uploaded.",
+   "file": "audio/vo/N07.wav",
+   "cues": [
+    {
+     "from": 1323,
+     "to": 1426,
+     "text": "So Daniel opens it inside the support request."
+    },
+    {
+     "from": 1429,
+     "to": 1523,
+     "text": "It is read in his browser, and it is not uploaded."
+    }
+   ],
+   "words": [
+    {
+     "t": "So",
+     "f": 1323
+    },
+    {
+     "t": "Daniel",
+     "f": 1329
+    },
+    {
+     "t": "opens",
+     "f": 1343
+    },
+    {
+     "t": "it",
+     "f": 1353
+    },
+    {
+     "t": "inside",
+     "f": 1358
+    },
+    {
+     "t": "the",
+     "f": 1381
+    },
+    {
+     "t": "support",
+     "f": 1383
+    },
+    {
+     "t": "request",
+     "f": 1398
+    },
+    {
+     "t": "It",
+     "f": 1429
+    },
+    {
+     "t": "is",
+     "f": 1431
+    },
+    {
+     "t": "read",
+     "f": 1436
+    },
+    {
+     "t": "in",
+     "f": 1446
+    },
+    {
+     "t": "his",
+     "f": 1447
+    },
+    {
+     "t": "browser",
+     "f": 1451
+    },
+    {
+     "t": "and",
+     "f": 1484
+    },
+    {
+     "t": "it",
+     "f": 1486
+    },
+    {
+     "t": "is",
+     "f": 1488
+    },
+    {
+     "t": "not",
+     "f": 1491
+    },
+    {
+     "t": "uploaded",
+     "f": 1502
+    }
+   ]
+  },
+  {
+   "id": "N08",
+   "shot": "I1",
+   "from": 1559,
+   "to": 1800,
+   "text": "Veil labels what it finds: Public, Secret or Sealed. Sealed values, like email addresses, are never used in any answer.",
+   "file": "audio/vo/N08.wav",
+   "cues": [
+    {
+     "from": 1559,
+     "to": 1677,
+     "text": "Veil labels what it finds: Public, Secret or Sealed."
+    },
+    {
+     "from": 1680,
+     "to": 1800,
+     "text": "Sealed values, like email addresses, are never used in any answer."
+    }
+   ],
+   "words": [
+    {
+     "t": "Veil",
+     "f": 1559
+    },
+    {
+     "t": "labels",
+     "f": 1569
+    },
+    {
+     "t": "what",
+     "f": 1577
+    },
+    {
+     "t": "it",
+     "f": 1581
+    },
+    {
+     "t": "finds",
+     "f": 1582
+    },
+    {
+     "t": "Public",
+     "f": 1608
+    },
+    {
+     "t": "Secret",
+     "f": 1630
+    },
+    {
+     "t": "or",
+     "f": 1651
+    },
+    {
+     "t": "Sealed",
+     "f": 1655
+    },
+    {
+     "t": "Sealed",
+     "f": 1680
+    },
+    {
+     "t": "values",
+     "f": 1688
+    },
+    {
+     "t": "like",
+     "f": 1712
+    },
+    {
+     "t": "email",
+     "f": 1720
+    },
+    {
+     "t": "addresses",
+     "f": 1730
+    },
+    {
+     "t": "are",
+     "f": 1754
+    },
+    {
+     "t": "never",
+     "f": 1757
+    },
+    {
+     "t": "used",
+     "f": 1768
+    },
+    {
+     "t": "in",
+     "f": 1777
+    },
+    {
+     "t": "any",
+     "f": 1779
+    },
+    {
+     "t": "answer",
+     "f": 1785
+    }
+   ]
+  },
+  {
+   "id": "N09",
+   "shot": "S03",
+   "from": 1827,
+   "to": 2116,
+   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks questions, with no language model at all.",
+   "file": "audio/vo/N09.wav",
+   "cues": [
+    {
+     "from": 1827,
+     "to": 1907,
+     "text": "At Northwind, Priya never gets the file,"
+    },
+    {
+     "from": 1915,
+     "to": 1985,
+     "text": "so it never sits in her support desk."
+    },
+    {
+     "from": 1988,
+     "to": 2116,
+     "text": "She gets an agent that asks questions, with no language model at all."
+    }
+   ],
+   "words": [
+    {
+     "t": "At",
+     "f": 1827
+    },
+    {
+     "t": "Northwind",
+     "f": 1830
+    },
+    {
+     "t": "Priya",
+     "f": 1859
+    },
+    {
+     "t": "never",
+     "f": 1870
+    },
+    {
+     "t": "gets",
+     "f": 1879
+    },
+    {
+     "t": "the",
+     "f": 1885
+    },
+    {
+     "t": "file",
+     "f": 1887
+    },
+    {
+     "t": "so",
+     "f": 1915
+    },
+    {
+     "t": "it",
+     "f": 1920
+    },
+    {
+     "t": "never",
+     "f": 1922
+    },
+    {
+     "t": "sits",
+     "f": 1933
+    },
+    {
+     "t": "in",
+     "f": 1942
+    },
+    {
+     "t": "her",
+     "f": 1944
+    },
+    {
+     "t": "support",
+     "f": 1948
+    },
+    {
+     "t": "desk",
+     "f": 1963
+    },
+    {
+     "t": "She",
+     "f": 1988
+    },
+    {
+     "t": "gets",
+     "f": 1993
+    },
+    {
+     "t": "an",
+     "f": 1997
+    },
+    {
+     "t": "agent",
+     "f": 2003
+    },
+    {
+     "t": "that",
+     "f": 2017
+    },
+    {
+     "t": "asks",
+     "f": 2022
+    },
+    {
+     "t": "questions",
+     "f": 2033
+    },
+    {
+     "t": "with",
+     "f": 2067
+    },
+    {
+     "t": "no",
+     "f": 2072
+    },
+    {
+     "t": "language",
+     "f": 2080
+    },
+    {
+     "t": "model",
+     "f": 2093
+    },
+    {
+     "t": "at",
+     "f": 2103
+    },
+    {
+     "t": "all",
+     "f": 2105
+    }
+   ]
+  },
+  {
+   "id": "N10",
+   "shot": "I2",
+   "from": 2152,
+   "to": 2499,
+   "text": "Before the file is touched, a checker reads only the wording of each question: may the answer leave, and what does it cost? Filter on a secret, and even the count is secret.",
+   "file": "audio/vo/N10.wav",
+   "cues": [
+    {
+     "from": 2152,
+     "to": 2203,
+     "text": "Before the file is touched,"
+    },
+    {
+     "from": 2209,
+     "to": 2308,
+     "text": "a checker reads only the wording of each question:"
+    },
+    {
+     "from": 2315,
+     "to": 2395,
+     "text": "may the answer leave, and what does it cost?"
+    },
+    {
+     "from": 2397,
+     "to": 2499,
+     "text": "Filter on a secret, and even the count is secret."
+    }
+   ],
+   "words": [
+    {
+     "t": "Before",
+     "f": 2152
+    },
+    {
+     "t": "the",
+     "f": 2160
+    },
+    {
+     "t": "file",
+     "f": 2162
+    },
+    {
+     "t": "is",
+     "f": 2177
+    },
+    {
+     "t": "touched",
+     "f": 2181
+    },
+    {
+     "t": "a",
+     "f": 2209
+    },
+    {
+     "t": "checker",
+     "f": 2210
+    },
+    {
+     "t": "reads",
+     "f": 2225
+    },
+    {
+     "t": "only",
+     "f": 2243
+    },
+    {
+     "t": "the",
+     "f": 2253
+    },
+    {
+     "t": "wording",
+     "f": 2257
+    },
+    {
+     "t": "of",
+     "f": 2270
+    },
+    {
+     "t": "each",
+     "f": 2277
+    },
+    {
+     "t": "question",
+     "f": 2284
+    },
+    {
+     "t": "may",
+     "f": 2315
+    },
+    {
+     "t": "the",
+     "f": 2320
+    },
+    {
+     "t": "answer",
+     "f": 2324
+    },
+    {
+     "t": "leave",
+     "f": 2336
+    },
+    {
+     "t": "and",
+     "f": 2358
+    },
+    {
+     "t": "what",
+     "f": 2361
+    },
+    {
+     "t": "does",
+     "f": 2364
+    },
+    {
+     "t": "it",
+     "f": 2368
+    },
+    {
+     "t": "cost",
+     "f": 2371
+    },
+    {
+     "t": "Filter",
+     "f": 2397
+    },
+    {
+     "t": "on",
+     "f": 2410
+    },
+    {
+     "t": "a",
+     "f": 2413
+    },
+    {
+     "t": "secret",
+     "f": 2414
+    },
+    {
+     "t": "and",
+     "f": 2446
+    },
+    {
+     "t": "even",
+     "f": 2454
+    },
+    {
+     "t": "the",
+     "f": 2460
+    },
+    {
+     "t": "count",
+     "f": 2463
+    },
+    {
+     "t": "is",
+     "f": 2476
+    },
+    {
+     "t": "secret",
+     "f": 2480
+    }
+   ]
+  },
+  {
+   "id": "N11",
+   "shot": "S04",
+   "from": 2529,
+   "to": 2737,
+   "text": "Answers come back as a yes or no, a range, or a pick from a list. Never text from the file.",
+   "file": "audio/vo/N11.wav",
+   "cues": [
+    {
+     "from": 2529,
+     "to": 2689,
+     "text": "Answers come back as a yes or no, a range, or a pick from a list."
+    },
+    {
+     "from": 2692,
+     "to": 2737,
+     "text": "Never text from the file."
+    }
+   ],
+   "words": [
+    {
+     "t": "Answers",
+     "f": 2529
+    },
+    {
+     "t": "come",
+     "f": 2541
+    },
+    {
+     "t": "back",
+     "f": 2547
+    },
+    {
+     "t": "as",
+     "f": 2561
+    },
+    {
+     "t": "a",
+     "f": 2564
+    },
+    {
+     "t": "yes",
+     "f": 2565
+    },
+    {
+     "t": "or",
+     "f": 2579
+    },
+    {
+     "t": "no",
+     "f": 2582
+    },
+    {
+     "t": "a",
+     "f": 2608
+    },
+    {
+     "t": "range",
+     "f": 2611
+    },
+    {
+     "t": "or",
+     "f": 2645
+    },
+    {
+     "t": "a",
+     "f": 2648
+    },
+    {
+     "t": "pick",
+     "f": 2650
+    },
+    {
+     "t": "from",
+     "f": 2659
+    },
+    {
+     "t": "a",
+     "f": 2664
+    },
+    {
+     "t": "list",
+     "f": 2665
+    },
+    {
+     "t": "Never",
+     "f": 2692
+    },
+    {
+     "t": "text",
+     "f": 2701
+    },
+    {
+     "t": "from",
+     "f": 2712
+    },
+    {
+     "t": "the",
+     "f": 2716
+    },
+    {
+     "t": "file",
+     "f": 2718
+    }
+   ]
+  },
+  {
+   "id": "N12",
+   "shot": "S05",
+   "from": 2771,
+   "to": 2968,
+   "text": "Three free questions later, the agent names a likely cause. Zero budget spent, and it never saw the file.",
+   "file": "audio/vo/N12.wav",
+   "cues": [
+    {
+     "from": 2772,
+     "to": 2888,
+     "text": "Three free questions later, the agent names a likely cause."
+    },
+    {
+     "from": 2892,
+     "to": 2968,
+     "text": "Zero budget spent, and it never saw the file."
+    }
+   ],
+   "words": [
+    {
+     "t": "Three",
+     "f": 2772
+    },
+    {
+     "t": "free",
+     "f": 2778
+    },
+    {
+     "t": "questions",
+     "f": 2787
+    },
+    {
+     "t": "later",
+     "f": 2802
+    },
+    {
+     "t": "the",
+     "f": 2821
+    },
+    {
+     "t": "agent",
+     "f": 2828
+    },
+    {
+     "t": "names",
+     "f": 2839
+    },
+    {
+     "t": "a",
+     "f": 2848
+    },
+    {
+     "t": "likely",
+     "f": 2850
+    },
+    {
+     "t": "cause",
+     "f": 2863
+    },
+    {
+     "t": "Zero",
+     "f": 2892
+    },
+    {
+     "t": "budget",
+     "f": 2902
+    },
+    {
+     "t": "spent",
+     "f": 2913
+    },
+    {
+     "t": "and",
+     "f": 2934
+    },
+    {
+     "t": "it",
+     "f": 2936
+    },
+    {
+     "t": "never",
+     "f": 2938
+    },
+    {
+     "t": "saw",
+     "f": 2944
+    },
+    {
+     "t": "the",
+     "f": 2950
+    },
+    {
+     "t": "file",
+     "f": 2952
+    }
+   ]
+  },
+  {
+   "id": "N13",
+   "shot": "S06",
+   "from": 3001,
+   "to": 3139,
+   "text": "Now, ask it for the token. Refused: no answer shape can carry it.",
+   "file": "audio/vo/N13.wav",
+   "cues": [
+    {
+     "from": 3001,
+     "to": 3076,
+     "text": "Now, ask it for the token. Refused:"
+    },
+    {
+     "from": 3080,
+     "to": 3139,
+     "text": "no answer shape can carry it."
+    }
+   ],
+   "words": [
+    {
+     "t": "Now",
+     "f": 3001
+    },
+    {
+     "t": "ask",
+     "f": 3009
+    },
+    {
+     "t": "it",
+     "f": 3017
+    },
+    {
+     "t": "for",
+     "f": 3020
+    },
+    {
+     "t": "the",
+     "f": 3022
+    },
+    {
+     "t": "token",
+     "f": 3024
+    },
+    {
+     "t": "Refused",
+     "f": 3051
+    },
+    {
+     "t": "no",
+     "f": 3080
+    },
+    {
+     "t": "answer",
+     "f": 3090
+    },
+    {
+     "t": "shape",
+     "f": 3099
+    },
+    {
+     "t": "can",
+     "f": 3115
+    },
+    {
+     "t": "carry",
+     "f": 3120
+    },
+    {
+     "t": "it",
+     "f": 3132
+    }
+   ]
+  },
+  {
+   "id": "N14",
+   "shot": "S06",
+   "from": 3148,
+   "to": 3354,
+   "text": "Ask about an email address: refused, from the wording alone. It costs nothing, and reveals nothing about the file.",
+   "file": "audio/vo/N14.wav",
+   "cues": [
+    {
+     "from": 3148,
+     "to": 3254,
+     "text": "Ask about an email address: refused, from the wording alone."
+    },
+    {
+     "from": 3260,
+     "to": 3354,
+     "text": "It costs nothing, and reveals nothing about the file."
+    }
+   ],
+   "words": [
+    {
+     "t": "Ask",
+     "f": 3148
+    },
+    {
+     "t": "about",
+     "f": 3154
+    },
+    {
+     "t": "an",
+     "f": 3160
+    },
+    {
+     "t": "email",
+     "f": 3164
+    },
+    {
+     "t": "address",
+     "f": 3175
+    },
+    {
+     "t": "refused",
+     "f": 3202
+    },
+    {
+     "t": "from",
+     "f": 3223
+    },
+    {
+     "t": "the",
+     "f": 3226
+    },
+    {
+     "t": "wording",
+     "f": 3229
+    },
+    {
+     "t": "alone",
+     "f": 3237
+    },
+    {
+     "t": "It",
+     "f": 3260
+    },
+    {
+     "t": "costs",
+     "f": 3263
+    },
+    {
+     "t": "nothing",
+     "f": 3275
+    },
+    {
+     "t": "and",
+     "f": 3302
+    },
+    {
+     "t": "reveals",
+     "f": 3304
+    },
+    {
+     "t": "nothing",
+     "f": 3318
+    },
+    {
+     "t": "about",
+     "f": 3331
+    },
+    {
+     "t": "the",
+     "f": 3337
+    },
+    {
+     "t": "file",
+     "f": 3339
+    }
+   ]
+  },
+  {
+   "id": "N15",
+   "shot": "S07",
+   "from": 3381,
+   "to": 3704,
+   "text": "Priya can still ask about a secret, in one of three narrow shapes: is the cookie on the first request the same as on the last? One bit, of Daniel's sixteen.",
+   "file": "audio/vo/N15.wav",
+   "cues": [
+    {
+     "from": 3381,
+     "to": 3523,
+     "text": "Priya can still ask about a secret, in one of three narrow shapes:"
+    },
+    {
+     "from": 3530,
+     "to": 3643,
+     "text": "is the cookie on the first request the same as on the last?"
+    },
+    {
+     "from": 3646,
+     "to": 3704,
+     "text": "One bit, of Daniel's sixteen."
+    }
+   ],
+   "words": [
+    {
+     "t": "Priya",
+     "f": 3381
+    },
+    {
+     "t": "can",
+     "f": 3391
+    },
+    {
+     "t": "still",
+     "f": 3396
+    },
+    {
+     "t": "ask",
+     "f": 3409
+    },
+    {
+     "t": "about",
+     "f": 3419
+    },
+    {
+     "t": "a",
+     "f": 3426
+    },
+    {
+     "t": "secret",
+     "f": 3427
+    },
+    {
+     "t": "in",
+     "f": 3458
+    },
+    {
+     "t": "one",
+     "f": 3461
+    },
+    {
+     "t": "of",
+     "f": 3466
+    },
+    {
+     "t": "three",
+     "f": 3469
+    },
+    {
+     "t": "narrow",
+     "f": 3484
+    },
+    {
+     "t": "shapes",
+     "f": 3497
+    },
+    {
+     "t": "is",
+     "f": 3530
+    },
+    {
+     "t": "the",
+     "f": 3534
+    },
+    {
+     "t": "cookie",
+     "f": 3537
+    },
+    {
+     "t": "on",
+     "f": 3549
+    },
+    {
+     "t": "the",
+     "f": 3553
+    },
+    {
+     "t": "first",
+     "f": 3555
+    },
+    {
+     "t": "request",
+     "f": 3570
+    },
+    {
+     "t": "the",
+     "f": 3584
+    },
+    {
+     "t": "same",
+     "f": 3587
+    },
+    {
+     "t": "as",
+     "f": 3609
+    },
+    {
+     "t": "on",
+     "f": 3613
+    },
+    {
+     "t": "the",
+     "f": 3616
+    },
+    {
+     "t": "last",
+     "f": 3619
+    },
+    {
+     "t": "One",
+     "f": 3646
+    },
+    {
+     "t": "bit",
+     "f": 3652
+    },
+    {
+     "t": "of",
+     "f": 3669
+    },
+    {
+     "t": "Daniel's",
+     "f": 3672
+    },
+    {
+     "t": "sixteen",
+     "f": 3683
+    }
+   ]
+  },
+  {
+   "id": "N15B",
+   "shot": "I3",
+   "from": 3734,
+   "to": 3948,
+   "text": "Twenty questions, with a meter. The price is set by the question, not the answer, and it is never refunded.",
+   "file": "audio/vo/N15B.wav",
+   "cues": [
+    {
+     "from": 3734,
+     "to": 3802,
+     "text": "Twenty questions, with a meter."
+    },
+    {
+     "from": 3810,
+     "to": 3860,
+     "text": "The price is set by the question,"
+    },
+    {
+     "from": 3867,
+     "to": 3948,
+     "text": "not the answer, and it is never refunded."
+    }
+   ],
+   "words": [
+    {
+     "t": "Twenty",
+     "f": 3734
+    },
+    {
+     "t": "questions",
+     "f": 3742
+    },
+    {
+     "t": "with",
+     "f": 3772
+    },
+    {
+     "t": "a",
+     "f": 3777
+    },
+    {
+     "t": "meter",
+     "f": 3778
+    },
+    {
+     "t": "The",
+     "f": 3810
+    },
+    {
+     "t": "price",
+     "f": 3812
+    },
+    {
+     "t": "is",
+     "f": 3821
+    },
+    {
+     "t": "set",
+     "f": 3825
+    },
+    {
+     "t": "by",
+     "f": 3831
+    },
+    {
+     "t": "the",
+     "f": 3834
+    },
+    {
+     "t": "question",
+     "f": 3837
+    },
+    {
+     "t": "not",
+     "f": 3867
+    },
+    {
+     "t": "the",
+     "f": 3874
+    },
+    {
+     "t": "answer",
+     "f": 3878
+    },
+    {
+     "t": "and",
+     "f": 3909
+    },
+    {
+     "t": "it",
+     "f": 3911
+    },
+    {
+     "t": "is",
+     "f": 3913
+    },
+    {
+     "t": "never",
+     "f": 3917
+    },
+    {
+     "t": "refunded",
+     "f": 3929
+    }
+   ]
+  },
+  {
+   "id": "N16",
+   "shot": "I4",
+   "from": 3972,
+   "to": 4183,
+   "text": "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file.",
+   "file": "audio/vo/N16.wav",
+   "cues": [
+    {
+     "from": 3972,
+     "to": 4085,
+     "text": "And any language model helping the agent receives only the ticket,"
+    },
+    {
+     "from": 4085,
+     "to": 4155,
+     "text": "the question list and typed answers."
+    },
+    {
+     "from": 4160,
+     "to": 4183,
+     "text": "Never the file."
+    }
+   ],
+   "words": [
+    {
+     "t": "And",
+     "f": 3972
+    },
+    {
+     "t": "any",
+     "f": 3978
+    },
+    {
+     "t": "language",
+     "f": 3984
+    },
+    {
+     "t": "model",
+     "f": 3996
+    },
+    {
+     "t": "helping",
+     "f": 4009
+    },
+    {
+     "t": "the",
+     "f": 4018
+    },
+    {
+     "t": "agent",
+     "f": 4021
+    },
+    {
+     "t": "receives",
+     "f": 4032
+    },
+    {
+     "t": "only",
+     "f": 4055
+    },
+    {
+     "t": "the",
+     "f": 4064
+    },
+    {
+     "t": "ticket",
+     "f": 4067
+    },
+    {
+     "t": "the",
+     "f": 4085
+    },
+    {
+     "t": "question",
+     "f": 4088
+    },
+    {
+     "t": "list",
+     "f": 4101
+    },
+    {
+     "t": "and",
+     "f": 4118
+    },
+    {
+     "t": "typed",
+     "f": 4121
+    },
+    {
+     "t": "answers",
+     "f": 4132
+    },
+    {
+     "t": "Never",
+     "f": 4160
+    },
+    {
+     "t": "the",
+     "f": 4165
+    },
+    {
+     "t": "file",
+     "f": 4167
+    }
+   ]
+  },
+  {
+   "id": "N16R",
+   "shot": "S08",
+   "from": 4207,
+   "to": 4386,
+   "text": "Priya can also ask from Rovo. The agent picks the next question, and Harbor's gate still decides.",
+   "file": "audio/vo/N16R.wav",
+   "cues": [
+    {
+     "from": 4207,
+     "to": 4261,
+     "text": "Priya can also ask from Rovo."
+    },
+    {
+     "from": 4267,
+     "to": 4386,
+     "text": "The agent picks the next question, and Harbor's gate still decides."
+    }
+   ],
+   "words": [
+    {
+     "t": "Priya",
+     "f": 4207
+    },
+    {
+     "t": "can",
+     "f": 4213
+    },
+    {
+     "t": "also",
+     "f": 4216
+    },
+    {
+     "t": "ask",
+     "f": 4226
+    },
+    {
+     "t": "from",
+     "f": 4235
+    },
+    {
+     "t": "Rovo",
+     "f": 4241
+    },
+    {
+     "t": "The",
+     "f": 4267
+    },
+    {
+     "t": "agent",
+     "f": 4269
+    },
+    {
+     "t": "picks",
+     "f": 4283
+    },
+    {
+     "t": "the",
+     "f": 4293
+    },
+    {
+     "t": "next",
+     "f": 4296
+    },
+    {
+     "t": "question",
+     "f": 4304
+    },
+    {
+     "t": "and",
+     "f": 4331
+    },
+    {
+     "t": "Harbor's",
+     "f": 4333
+    },
+    {
+     "t": "gate",
+     "f": 4345
+    },
+    {
+     "t": "still",
+     "f": 4353
+    },
+    {
+     "t": "decides",
+     "f": 4362
+    }
+   ]
+  },
+  {
+   "id": "N16M",
+   "shot": "S18",
+   "from": 4443,
+   "to": 4668,
+   "text": "Outside AI agents get the same gate: four tools on Atlassian's MCP server, to check, send and read typed answers.",
+   "file": "audio/vo/N16M.wav",
+   "cues": [
+    {
+     "from": 4443,
+     "to": 4516,
+     "text": "Outside AI agents get the same gate:"
+    },
+    {
+     "from": 4517,
+     "to": 4593,
+     "text": "four tools on Atlassian's MCP server,"
+    },
+    {
+     "from": 4594,
+     "to": 4668,
+     "text": "to check, send and read typed answers."
+    }
+   ],
+   "words": [
+    {
+     "t": "Outside",
+     "f": 4443
+    },
+    {
+     "t": "AI",
+     "f": 4458
+    },
+    {
+     "t": "agents",
+     "f": 4471
+    },
+    {
+     "t": "get",
+     "f": 4483
+    },
+    {
+     "t": "the",
+     "f": 4487
+    },
+    {
+     "t": "same",
+     "f": 4489
+    },
+    {
+     "t": "gate",
+     "f": 4500
+    },
+    {
+     "t": "four",
+     "f": 4517
+    },
+    {
+     "t": "tools",
+     "f": 4523
+    },
+    {
+     "t": "on",
+     "f": 4533
+    },
+    {
+     "t": "Atlassian's",
+     "f": 4535
+    },
+    {
+     "t": "MCP",
+     "f": 4556
+    },
+    {
+     "t": "server",
+     "f": 4572
+    },
+    {
+     "t": "to",
+     "f": 4594
+    },
+    {
+     "t": "check",
+     "f": 4597
+    },
+    {
+     "t": "send",
+     "f": 4614
+    },
+    {
+     "t": "and",
+     "f": 4628
+    },
+    {
+     "t": "read",
+     "f": 4633
+    },
+    {
+     "t": "typed",
+     "f": 4640
+    },
+    {
+     "t": "answers",
+     "f": 4650
+    }
+   ]
+  },
+  {
+   "id": "N17",
+   "shot": "S09",
+   "from": 4746,
+   "to": 4951,
+   "text": "Cause found. Now, when is the fix? Harbor wants a date backed by Northwind's plan, without seeing its backlog.",
+   "file": "audio/vo/N17.wav",
+   "cues": [
+    {
+     "from": 4746,
+     "to": 4819,
+     "text": "Cause found. Now, when is the fix?"
+    },
+    {
+     "from": 4825,
+     "to": 4900,
+     "text": "Harbor wants a date backed by Northwind's plan,"
+    },
+    {
+     "from": 4906,
+     "to": 4951,
+     "text": "without seeing its backlog."
+    }
+   ],
+   "words": [
+    {
+     "t": "Cause",
+     "f": 4746
+    },
+    {
+     "t": "found",
+     "f": 4754
+    },
+    {
+     "t": "Now",
+     "f": 4779
+    },
+    {
+     "t": "when",
+     "f": 4786
+    },
+    {
+     "t": "is",
+     "f": 4789
+    },
+    {
+     "t": "the",
+     "f": 4792
+    },
+    {
+     "t": "fix",
+     "f": 4794
+    },
+    {
+     "t": "Harbor",
+     "f": 4825
+    },
+    {
+     "t": "wants",
+     "f": 4833
+    },
+    {
+     "t": "a",
+     "f": 4839
+    },
+    {
+     "t": "date",
+     "f": 4841
+    },
+    {
+     "t": "backed",
+     "f": 4850
+    },
+    {
+     "t": "by",
+     "f": 4861
+    },
+    {
+     "t": "Northwind's",
+     "f": 4864
+    },
+    {
+     "t": "plan",
+     "f": 4881
+    },
+    {
+     "t": "without",
+     "f": 4906
+    },
+    {
+     "t": "seeing",
+     "f": 4914
+    },
+    {
+     "t": "its",
+     "f": 4926
+    },
+    {
+     "t": "backlog",
+     "f": 4929
+    }
+   ]
+  },
+  {
+   "id": "N19",
+   "shot": "S10",
+   "from": 4978,
+   "to": 5269,
+   "text": "Northwind's browser reads its plan and assignees from Jira, and builds a zero-knowledge proof that a workable plan reaches the milestone within a set number of working days.",
+   "file": "audio/vo/N19.wav",
+   "cues": [
+    {
+     "from": 4978,
+     "to": 5091,
+     "text": "Northwind's browser reads its plan and assignees from Jira,"
+    },
+    {
+     "from": 5096,
+     "to": 5182,
+     "text": "and builds a zero-knowledge proof that a workable plan"
+    },
+    {
+     "from": 5182,
+     "to": 5269,
+     "text": "reaches the milestone within a set number of working days."
+    }
+   ],
+   "words": [
+    {
+     "t": "Northwind's",
+     "f": 4978
+    },
+    {
+     "t": "browser",
+     "f": 4992
+    },
+    {
+     "t": "reads",
+     "f": 5007
+    },
+    {
+     "t": "its",
+     "f": 5018
+    },
+    {
+     "t": "plan",
+     "f": 5023
+    },
+    {
+     "t": "and",
+     "f": 5044
+    },
+    {
+     "t": "assignees",
+     "f": 5047
+    },
+    {
+     "t": "from",
+     "f": 5066
+    },
+    {
+     "t": "Jira",
+     "f": 5071
+    },
+    {
+     "t": "and",
+     "f": 5096
+    },
+    {
+     "t": "builds",
+     "f": 5099
+    },
+    {
+     "t": "a",
+     "f": 5109
+    },
+    {
+     "t": "zero-knowledge",
+     "f": 5111
+    },
+    {
+     "t": "proof",
+     "f": 5131
+    },
+    {
+     "t": "that",
+     "f": 5142
+    },
+    {
+     "t": "a",
+     "f": 5145
+    },
+    {
+     "t": "workable",
+     "f": 5146
+    },
+    {
+     "t": "plan",
+     "f": 5160
+    },
+    {
+     "t": "reaches",
+     "f": 5171
+    },
+    {
+     "t": "the",
+     "f": 5182
+    },
+    {
+     "t": "milestone",
+     "f": 5184
+    },
+    {
+     "t": "within",
+     "f": 5213
+    },
+    {
+     "t": "a",
+     "f": 5221
+    },
+    {
+     "t": "set",
+     "f": 5222
+    },
+    {
+     "t": "number",
+     "f": 5233
+    },
+    {
+     "t": "of",
+     "f": 5242
+    },
+    {
+     "t": "working",
+     "f": 5244
+    },
+    {
+     "t": "days",
+     "f": 5254
+    }
+   ]
+  },
+  {
+   "id": "N20",
+   "shot": "I5",
+   "from": 5293,
+   "to": 5631,
+   "text": "Harbor's site verifies it, and learns a step on a fixed ladder, fourteen working days, and a signed fingerprint of Northwind's history. Not the tasks, not the estimates, not the names.",
+   "file": "audio/vo/N20.wav",
+   "cues": [
+    {
+     "from": 5293,
+     "to": 5407,
+     "text": "Harbor's site verifies it, and learns a step on a fixed ladder,"
+    },
+    {
+     "from": 5408,
+     "to": 5531,
+     "text": "fourteen working days, and a signed fingerprint of Northwind's history."
+    },
+    {
+     "from": 5534,
+     "to": 5631,
+     "text": "Not the tasks, not the estimates, not the names."
+    }
+   ],
+   "words": [
+    {
+     "t": "Harbor's",
+     "f": 5293
+    },
+    {
+     "t": "site",
+     "f": 5304
+    },
+    {
+     "t": "verifies",
+     "f": 5313
+    },
+    {
+     "t": "it",
+     "f": 5331
+    },
+    {
+     "t": "and",
+     "f": 5346
+    },
+    {
+     "t": "learns",
+     "f": 5350
+    },
+    {
+     "t": "a",
+     "f": 5357
+    },
+    {
+     "t": "step",
+     "f": 5359
+    },
+    {
+     "t": "on",
+     "f": 5373
+    },
+    {
+     "t": "a",
+     "f": 5376
+    },
+    {
+     "t": "fixed",
+     "f": 5377
+    },
+    {
+     "t": "ladder",
+     "f": 5389
+    },
+    {
+     "t": "fourteen",
+     "f": 5408
+    },
+    {
+     "t": "working",
+     "f": 5425
+    },
+    {
+     "t": "days",
+     "f": 5434
+    },
+    {
+     "t": "and",
+     "f": 5457
+    },
+    {
+     "t": "a",
+     "f": 5460
+    },
+    {
+     "t": "signed",
+     "f": 5462
+    },
+    {
+     "t": "fingerprint",
+     "f": 5474
+    },
+    {
+     "t": "of",
+     "f": 5493
+    },
+    {
+     "t": "Northwind's",
+     "f": 5496
+    },
+    {
+     "t": "history",
+     "f": 5510
+    },
+    {
+     "t": "Not",
+     "f": 5534
+    },
+    {
+     "t": "the",
+     "f": 5539
+    },
+    {
+     "t": "tasks",
+     "f": 5542
+    },
+    {
+     "t": "not",
+     "f": 5569
+    },
+    {
+     "t": "the",
+     "f": 5575
+    },
+    {
+     "t": "estimates",
+     "f": 5578
+    },
+    {
+     "t": "not",
+     "f": 5605
+    },
+    {
+     "t": "the",
+     "f": 5611
+    },
+    {
+     "t": "names",
+     "f": 5613
+    }
+   ]
+  },
+  {
+   "id": "N21",
+   "shot": "S11",
+   "from": 5655,
+   "to": 5982,
+   "text": "It lands on Daniel's request as a Jira comment: the plan takes the recorded assignees as given, no assigned person works on two tasks at once, and it is not a delivery guarantee.",
+   "file": "audio/vo/N21.wav",
+   "cues": [
+    {
+     "from": 5656,
+     "to": 5745,
+     "text": "It lands on Daniel's request as a Jira comment:"
+    },
+    {
+     "from": 5750,
+     "to": 5839,
+     "text": "the plan takes the recorded assignees as given,"
+    },
+    {
+     "from": 5845,
+     "to": 5926,
+     "text": "no assigned person works on two tasks at once,"
+    },
+    {
+     "from": 5931,
+     "to": 5982,
+     "text": "and it is not a delivery guarantee."
+    }
+   ],
+   "words": [
+    {
+     "t": "It",
+     "f": 5656
+    },
+    {
+     "t": "lands",
+     "f": 5658
+    },
+    {
+     "t": "on",
+     "f": 5667
+    },
+    {
+     "t": "Daniel's",
+     "f": 5671
+    },
+    {
+     "t": "request",
+     "f": 5682
+    },
+    {
+     "t": "as",
+     "f": 5711
+    },
+    {
+     "t": "a",
+     "f": 5715
+    },
+    {
+     "t": "Jira",
+     "f": 5717
+    },
+    {
+     "t": "comment",
+     "f": 5726
+    },
+    {
+     "t": "the",
+     "f": 5750
+    },
+    {
+     "t": "plan",
+     "f": 5752
+    },
+    {
+     "t": "takes",
+     "f": 5763
+    },
+    {
+     "t": "the",
+     "f": 5770
+    },
+    {
+     "t": "recorded",
+     "f": 5772
+    },
+    {
+     "t": "assignees",
+     "f": 5785
+    },
+    {
+     "t": "as",
+     "f": 5815
+    },
+    {
+     "t": "given",
+     "f": 5822
+    },
+    {
+     "t": "no",
+     "f": 5845
+    },
+    {
+     "t": "assigned",
+     "f": 5851
+    },
+    {
+     "t": "person",
+     "f": 5862
+    },
+    {
+     "t": "works",
+     "f": 5871
+    },
+    {
+     "t": "on",
+     "f": 5880
+    },
+    {
+     "t": "two",
+     "f": 5885
+    },
+    {
+     "t": "tasks",
+     "f": 5892
+    },
+    {
+     "t": "at",
+     "f": 5905
+    },
+    {
+     "t": "once",
+     "f": 5907
+    },
+    {
+     "t": "and",
+     "f": 5931
+    },
+    {
+     "t": "it",
+     "f": 5935
+    },
+    {
+     "t": "is",
+     "f": 5937
+    },
+    {
+     "t": "not",
+     "f": 5939
+    },
+    {
+     "t": "a",
+     "f": 5948
+    },
+    {
+     "t": "delivery",
+     "f": 5950
+    },
+    {
+     "t": "guarantee",
+     "f": 5962
+    }
+   ]
+  },
+  {
+   "id": "N21G",
+   "shot": "S19",
+   "from": 6021,
+   "to": 6181,
+   "text": "With Teamwork Graph connected, the date is written there too, named for Daniel's request.",
+   "file": "audio/vo/N21G.wav",
+   "cues": [
+    {
+     "from": 6022,
+     "to": 6071,
+     "text": "With Teamwork Graph connected,"
+    },
+    {
+     "from": 6076,
+     "to": 6181,
+     "text": "the date is written there too, named for Daniel's request."
+    }
+   ],
+   "words": [
+    {
+     "t": "With",
+     "f": 6022
+    },
+    {
+     "t": "Teamwork",
+     "f": 6026
+    },
+    {
+     "t": "Graph",
+     "f": 6039
+    },
+    {
+     "t": "connected",
+     "f": 6050
+    },
+    {
+     "t": "the",
+     "f": 6076
+    },
+    {
+     "t": "date",
+     "f": 6079
+    },
+    {
+     "t": "is",
+     "f": 6093
+    },
+    {
+     "t": "written",
+     "f": 6099
+    },
+    {
+     "t": "there",
+     "f": 6108
+    },
+    {
+     "t": "too",
+     "f": 6114
+    },
+    {
+     "t": "named",
+     "f": 6139
+    },
+    {
+     "t": "for",
+     "f": 6146
+    },
+    {
+     "t": "Daniel's",
+     "f": 6149
+    },
+    {
+     "t": "request",
+     "f": 6161
+    }
+   ]
+  },
+  {
+   "id": "N22",
+   "shot": "S13",
+   "from": 6220,
+   "to": 6492,
+   "text": "When the plan slips, the daily check flags it, and Northwind proves again. A new proof, step and signed head cross: twenty-one, was fourteen.",
+   "file": "audio/vo/N22.wav",
+   "cues": [
+    {
+     "from": 6221,
+     "to": 6304,
+     "text": "When the plan slips, the daily check flags it,"
+    },
+    {
+     "from": 6310,
+     "to": 6364,
+     "text": "and Northwind proves again."
+    },
+    {
+     "from": 6369,
+     "to": 6492,
+     "text": "A new proof, step and signed head cross: twenty-one, was fourteen."
+    }
+   ],
+   "words": [
+    {
+     "t": "When",
+     "f": 6221
+    },
+    {
+     "t": "the",
+     "f": 6223
+    },
+    {
+     "t": "plan",
+     "f": 6225
+    },
+    {
+     "t": "slips",
+     "f": 6234
+    },
+    {
+     "t": "the",
+     "f": 6259
+    },
+    {
+     "t": "daily",
+     "f": 6263
+    },
+    {
+     "t": "check",
+     "f": 6272
+    },
+    {
+     "t": "flags",
+     "f": 6279
+    },
+    {
+     "t": "it",
+     "f": 6294
+    },
+    {
+     "t": "and",
+     "f": 6310
+    },
+    {
+     "t": "Northwind",
+     "f": 6314
+    },
+    {
+     "t": "proves",
+     "f": 6337
+    },
+    {
+     "t": "again",
+     "f": 6348
+    },
+    {
+     "t": "A",
+     "f": 6369
+    },
+    {
+     "t": "new",
+     "f": 6370
+    },
+    {
+     "t": "proof",
+     "f": 6377
+    },
+    {
+     "t": "step",
+     "f": 6401
+    },
+    {
+     "t": "and",
+     "f": 6411
+    },
+    {
+     "t": "signed",
+     "f": 6413
+    },
+    {
+     "t": "head",
+     "f": 6424
+    },
+    {
+     "t": "cross",
+     "f": 6430
+    },
+    {
+     "t": "twenty-one",
+     "f": 6455
+    },
+    {
+     "t": "was",
+     "f": 6469
+    },
+    {
+     "t": "fourteen",
+     "f": 6473
+    }
+   ]
+  },
+  {
+   "id": "N25",
+   "shot": "I6",
+   "from": 6522,
+   "to": 6775,
+   "text": "Every step rests on an append-only log of work events, with signed fingerprints. A partner who has received one can detect a later rewrite.",
+   "file": "audio/vo/N25.wav",
+   "cues": [
+    {
+     "from": 6522,
+     "to": 6633,
+     "text": "Every step rests on an append-only log of work events,"
+    },
+    {
+     "from": 6633,
+     "to": 6676,
+     "text": "with signed fingerprints."
+    },
+    {
+     "from": 6676,
+     "to": 6775,
+     "text": "A partner who has received one can detect a later rewrite."
+    }
+   ],
+   "words": [
+    {
+     "t": "Every",
+     "f": 6522
+    },
+    {
+     "t": "step",
+     "f": 6529
+    },
+    {
+     "t": "rests",
+     "f": 6537
+    },
+    {
+     "t": "on",
+     "f": 6552
+    },
+    {
+     "t": "an",
+     "f": 6556
+    },
+    {
+     "t": "append-only",
+     "f": 6558
+    },
+    {
+     "t": "log",
+     "f": 6580
+    },
+    {
+     "t": "of",
+     "f": 6595
+    },
+    {
+     "t": "work",
+     "f": 6598
+    },
+    {
+     "t": "events",
+     "f": 6606
+    },
+    {
+     "t": "with",
+     "f": 6630
+    },
+    {
+     "t": "signed",
+     "f": 6633
+    },
+    {
+     "t": "fingerprints",
+     "f": 6643
+    },
+    {
+     "t": "A",
+     "f": 6674
+    },
+    {
+     "t": "partner",
+     "f": 6676
+    },
+    {
+     "t": "who",
+     "f": 6687
+    },
+    {
+     "t": "has",
+     "f": 6689
+    },
+    {
+     "t": "received",
+     "f": 6694
+    },
+    {
+     "t": "one",
+     "f": 6708
+    },
+    {
+     "t": "can",
+     "f": 6720
+    },
+    {
+     "t": "detect",
+     "f": 6724
+    },
+    {
+     "t": "a",
+     "f": 6744
+    },
+    {
+     "t": "later",
+     "f": 6746
+    },
+    {
+     "t": "rewrite",
+     "f": 6758
+    }
+   ]
+  },
+  {
+   "id": "N26",
+   "shot": "S14",
+   "from": 6853,
+   "to": 6967,
+   "text": "The ticket closes. Daniel opens the Inspector to sign it off.",
+   "file": "audio/vo/N26.wav",
+   "cues": [
+    {
+     "from": 6853,
+     "to": 6967,
+     "text": "The ticket closes. Daniel opens the Inspector to sign it off."
+    }
+   ],
+   "words": [
+    {
+     "t": "The",
+     "f": 6853
+    },
+    {
+     "t": "ticket",
+     "f": 6855
+    },
+    {
+     "t": "closes",
+     "f": 6866
+    },
+    {
+     "t": "Daniel",
+     "f": 6898
+    },
+    {
+     "t": "opens",
+     "f": 6912
+    },
+    {
+     "t": "the",
+     "f": 6922
+    },
+    {
+     "t": "Inspector",
+     "f": 6923
+    },
+    {
+     "t": "to",
+     "f": 6941
+    },
+    {
+     "t": "sign",
+     "f": 6944
+    },
+    {
+     "t": "it",
+     "f": 6953
+    },
+    {
+     "t": "off",
+     "f": 6954
+    }
+   ]
+  },
+  {
+   "id": "N27",
+   "shot": "S14",
+   "from": 6976,
+   "to": 7158,
+   "text": "Everything that crossed to or from Northwind is on one page. If it isn't listed, it didn't cross.",
+   "file": "audio/vo/N27.wav",
+   "cues": [
+    {
+     "from": 6976,
+     "to": 7090,
+     "text": "Everything that crossed to or from Northwind is on one page."
+    },
+    {
+     "from": 7096,
+     "to": 7158,
+     "text": "If it isn't listed, it didn't cross."
+    }
+   ],
+   "words": [
+    {
+     "t": "Everything",
+     "f": 6976
+    },
+    {
+     "t": "that",
+     "f": 6988
+    },
+    {
+     "t": "crossed",
+     "f": 6991
+    },
+    {
+     "t": "to",
+     "f": 7004
+    },
+    {
+     "t": "or",
+     "f": 7021
+    },
+    {
+     "t": "from",
+     "f": 7025
+    },
+    {
+     "t": "Northwind",
+     "f": 7029
+    },
+    {
+     "t": "is",
+     "f": 7054
+    },
+    {
+     "t": "on",
+     "f": 7058
+    },
+    {
+     "t": "one",
+     "f": 7062
+    },
+    {
+     "t": "page",
+     "f": 7068
+    },
+    {
+     "t": "If",
+     "f": 7096
+    },
+    {
+     "t": "it",
+     "f": 7098
+    },
+    {
+     "t": "isn't",
+     "f": 7100
+    },
+    {
+     "t": "listed",
+     "f": 7106
+    },
+    {
+     "t": "it",
+     "f": 7127
+    },
+    {
+     "t": "didn't",
+     "f": 7130
+    },
+    {
+     "t": "cross",
+     "f": 7136
+    }
+   ]
+  },
+  {
+   "id": "N28",
+   "shot": "S14",
+   "from": 7167,
+   "to": 7332,
+   "text": "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks.",
+   "file": "audio/vo/N28.wav",
+   "cues": [
+    {
+     "from": 7167,
+     "to": 7332,
+     "text": "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks."
+    }
+   ],
+   "words": [
+    {
+     "t": "Ranges",
+     "f": 7167
+    },
+    {
+     "t": "Yes",
+     "f": 7195
+    },
+    {
+     "t": "or",
+     "f": 7201
+    },
+    {
+     "t": "no",
+     "f": 7203
+    },
+    {
+     "t": "Fingerprints",
+     "f": 7225
+    },
+    {
+     "t": "Two",
+     "f": 7256
+    },
+    {
+     "t": "dates",
+     "f": 7261
+    },
+    {
+     "t": "No",
+     "f": 7288
+    },
+    {
+     "t": "file",
+     "f": 7292
+    },
+    {
+     "t": "no",
+     "f": 7304
+    },
+    {
+     "t": "tasks",
+     "f": 7309
+    }
+   ]
+  },
+  {
+   "id": "N29",
+   "shot": "S15",
+   "from": 7356,
+   "to": 7577,
+   "text": "He forwards the signed transcript to his auditor, unedited, and one offline page checks that it is whole, signed and closed.",
+   "file": "audio/vo/N29.wav",
+   "cues": [
+    {
+     "from": 7356,
+     "to": 7460,
+     "text": "He forwards the signed transcript to his auditor, unedited,"
+    },
+    {
+     "from": 7466,
+     "to": 7577,
+     "text": "and one offline page checks that it is whole, signed and closed."
+    }
+   ],
+   "words": [
+    {
+     "t": "He",
+     "f": 7356
+    },
+    {
+     "t": "forwards",
+     "f": 7358
+    },
+    {
+     "t": "the",
+     "f": 7371
+    },
+    {
+     "t": "signed",
+     "f": 7374
+    },
+    {
+     "t": "transcript",
+     "f": 7386
+    },
+    {
+     "t": "to",
+     "f": 7407
+    },
+    {
+     "t": "his",
+     "f": 7410
+    },
+    {
+     "t": "auditor",
+     "f": 7413
+    },
+    {
+     "t": "unedited",
+     "f": 7438
+    },
+    {
+     "t": "and",
+     "f": 7466
+    },
+    {
+     "t": "one",
+     "f": 7471
+    },
+    {
+     "t": "offline",
+     "f": 7478
+    },
+    {
+     "t": "page",
+     "f": 7492
+    },
+    {
+     "t": "checks",
+     "f": 7501
+    },
+    {
+     "t": "that",
+     "f": 7512
+    },
+    {
+     "t": "it",
+     "f": 7515
+    },
+    {
+     "t": "is",
+     "f": 7517
+    },
+    {
+     "t": "whole",
+     "f": 7520
+    },
+    {
+     "t": "signed",
+     "f": 7540
+    },
+    {
+     "t": "and",
+     "f": 7555
+    },
+    {
+     "t": "closed",
+     "f": 7557
+    }
+   ]
+  },
+  {
+   "id": "N30",
+   "shot": "S16",
+   "from": 7618,
+   "to": 7906,
+   "text": "Veil also lists what it does not ensure: protection depends on labels, the proof setup is for development and not production-secure, and there has been no independent review.",
+   "file": "audio/vo/N30.wav",
+   "cues": [
+    {
+     "from": 7618,
+     "to": 7692,
+     "text": "Veil also lists what it does not ensure:"
+    },
+    {
+     "from": 7698,
+     "to": 7857,
+     "text": "protection depends on labels, the proof setup is for development and not production-secure,"
+    },
+    {
+     "from": 7857,
+     "to": 7906,
+     "text": "and there has been no independent review."
+    }
+   ],
+   "words": [
+    {
+     "t": "Veil",
+     "f": 7618
+    },
+    {
+     "t": "also",
+     "f": 7629
+    },
+    {
+     "t": "lists",
+     "f": 7640
+    },
+    {
+     "t": "what",
+     "f": 7652
+    },
+    {
+     "t": "it",
+     "f": 7655
+    },
+    {
+     "t": "does",
+     "f": 7658
+    },
+    {
+     "t": "not",
+     "f": 7663
+    },
+    {
+     "t": "ensure",
+     "f": 7673
+    },
+    {
+     "t": "protection",
+     "f": 7698
+    },
+    {
+     "t": "depends",
+     "f": 7712
+    },
+    {
+     "t": "on",
+     "f": 7721
+    },
+    {
+     "t": "labels",
+     "f": 7725
+    },
+    {
+     "t": "the",
+     "f": 7747
+    },
+    {
+     "t": "proof",
+     "f": 7751
+    },
+    {
+     "t": "setup",
+     "f": 7759
+    },
+    {
+     "t": "is",
+     "f": 7773
+    },
+    {
+     "t": "for",
+     "f": 7776
+    },
+    {
+     "t": "development",
+     "f": 7779
+    },
+    {
+     "t": "and",
+     "f": 7805
+    },
+    {
+     "t": "not",
+     "f": 7808
+    },
+    {
+     "t": "production-secure",
+     "f": 7816
+    },
+    {
+     "t": "and",
+     "f": 7854
+    },
+    {
+     "t": "there",
+     "f": 7857
+    },
+    {
+     "t": "has",
+     "f": 7860
+    },
+    {
+     "t": "been",
+     "f": 7863
+    },
+    {
+     "t": "no",
+     "f": 7869
+    },
+    {
+     "t": "independent",
+     "f": 7878
+    },
+    {
+     "t": "review",
+     "f": 7892
+    }
+   ]
+  },
+  {
+   "id": "N32",
+   "shot": "forge",
+   "from": 7933,
+   "to": 8198,
+   "text": "One Forge app does all of it: panels in Jira Service Management and Jira, a web trigger between sites, scheduled checks, and storage.",
+   "file": "audio/vo/N32.wav",
+   "cues": [
+    {
+     "from": 7933,
+     "to": 8001,
+     "text": "One Forge app does all of it:"
+    },
+    {
+     "from": 8004,
+     "to": 8081,
+     "text": "panels in Jira Service Management and Jira,"
+    },
+    {
+     "from": 8088,
+     "to": 8198,
+     "text": "a web trigger between sites, scheduled checks, and storage."
+    }
+   ],
+   "words": [
+    {
+     "t": "One",
+     "f": 7933
+    },
+    {
+     "t": "Forge",
+     "f": 7939
+    },
+    {
+     "t": "app",
+     "f": 7950
+    },
+    {
+     "t": "does",
+     "f": 7965
+    },
+    {
+     "t": "all",
+     "f": 7979
+    },
+    {
+     "t": "of",
+     "f": 7987
+    },
+    {
+     "t": "it",
+     "f": 7990
+    },
+    {
+     "t": "panels",
+     "f": 8004
+    },
+    {
+     "t": "in",
+     "f": 8016
+    },
+    {
+     "t": "Jira",
+     "f": 8020
+    },
+    {
+     "t": "Service",
+     "f": 8030
+    },
+    {
+     "t": "Management",
+     "f": 8041
+    },
+    {
+     "t": "and",
+     "f": 8056
+    },
+    {
+     "t": "Jira",
+     "f": 8059
+    },
+    {
+     "t": "a",
+     "f": 8088
+    },
+    {
+     "t": "web",
+     "f": 8090
+    },
+    {
+     "t": "trigger",
+     "f": 8099
+    },
+    {
+     "t": "between",
+     "f": 8107
+    },
+    {
+     "t": "sites",
+     "f": 8118
+    },
+    {
+     "t": "scheduled",
+     "f": 8140
+    },
+    {
+     "t": "checks",
+     "f": 8153
+    },
+    {
+     "t": "and",
+     "f": 8174
+    },
+    {
+     "t": "storage",
+     "f": 8178
+    }
+   ]
+  },
+  {
+   "id": "N31",
+   "shot": "impact",
+   "from": 8225,
+   "to": 8488,
+   "text": "Tickets stuck on 'we can't send that' can move. Support diagnoses without holding anyone's tokens, and the security lead signs off from one page.",
+   "file": "audio/vo/N31.wav",
+   "cues": [
+    {
+     "from": 8225,
+     "to": 8292,
+     "text": "Tickets stuck on 'we can't send that' can move."
+    },
+    {
+     "from": 8293,
+     "to": 8400,
+     "text": "Support diagnoses without holding anyone's tokens,"
+    },
+    {
+     "from": 8405,
+     "to": 8488,
+     "text": "and the security lead signs off from one page."
+    }
+   ],
+   "words": [
+    {
+     "t": "Tickets",
+     "f": 8225
+    },
+    {
+     "t": "stuck",
+     "f": 8234
+    },
+    {
+     "t": "on",
+     "f": 8241
+    },
+    {
+     "t": "we",
+     "f": 8243
+    },
+    {
+     "t": "can't",
+     "f": 8247
+    },
+    {
+     "t": "send",
+     "f": 8255
+    },
+    {
+     "t": "that",
+     "f": 8263
+    },
+    {
+     "t": "can",
+     "f": 8267
+    },
+    {
+     "t": "move",
+     "f": 8271
+    },
+    {
+     "t": "Support",
+     "f": 8293
+    },
+    {
+     "t": "diagnoses",
+     "f": 8308
+    },
+    {
+     "t": "without",
+     "f": 8334
+    },
+    {
+     "t": "holding",
+     "f": 8347
+    },
+    {
+     "t": "anyone's",
+     "f": 8362
+    },
+    {
+     "t": "tokens",
+     "f": 8375
+    },
+    {
+     "t": "and",
+     "f": 8405
+    },
+    {
+     "t": "the",
+     "f": 8407
+    },
+    {
+     "t": "security",
+     "f": 8410
+    },
+    {
+     "t": "lead",
+     "f": 8432
+    },
+    {
+     "t": "signs",
+     "f": 8438
+    },
+    {
+     "t": "off",
+     "f": 8451
+    },
+    {
+     "t": "from",
+     "f": 8458
+    },
+    {
+     "t": "one",
+     "f": 8464
+    },
+    {
+     "t": "page",
+     "f": 8470
+    }
+   ]
+  },
+  {
+   "id": "N31B",
+   "shot": "impact",
+   "from": 8497,
+   "to": 8707,
+   "text": "And as support moves to AI agents, the agent you watched found the cause without ever being handed the data.",
+   "file": "audio/vo/N31B.wav",
+   "cues": [
+    {
+     "from": 8497,
+     "to": 8589,
+     "text": "And as support moves to AI agents,"
+    },
+    {
+     "from": 8589,
+     "to": 8648,
+     "text": "the agent you watched found the cause"
+    },
+    {
+     "from": 8648,
+     "to": 8707,
+     "text": "without ever being handed the data."
+    }
+   ],
+   "words": [
+    {
+     "t": "And",
+     "f": 8497
+    },
+    {
+     "t": "as",
+     "f": 8503
+    },
+    {
+     "t": "support",
+     "f": 8507
+    },
+    {
+     "t": "moves",
+     "f": 8523
+    },
+    {
+     "t": "to",
+     "f": 8538
+    },
+    {
+     "t": "AI",
+     "f": 8548
+    },
+    {
+     "t": "agents",
+     "f": 8563
+    },
+    {
+     "t": "the",
+     "f": 8589
+    },
+    {
+     "t": "agent",
+     "f": 8596
+    },
+    {
+     "t": "you",
+     "f": 8608
+    },
+    {
+     "t": "watched",
+     "f": 8612
+    },
+    {
+     "t": "found",
+     "f": 8626
+    },
+    {
+     "t": "the",
+     "f": 8632
+    },
+    {
+     "t": "cause",
+     "f": 8634
+    },
+    {
+     "t": "without",
+     "f": 8648
+    },
+    {
+     "t": "ever",
+     "f": 8660
+    },
+    {
+     "t": "being",
+     "f": 8667
+    },
+    {
+     "t": "handed",
+     "f": 8676
+    },
+    {
+     "t": "the",
+     "f": 8688
+    },
+    {
+     "t": "data",
+     "f": 8690
+    }
+   ]
+  },
+  {
+   "id": "N33",
+   "shot": "end",
+   "from": 8743,
+   "to": 8823,
+   "text": "Veil. Answers cross. Data doesn't.",
+   "file": "audio/vo/N33.wav",
+   "cues": [
+    {
+     "from": 8743,
+     "to": 8823,
+     "text": "Veil. Answers cross. Data doesn't."
+    }
+   ],
+   "words": [
+    {
+     "t": "Veil",
+     "f": 8743
+    },
+    {
+     "t": "Answers",
+     "f": 8765
+    },
+    {
+     "t": "cross",
+     "f": 8775
+    },
+    {
+     "t": "Data",
+     "f": 8804
+    },
+    {
+     "t": "doesn't",
+     "f": 8811
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "mood": "cold",
+   "from": 0,
+   "to": 695
+  },
+  {
+   "mood": "intro",
+   "from": 695,
+   "to": 1305
+  },
+  {
+   "mood": "main",
+   "from": 1305,
+   "to": 2992
+  },
+  {
+   "mood": "tense",
+   "from": 2992,
+   "to": 3372
+  },
+  {
+   "mood": "main",
+   "from": 3372,
+   "to": 4686
+  },
+  {
+   "mood": "quiet",
+   "from": 4686,
+   "to": 4969
+  },
+  {
+   "mood": "build",
+   "from": 4969,
+   "to": 5646
+  },
+  {
+   "mood": "resolve",
+   "from": 5646,
+   "to": 6211
+  },
+  {
+   "mood": "tense",
+   "from": 6211,
+   "to": 6516
+  },
+  {
+   "mood": "resolve",
+   "from": 6516,
+   "to": 8216
+  },
+  {
+   "mood": "swell",
+   "from": 8216,
+   "to": 8725
+  },
+  {
+   "mood": "end",
+   "from": 8725,
+   "to": 8889
+  }
+ ],
+ "hits": [
+  {
+   "kind": "title",
+   "at": 695
+  },
+  {
+   "kind": "act",
+   "at": 4686
+  },
+  {
+   "kind": "proof",
+   "at": 5287
+  },
+  {
+   "kind": "act",
+   "at": 6793
+  },
+  {
+   "kind": "end",
+   "at": 8725
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "pk.demoapp.auth/1",
+  "product": "DemoApp",
+  "schema": "sch.har/1",
+  "symptom": "Users are logged out unexpectedly",
+  "causes": [
+    {
+      "id": "cz.refresh-fails",
+      "title": "Token refresh requests are failing",
+      "explain": "The refresh endpoint returns errors, so sessions cannot be renewed.",
+      "fix": "Check the refresh endpoint's availability and the client's retry logic.",
+      "expect": {
+        "pb.count-401": [1, 2, 3],
+        "pb.count-5xx": [1, 2],
+        "pb.refresh-errors": [true],
+        "pb.401-soon-after-refresh": [0],
+        "pb.401-long-after-refresh": [1, 2],
+        "pb.api-without-auth": [false],
+        "pb.cookie-unchanged": [true],
+        "pb.expired-code": [1, 2]
+      }
+    },
+    {
+      "id": "cz.old-cookie",
+      "title": "The old session cookie is still sent after a refresh",
+      "explain": "After a refresh the client may keep sending the previous session cookie, which the server rejects.",
+      "fix": "Check that the client replaces its stored session cookie as soon as a refresh response arrives.",
+      "expect": {
+        "pb.count-401": [1, 2, 3],
+        "pb.count-5xx": [0],
+        "pb.refresh-errors": [false],
+        "pb.401-soon-after-refresh": [1, 2],
+        "pb.401-long-after-refresh": [0],
+        "pb.api-without-auth": [false],
+        "pb.cookie-unchanged": [true, false],
+        "pb.expired-code": [1, 2]
+      }
+    },
+    {
+      "id": "cz.clock-skew",
+      "title": "Tokens are treated as expired too early",
+      "explain": "The client and server may disagree about the time, so a token looks expired before it is.",
+      "fix": "Compare the client and server clocks and the token lifetime the client assumes.",
+      "expect": {
+        "pb.count-401": [1, 2, 3],
+        "pb.count-5xx": [0],
+        "pb.refresh-errors": [false],
+        "pb.401-soon-after-refresh": [1, 2],
+        "pb.401-long-after-refresh": [1, 2],
+        "pb.api-without-auth": [false],
+        "pb.cookie-unchanged": [true, false],
+        "pb.expired-code": [1, 2]
+      }
+    },
+    {
+      "id": "cz.no-credentials",
+      "title": "Some API requests are sent without credentials",
+      "explain": "Some API calls may leave the client with no authorization header, so the server rejects them.",
+      "fix": "Check which client code paths build API requests and whether each one attaches credentials.",
+      "expect": {
+        "pb.count-401": [1, 2, 3],
+        "pb.count-5xx": [0],
+        "pb.refresh-errors": [false],
+        "pb.401-soon-after-refresh": [0],
+        "pb.401-long-after-refresh": [1, 2],
+        "pb.api-without-auth": [true],
+        "pb.cookie-unchanged": [true],
+        "pb.expired-code": [0]
+      }
+    },
+    {
+      "id": "cz.server-errors",
+      "title": "Server errors unrelated to authentication",
+      "explain": "The server may be failing for reasons that have nothing to do with sign-in.",
+      "fix": "Look at the server-side error logs for the failing endpoints; authentication may be fine.",
+      "expect": {
+        "pb.count-401": [0],
+        "pb.count-5xx": [1, 2],
+        "pb.refresh-errors": [true, false],
+        "pb.401-soon-after-refresh": [0],
+        "pb.401-long-after-refresh": [0],
+        "pb.api-without-auth": [false],
+        "pb.cookie-unchanged": [true],
+        "pb.expired-code": [0]
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "pb.count-401",
+      "text": "from requests where status == 401 return count() in buckets [0, 1, 5, 20]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.count-5xx",
+      "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.refresh-errors",
+      "text": "from requests where kind == \"token_refresh\" and status >= 400 return exists() as bool",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.401-soon-after-refresh",
+      "text": "from requests where status == 401 and after(kind == \"token_refresh\", within 2000ms) return count() in buckets [0, 1, 5]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.401-long-after-refresh",
+      "text": "from requests where status == 401 and not after(kind == \"token_refresh\", within 60000ms) return count() in buckets [0, 1, 5]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.api-without-auth",
+      "text": "from requests where kind == \"api\" and has_header(\"authorization\") == 0 return exists() as bool",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.cookie-unchanged",
+      "text": "from requests where kind == \"api\" return same(first.header(\"cookie\"), last.header(\"cookie\")) as bool",
+      "label": "secret",
+      "costBits": 1
+    },
+    {
+      "id": "pb.expired-code",
+      "text": "from requests where error_code == \"E_AUTH_EXPIRED\" return count() in buckets [0, 1, 5]",
+      "label": "public",
+      "costBits": 0
+    }
+  ]
+}

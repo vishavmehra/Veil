@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Veil U-01 spike</title>
+  <!-- No inline script, no inline style: Forge Custom UI serves a CSP and inline needs extra permissions. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Veil U-01 spike: WebAssembly, Web Workers, File API</h1>
+  <p class="note">Throwaway. No network calls except a same-origin fetch of <code>add.wasm</code>. File content is never printed, only name, size and line count.</p>
+
+  <h2>Environment (info)</h2>
+  <pre id="env"></pre>
+
+  <h2>Automatic checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>Manual checks</h2>
+  <p><label>Pick a file: <input type="file" id="file-input"></label></p>
+  <div id="drop-zone" tabindex="0">Drop a local file here</div>
+
+  <h2>CSP violations seen</h2>
+  <pre id="violations">none</pre>
+</body>
+</html>

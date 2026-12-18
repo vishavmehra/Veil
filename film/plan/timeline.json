@@ -1,0 +1,622 @@
+{
+ "note": "The edit, shot by shot. audio/plan.py turns this, plan/script.json and audio/vo-lines.json into plan/PLAN.json (every frame number). A shot lasts max(min, pre + its narration + gaps + post). A shot or line with `if: X` is kept only when plan/live.json says X is true; `unless: X` only when it is false. Live slots are filled by public/captures/<slot>.mp4 (plan/shots.json says how each is recorded); until then the film shows a labelled placeholder. A shot with `pair: X` lasts as long as the longer of itself and X (X evaluated as if its own condition held), so a live beat and its fallback take the same time (a list pair, as on AG, takes the sum of those slots) and the cut's length does not depend on which live slots were captured.",
+ "gap": 0.3,
+ "shots": [
+  {
+   "id": "cold1",
+   "kind": "motion",
+   "comp": "ColdAsk",
+   "pre": 0.4,
+   "post": 0.2,
+   "music": "cold"
+  },
+  {
+   "id": "cold2",
+   "kind": "motion",
+   "comp": "ColdLog",
+   "pre": 0.2,
+   "post": 0.3,
+   "music": "cold"
+  },
+  {
+   "id": "cold3",
+   "kind": "motion",
+   "comp": "ColdCross",
+   "pre": 0.2,
+   "post": 0.2,
+   "music": "cold"
+  },
+  {
+   "id": "title",
+   "kind": "motion",
+   "comp": "Title",
+   "pre": 0.5,
+   "post": 0.6,
+   "min": 5,
+   "music": "intro",
+   "hit": "title",
+   "under": "S02"
+  },
+  {
+   "id": "cast",
+   "kind": "motion",
+   "comp": "Cast",
+   "pre": 0.4,
+   "post": 0.5,
+   "music": "intro",
+   "chips": [
+    "Fictional companies, real Atlassian sites"
+   ]
+  },
+  {
+   "id": "S02",
+   "kind": "live",
+   "slot": "S02",
+   "pre": 0.6,
+   "post": 0.9,
+   "music": "main",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Jira Service Management · Harbor's own service desk · Veil panel"
+   },
+   "chips": [
+    "Sample trace file, generated for the demo"
+   ],
+   "overlay": {
+    "comp": "Net",
+    "if": "NET"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "insert",
+   "comp": "Labels",
+   "pre": 0.3,
+   "post": 0.4,
+   "music": "main"
+  },
+  {
+   "id": "S03",
+   "kind": "live",
+   "slot": "S03",
+   "pre": 0.5,
+   "post": 0.9,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Jira · issue panel · Diagnose"
+   }
+  },
+  {
+   "id": "I2",
+   "kind": "insert",
+   "comp": "Gate",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "main"
+  },
+  {
+   "id": "S04",
+   "kind": "split",
+   "left": "S04L",
+   "right": "S04R",
+   "pre": 0.4,
+   "post": 0.8,
+   "music": "main",
+   "labels": [
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "questions arrive"
+    },
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "answers arrive"
+    }
+   ],
+   "chips": [
+    "Waits shortened"
+   ]
+  },
+  {
+   "id": "S05",
+   "kind": "live",
+   "slot": "S05",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Jira · issue panel · diagnosis"
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "live",
+   "slot": "S06",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "tense",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "two questions meant to be refused"
+   },
+   "chips": [
+    {
+     "text": "Typing trimmed",
+     "if": "TWO_SITES"
+    },
+    {
+     "text": "Demo controls",
+     "unless": "TWO_SITES"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "kind": "split",
+   "left": "S07L",
+   "right": "S07R",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "labels": [
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "budget meter"
+    },
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "Priya asks about a Secret value"
+    }
+   ],
+   "chips": [
+    {
+     "text": "Typing trimmed",
+     "if": "TWO_SITES"
+    },
+    {
+     "text": "Demo control",
+     "unless": "TWO_SITES"
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "kind": "insert",
+   "comp": "Ledger",
+   "pre": 0.2,
+   "post": 0.6,
+   "music": "main"
+  },
+  {
+   "id": "I4",
+   "kind": "insert",
+   "comp": "Model",
+   "pre": 0.2,
+   "post": 0.5,
+   "music": "main"
+  },
+  {
+   "id": "S08",
+   "kind": "live",
+   "slot": "S08",
+   "if": "S08",
+   "pre": 0.3,
+   "post": 1.6,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · vendor",
+    "where": "Rovo chat · Veil diagnosis agent"
+   },
+   "pair": "R1",
+   "chips": [
+    "Reply trimmed"
+   ]
+  },
+  {
+   "id": "R1",
+   "kind": "motion",
+   "comp": "Card",
+   "unless": "S08",
+   "pair": "S08",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "card": {
+    "kicker": "rovo:agent · Veil diagnosis agent",
+    "title": "The same agent, in Rovo",
+    "rows": [
+     {
+      "k": "veil-next-probe",
+      "v": "the next typed question, or a diagnosis",
+      "w": "pick"
+     },
+     {
+      "k": "veil-ask-probe",
+      "v": "sends it; Harbor's gate decides",
+      "w": "ask"
+     },
+     {
+      "k": "prompt",
+      "v": "“Never ask for file contents.”",
+      "w": "running"
+     }
+    ],
+    "note": "Declared in the app · not shown running in this film"
+   },
+   "if": "S18"
+  },
+  {
+   "id": "AG",
+   "kind": "motion",
+   "comp": "Card",
+   "unless": [
+    "S08",
+    "S18"
+   ],
+   "pair": [
+    "S08",
+    "S18"
+   ],
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "card": {
+    "kicker": "rovo:agent · rovo:mcp · Veil diagnosis agent · Veil partner query",
+    "title": "Agents, through Rovo and MCP",
+    "rows": [
+     {
+      "k": "veil-next-probe",
+      "v": "the next typed question, or a diagnosis",
+      "w": "Rovo"
+     },
+     {
+      "k": "veil-ask-probe",
+      "v": "sends it; Harbor's gate decides",
+      "w": "actions"
+     },
+     {
+      "k": "four MCP tools",
+      "v": "check a probe · send a probe · list answers · verified dates",
+      "w": "MCP"
+     }
+    ],
+    "code": {
+     "text": "const { probeId } = await callResolver(deps, 'probe.send', { partner, text, schemaId, scope }, caller);",
+     "caption": "src/agent/mcp-tools.ts · the resolver table the issue panel calls",
+     "w": "thin"
+    },
+    "note": "Declared in the app · not shown running in this film"
+   }
+  },
+  {
+   "id": "S18",
+   "kind": "live",
+   "slot": "S18",
+   "if": "S18",
+   "pair": "M1",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "main",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · an outside AI agent",
+    "where": "Atlassian MCP server · Veil partner query tools"
+   },
+   "chips": [
+    "Client window cropped"
+   ]
+  },
+  {
+   "id": "M1",
+   "kind": "motion",
+   "comp": "Card",
+   "unless": "S18",
+   "pair": "S18",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "main",
+   "card": {
+    "kicker": "rovo:mcp · Veil partner query · four tools",
+    "title": "The same gate, for outside AI agents",
+    "rows": [
+     {
+      "k": "Check a probe",
+      "v": "would the gate release it, and what would it cost",
+      "w": "check"
+     },
+     {
+      "k": "Send a probe",
+      "v": "the data owner's gate decides",
+      "w": "send"
+     },
+     {
+      "k": "List answers",
+      "v": "typed values, never file content",
+      "w": "list"
+     },
+     {
+      "k": "Verified dates",
+      "v": "working days per milestone, not a delivery guarantee",
+      "w": "verified"
+     }
+    ],
+    "note": "Declared in the app · an admin turns on exposure · not shown running in this film"
+   },
+   "if": "S08"
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "num": "II",
+   "title": "The date",
+   "min": 1.7,
+   "music": "quiet"
+  },
+  {
+   "id": "S09",
+   "kind": "live",
+   "slot": "S09",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "quiet",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Veil · ask for a verified date"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "live",
+   "slot": "S10",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "build",
+   "label": {
+    "site": "veil-partner.atlassian.net",
+    "who": "Northwind · supplier",
+    "where": "Veil · prepare and send, in this browser"
+   },
+   "chips": [
+    "Proving sped up"
+   ]
+  },
+  {
+   "id": "I5",
+   "kind": "insert",
+   "comp": "Proof",
+   "pre": 0.2,
+   "post": 0.5,
+   "music": "build",
+   "hit": "proof"
+  },
+  {
+   "id": "S11",
+   "kind": "live",
+   "slot": "S11",
+   "pre": 0.3,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "the verified date, then its Jira comment on the request"
+   }
+  },
+  {
+   "id": "S19",
+   "kind": "live",
+   "slot": "S19",
+   "if": "S19",
+   "pair": "G1",
+   "pre": 0.3,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "Teamwork Graph · the verified date as an object"
+   }
+  },
+  {
+   "id": "G1",
+   "kind": "live",
+   "slot": "S11G",
+   "unless": "S19",
+   "pair": "S19",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · customer",
+    "where": "the same Veil comment on the request"
+   },
+   "chips": [
+    "Teamwork Graph: written once an admin connects · not shown live in this film"
+   ]
+  },
+  {
+   "id": "S13",
+   "kind": "split",
+   "left": "S13L",
+   "right": "S13R",
+   "if": "S13",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "tense",
+   "labels": [
+    {
+     "site": "veil-partner.atlassian.net",
+     "who": "Northwind",
+     "where": "a blocking task in Jira, then the re-prove"
+    },
+    {
+     "site": "veil-dev.atlassian.net",
+     "who": "Harbor Bank",
+     "where": "the new step arrives"
+    }
+   ],
+   "chips": [
+    "Next day, after the daily check",
+    "Jira typing trimmed",
+    "Proving sped up"
+   ],
+   "pair": "D1"
+  },
+  {
+   "id": "D1",
+   "kind": "motion",
+   "comp": "Card",
+   "unless": "S13",
+   "pair": "S13",
+   "pre": 0.3,
+   "post": 0.8,
+   "music": "tense",
+   "card": {
+    "kicker": "scheduledTrigger · hourly · each sent date once a day",
+    "title": "The daily check",
+    "rows": [
+     {
+      "k": "reads",
+      "v": "the plan behind each sent date again, as the app",
+      "w": "reads"
+     },
+     {
+      "k": "same step",
+      "v": "nothing is sent",
+      "w": "step"
+     },
+     {
+      "k": "new step",
+      "v": "flagged for refresh, one note on the milestone issue",
+      "w": "flags"
+     },
+     {
+      "k": "proving",
+      "v": "only in Northwind's browser; the trigger never proves",
+      "w": "browser"
+     }
+    ],
+    "note": "A slip is not shown in this film",
+    "code": {
+     "text": "await deps.platform.jira.addComment(sent.milestone, refreshDueNote());",
+     "caption": "src/triggers/bound-check.ts · a new step: one note on the milestone issue, the date marked stale; the trigger never proves",
+     "w": "flags"
+    }
+   }
+  },
+  {
+   "id": "I6",
+   "kind": "insert",
+   "comp": "Log",
+   "pre": 0.2,
+   "post": 0.6,
+   "music": "resolve"
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "num": "III",
+   "title": "The sign-off",
+   "min": 1.7,
+   "music": "resolve"
+  },
+  {
+   "id": "S14",
+   "kind": "live",
+   "slot": "S14",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve",
+   "overlay": "Tally",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · security lead",
+    "where": "Veil · Inspector · what has crossed"
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "live",
+   "slot": "S15",
+   "if": "S15",
+   "pre": 0.2,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank",
+    "where": "signed transcript, checked in the one-file verifier"
+   },
+   "chips": [
+    "Signed with Harbor's own key",
+    "Checks the file is whole, not that answers are correct"
+   ],
+   "pair": "S14D"
+  },
+  {
+   "id": "S14D",
+   "kind": "live",
+   "slot": "S14D",
+   "unless": "S15",
+   "pair": "S15",
+   "pre": 0.2,
+   "post": 1,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Harbor Bank · security lead",
+    "where": "Veil · Inspector · one row opened"
+   }
+  },
+  {
+   "id": "S16",
+   "kind": "live",
+   "slot": "S16",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve",
+   "label": {
+    "site": "veil-dev.atlassian.net",
+    "who": "Veil",
+    "where": "What this proves — and what it does not"
+   }
+  },
+  {
+   "id": "forge",
+   "kind": "motion",
+   "comp": "Forge",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "resolve"
+  },
+  {
+   "id": "impact",
+   "kind": "motion",
+   "comp": "Impact",
+   "pre": 0.3,
+   "post": 0.6,
+   "music": "swell"
+  },
+  {
+   "id": "end",
+   "kind": "motion",
+   "comp": "End",
+   "pre": 0.6,
+   "post": 2.2,
+   "music": "end",
+   "hit": "end"
+  }
+ ]
+}

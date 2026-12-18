@@ -1,0 +1,122 @@
+/* Quiet and exact (design-doc §20): neutral surfaces, system fonts, status shown by a word and a mark as well as by colour. */
+:root {
+  color-scheme: light dark;
+  --ink: #1d2433;
+  --muted: #5b6577;
+  --line: #d3d8e0;
+  --paper: #ffffff;
+  --pass: #0b6b3a;
+  --fail: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e9ef;
+    --muted: #9aa4b5;
+    --line: #333b4a;
+    --paper: #14181f;
+    --pass: #5fd18e;
+    --fail: #ff8a80;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 2rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+p,
+ul {
+  margin: 0.5rem 0;
+}
+li {
+  margin: 0.25rem 0;
+}
+.pick {
+  display: block;
+  margin: 0.5rem 0;
+}
+.pick span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  margin-right: 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.sample span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.verdict {
+  font-weight: 600;
+}
+.verdict.pass,
+li.pass .badge {
+  color: var(--pass);
+}
+.verdict.fail,
+li.fail .badge {
+  color: var(--fail);
+}
+.checks {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.checks li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.badge {
+  display: inline-block;
+  min-width: 7rem;
+  font-weight: 600;
+}
+li.skipped .badge {
+  color: var(--muted);
+}
+code {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+p {
+  overflow-wrap: anywhere;
+}
+/* A timestamp receipt (roadmap §2.2 item 10): the save button and the command that checks the service's own signature. */
+.receipt pre {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

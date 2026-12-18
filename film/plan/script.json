@@ -1,0 +1,259 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "note": "Narration for the Veil film. Every claim is checked against docs/design-doc.md §9.5, §9.6, §11.4, §12.5, §22 and the wording in static/shared/copy.ts (gs.*, tx.bound.*). Lines with `if` are spoken only when that live slot was captured (plan/live.json). Lines with `unless` (one flag or a list) are spoken only when that slot (every slot listed) was NOT captured: each conditional beat has an honest fallback line of about the same length, so the cut holds 4:50 to 4:59 either way (timeline `pair`). scripts/claims.mjs fails on banned wording.",
+ "lines": [
+  {
+   "id": "N01",
+   "shot": "cold1",
+   "text": "Every support ticket stalls on the same five words: can you attach your logs?"
+  },
+  {
+   "id": "N02",
+   "shot": "cold2",
+   "text": "Logs carry live session tokens, cookies and email addresses. Attach them, and your vendor's support desk becomes part of your attack surface."
+  },
+  {
+   "id": "N03",
+   "shot": "cold3",
+   "text": "Veil sends the questions, from a person or an AI agent, to the data instead. Answers cross. Data doesn't."
+  },
+  {
+   "id": "N04",
+   "shot": "title",
+   "text": "Veil is for vendors whose customers can't send logs. One outage, start to finish, on two live Atlassian sites.",
+   "if": "TWO_SITES",
+   "rate": "+8%"
+  },
+  {
+   "id": "N04L",
+   "shot": "title",
+   "text": "Veil is for vendors whose customers can't send logs. One outage, start to finish, on a live Atlassian site.",
+   "unless": "TWO_SITES",
+   "rate": "+8%"
+  },
+  {
+   "id": "N05",
+   "shot": "cast",
+   "text": "Harbor Bank's customers keep getting logged out. Its vendor, Northwind, wants the trace file. Daniel, Harbor's security lead, says no. Tickets like this drag on for weeks."
+  },
+  {
+   "id": "N07",
+   "shot": "S02",
+   "text": "So Daniel opens it inside the support request. It is read in his browser, and it is not uploaded.",
+   "rate": "-13%"
+  },
+  {
+   "id": "N08",
+   "shot": "I1",
+   "text": "Veil labels what it finds: Public, Secret or Sealed. Sealed values, like email addresses, are never used in any answer."
+  },
+  {
+   "id": "N09",
+   "shot": "S03",
+   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks questions, with no language model at all.",
+   "rate": "-12%"
+  },
+  {
+   "id": "N10",
+   "shot": "I2",
+   "text": "Before the file is touched, a checker reads only the wording of each question: may the answer leave, and what does it cost? Filter on a secret, and even the count is secret.",
+   "rate": "-10%"
+  },
+  {
+   "id": "N11",
+   "shot": "S04",
+   "text": "Answers come back as a yes or no, a range, or a pick from a list. Never text from the file.",
+   "rate": "-20%"
+  },
+  {
+   "id": "N12",
+   "shot": "S05",
+   "text": "Three free questions later, the agent names a likely cause. Zero budget spent, and it never saw the file."
+  },
+  {
+   "id": "N13",
+   "shot": "S06",
+   "text": "Now, ask it for the token. Refused: no answer shape can carry it.",
+   "rate": "-10%"
+  },
+  {
+   "id": "N14",
+   "shot": "S06",
+   "text": "Ask about an email address: refused, from the wording alone. It costs nothing, and reveals nothing about the file."
+  },
+  {
+   "id": "N15",
+   "shot": "S07",
+   "text": "Priya can still ask about a secret, in one of three narrow shapes: is the cookie on the first request the same as on the last? One bit, of Daniel's sixteen.",
+   "rate": "-9%"
+  },
+  {
+   "id": "N15B",
+   "shot": "I3",
+   "text": "Twenty questions, with a meter. The price is set by the question, not the answer, and it is never refunded.",
+   "rate": "-7%"
+  },
+  {
+   "id": "N16",
+   "shot": "I4",
+   "text": "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file."
+  },
+  {
+   "id": "N16R",
+   "shot": "S08",
+   "text": "Priya can also ask from Rovo. The agent picks the next question, and Harbor's gate still decides.",
+   "if": "S08",
+   "rate": "-4%"
+  },
+  {
+   "id": "N16RF",
+   "shot": "R1",
+   "text": "The same agent is also declared as a Rovo agent, with two actions, behind the same gate.",
+   "unless": "S08",
+   "rate": "-3%"
+  },
+  {
+   "id": "N16A",
+   "shot": "AG",
+   "text": "The same agent is also declared for Rovo, with two actions, and as four MCP tools for outside AI agents.",
+   "unless": [
+    "S08",
+    "S18"
+   ]
+  },
+  {
+   "id": "N16A2",
+   "shot": "AG",
+   "text": "Each one is thin: it calls the same code as the issue panel, so every question still meets Harbor's gate.",
+   "unless": [
+    "S08",
+    "S18"
+   ]
+  },
+  {
+   "id": "N16M",
+   "shot": "S18",
+   "text": "Outside AI agents get the same gate: four tools on Atlassian's MCP server, to check, send and read typed answers.",
+   "if": "S18",
+   "rate": "+7%"
+  },
+  {
+   "id": "N16MF",
+   "shot": "M1",
+   "text": "And four MCP tools let outside AI agents ask the same typed questions, behind the same gate.",
+   "unless": "S18"
+  },
+  {
+   "id": "N17",
+   "shot": "S09",
+   "text": "Cause found. Now, when is the fix? Harbor wants a date backed by Northwind's plan, without seeing its backlog."
+  },
+  {
+   "id": "N19",
+   "shot": "S10",
+   "text": "Northwind's browser reads its plan and assignees from Jira, and builds a zero-knowledge proof that a workable plan reaches the milestone within a set number of working days."
+  },
+  {
+   "id": "N20",
+   "shot": "I5",
+   "text": "Harbor's site verifies it, and learns a step on a fixed ladder, fourteen working days, and a signed fingerprint of Northwind's history. Not the tasks, not the estimates, not the names."
+  },
+  {
+   "id": "N21",
+   "shot": "S11",
+   "text": "It lands on Daniel's request as a Jira comment: the plan takes the recorded assignees as given, no assigned person works on two tasks at once, and it is not a delivery guarantee."
+  },
+  {
+   "id": "N21G",
+   "shot": "S19",
+   "text": "With Teamwork Graph connected, the date is written there too, named for Daniel's request.",
+   "if": "S19"
+  },
+  {
+   "id": "N21GF",
+   "shot": "G1",
+   "text": "Each verified date can also be written to Teamwork Graph, once an admin connects it.",
+   "unless": "S19",
+   "rate": "-6%"
+  },
+  {
+   "id": "N22",
+   "shot": "S13",
+   "text": "When the plan slips, the daily check flags it, and Northwind proves again. A new proof, step and signed head cross: twenty-one, was fourteen.",
+   "if": "S13"
+  },
+  {
+   "id": "N22F",
+   "shot": "D1",
+   "text": "Each day, Northwind's site reads the plan again. If the step has changed, it flags the date, and only Northwind's browser proves again.",
+   "unless": "S13",
+   "rate": "-1%"
+  },
+  {
+   "id": "N25",
+   "shot": "I6",
+   "text": "Every step rests on an append-only log of work events, with signed fingerprints. A partner who has received one can detect a later rewrite."
+  },
+  {
+   "id": "N26",
+   "shot": "S14",
+   "text": "The ticket closes. Daniel opens the Inspector to sign it off."
+  },
+  {
+   "id": "N27",
+   "shot": "S14",
+   "text": "Everything that crossed to or from Northwind is on one page. If it isn't listed, it didn't cross."
+  },
+  {
+   "id": "N28",
+   "shot": "S14",
+   "text": "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks.",
+   "if": "S13"
+  },
+  {
+   "id": "N28B",
+   "shot": "S14",
+   "text": "Ranges. Yes or no. Fingerprints. A date. No file, no tasks.",
+   "unless": "S13"
+  },
+  {
+   "id": "N29",
+   "shot": "S15",
+   "text": "He forwards the signed transcript to his auditor, unedited, and one offline page checks that it is whole, signed and closed.",
+   "if": "S15"
+  },
+  {
+   "id": "N29B",
+   "shot": "S14D",
+   "text": "Open any row, and it is the record itself: the exact question, the field it used, its cost, and what crossed.",
+   "unless": "S15",
+   "rate": "-3%"
+  },
+  {
+   "id": "N30",
+   "shot": "S16",
+   "text": "Veil also lists what it does not ensure: protection depends on labels, the proof setup is for development and not production-secure, and there has been no independent review."
+  },
+  {
+   "id": "N31",
+   "shot": "impact",
+   "text": "Tickets stuck on 'we can't send that' can move. Support diagnoses without holding anyone's tokens, and the security lead signs off from one page."
+  },
+  {
+   "id": "N31B",
+   "shot": "impact",
+   "text": "And as support moves to AI agents, the agent you watched found the cause without ever being handed the data.",
+   "rate": "-7%"
+  },
+  {
+   "id": "N32",
+   "shot": "forge",
+   "text": "One Forge app does all of it: panels in Jira Service Management and Jira, a web trigger between sites, scheduled checks, and storage."
+  },
+  {
+   "id": "N33",
+   "shot": "end",
+   "text": "Veil. Answers cross. Data doesn't."
+  }
+ ]
+}

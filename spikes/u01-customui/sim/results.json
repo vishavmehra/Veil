@@ -1,0 +1,395 @@
+{
+  "simulated": true,
+  "note": "Simulated CSP; the real Forge frame must still be checked after deploy.",
+  "chrome": "158.0.8127.109",
+  "date": "2026-12-17T11:09:11.297Z",
+  "variants": {
+    "control-no-csp": {
+      "csp": null,
+      "declarable": "n/a (control)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/control-no-csp/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "PASS",
+          "detail": "new Function() works (unsafe-eval active)"
+        },
+        "wasm-main-thread": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "wasm-instantiateStreaming": {
+          "status": "PASS",
+          "detail": "add(2,3)=5, content-type=application/wasm"
+        },
+        "wasm-fetch-bytes": {
+          "status": "PASS",
+          "detail": "add(2,3)=5 via arrayBuffer"
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "worker-blob-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-blob-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": []
+    },
+    "A-strict-self": {
+      "csp": "default-src 'self'; script-src 'self'",
+      "declarable": "yes (no permissions needed)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/A-strict-self/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "FAIL",
+          "detail": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n"
+        },
+        "wasm-main-thread": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\"."
+        },
+        "wasm-instantiateStreaming": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\"."
+        },
+        "wasm-fetch-bytes": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\"."
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "FAIL",
+          "detail": "Error: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\"."
+        },
+        "worker-blob-ping": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "worker-blob-wasm": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": [
+        "script-src blocked eval",
+        "script-src blocked wasm-eval",
+        "script-src blocked wasm-eval",
+        "script-src blocked wasm-eval",
+        "worker-src blocked blob",
+        "worker-src blocked blob"
+      ]
+    },
+    "B-wasm-unsafe-eval": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'",
+      "declarable": "NO (CLI rejects wasm-unsafe-eval)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/B-wasm-unsafe-eval/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "FAIL",
+          "detail": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n"
+        },
+        "wasm-main-thread": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "wasm-instantiateStreaming": {
+          "status": "PASS",
+          "detail": "add(2,3)=5, content-type=application/wasm"
+        },
+        "wasm-fetch-bytes": {
+          "status": "PASS",
+          "detail": "add(2,3)=5 via arrayBuffer"
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "worker-blob-ping": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "worker-blob-wasm": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": [
+        "script-src blocked eval",
+        "worker-src blocked blob",
+        "worker-src blocked blob"
+      ]
+    },
+    "C-unsafe-eval": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval'",
+      "declarable": "yes (content.scripts: unsafe-eval)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/C-unsafe-eval/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "PASS",
+          "detail": "new Function() works (unsafe-eval active)"
+        },
+        "wasm-main-thread": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "wasm-instantiateStreaming": {
+          "status": "PASS",
+          "detail": "add(2,3)=5, content-type=application/wasm"
+        },
+        "wasm-fetch-bytes": {
+          "status": "PASS",
+          "detail": "add(2,3)=5 via arrayBuffer"
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "worker-blob-ping": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "worker-blob-wasm": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": [
+        "worker-src blocked blob",
+        "worker-src blocked blob"
+      ]
+    },
+    "D-unsafe-eval+blob": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval' blob:",
+      "declarable": "yes (content.scripts: unsafe-eval, blob:)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/D-unsafe-eval%2Bblob/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "PASS",
+          "detail": "new Function() works (unsafe-eval active)"
+        },
+        "wasm-main-thread": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "wasm-instantiateStreaming": {
+          "status": "PASS",
+          "detail": "add(2,3)=5, content-type=application/wasm"
+        },
+        "wasm-fetch-bytes": {
+          "status": "PASS",
+          "detail": "add(2,3)=5 via arrayBuffer"
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "worker-blob-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-blob-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": []
+    },
+    "E-wasm-unsafe-eval+blob": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:",
+      "declarable": "NO (CLI rejects wasm-unsafe-eval)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/E-wasm-unsafe-eval%2Bblob/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "FAIL",
+          "detail": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval' blob:\".\n"
+        },
+        "wasm-main-thread": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "wasm-instantiateStreaming": {
+          "status": "PASS",
+          "detail": "add(2,3)=5, content-type=application/wasm"
+        },
+        "wasm-fetch-bytes": {
+          "status": "PASS",
+          "detail": "add(2,3)=5 via arrayBuffer"
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "worker-blob-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-blob-wasm": {
+          "status": "PASS",
+          "detail": "add(2,3)=5"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": [
+        "script-src blocked eval"
+      ]
+    },
+    "F-forge-observed-2025": {
+      "csp": "default-src 'self'; script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'",
+      "declarable": "approximation of header quoted in a 2025 community thread (other directives assumed)",
+      "origin": "http://127.0.0.1:51251",
+      "results": {
+        "env": {
+          "status": "INFO",
+          "detail": "{\"origin\":\"http://127.0.0.1:51251\",\"href\":\"http://127.0.0.1:51251/app/F-forge-observed-2025/index.html\",\"isSecureContext\":true,\"crossOriginIsolated\":false,\"framed\":true,\"sharedArrayBuffer\":\"undefined\",\"webAssembly\":\"object\",\"worker\":\"function\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"}"
+        },
+        "js-eval-info": {
+          "status": "FAIL",
+          "detail": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'\".\n"
+        },
+        "wasm-main-thread": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'\"."
+        },
+        "wasm-instantiateStreaming": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'\"."
+        },
+        "wasm-fetch-bytes": {
+          "status": "FAIL",
+          "detail": "CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'\"."
+        },
+        "worker-file-ping": {
+          "status": "PASS",
+          "detail": "pong"
+        },
+        "worker-file-wasm": {
+          "status": "FAIL",
+          "detail": "Error: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'\"."
+        },
+        "worker-blob-ping": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "worker-blob-wasm": {
+          "status": "FAIL",
+          "detail": "Error: worker error event: blocked or failed to load"
+        },
+        "file-input": {
+          "status": "PASS",
+          "detail": "sample.log, 130 B, 4 lines (read via File.text())"
+        },
+        "drag-drop": {
+          "status": "PASS",
+          "detail": "dropped.log, 34 B, 3 lines (read via File.text())"
+        }
+      },
+      "violations": [
+        "script-src blocked eval",
+        "script-src blocked wasm-eval",
+        "script-src blocked wasm-eval",
+        "script-src blocked wasm-eval",
+        "worker-src blocked blob",
+        "worker-src blocked blob"
+      ]
+    }
+  }
+}

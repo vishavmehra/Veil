@@ -1,0 +1,44 @@
+
+jira:issuePanel ()
+  variant 0 required= ["function","icon","title","key"] props= function,title,title__i18n,displayConditions,icon,allowMultiple,config,key
+  variant 1 required= ["icon","resource","title","key"] props= resource,resolvedResourceEntry,resolver,resourceUploadId,viewportSize,render,renderRuntimeType,title,title__i18n,displayConditions,icon,allowMultiple,config,key
+
+jiraServiceManagement:portalRequestDetailPanel ()
+  variant 0 required= ["title","function","key"] props= title,title__i18n,icon,layout,viewportSize,function,displayConditions,key
+  variant 1 required= ["title","resource","key"] props= title,title__i18n,icon,layout,resolver,resource,resolvedResourceEntry,resourceUploadId,render,renderRuntimeType,displayConditions,key
+
+jira:globalPage ()
+  variant 0 required= ["function","title","key"] props= function,layout,title,title__i18n,icon,pages,sections,displayConditions,key
+  variant 1 required= ["resource","title","key"] props= resource,resolvedResourceEntry,resourceUploadId,resolver,layout,render,renderRuntimeType,title,title__i18n,icon,pages,sections,displayConditions,key
+
+trigger ()
+  variant 0 required= ["events","function","key"] props= events,function,filter,payload,key
+  variant 1 required= ["events","endpoint","key"] props= events,endpoint,filter,payload,key
+
+scheduledTrigger ()
+  variant 0 required= ["function","interval","key"] props= function,interval,filter,key
+  variant 1 required= ["endpoint","interval","key"] props= endpoint,interval,filter,key
+
+webtrigger ()
+  variant 0 required= ["function","key"] props= function,request,response,urlFormat,key
+  variant 1 required= ["endpoint","key"] props= endpoint,request,response,urlFormat,key
+
+rovo:agent ()
+  variant 0 required= ["name","prompt","key"] props= icon,name,description,prompt,followUpPrompt,conversationStarters,actions,skills,key
+
+action ()
+  variant 0 required= ["function","description","actionType","key"] props= description,actionType,function,name,icon,config,resolver,key
+  variant 1 required= ["function","description","actionVerb","key"] props= description,function,name,icon,config,resolver,actionVerb,inputs,outputContext,outputs,key
+  variant 2 required= ["endpoint","description","actionVerb","key"] props= description,name,icon,config,resolver,endpoint,actionVerb,inputs,outputs,key
+  variant 3 required= ["endpoint","description","actionType","key"] props= config,resolver,description,actionType,endpoint,name,icon,key
+
+function ()
+  variant 0 required= ["handler","key"] props= handler,cleanup,outboundAuthContainerId,functions,providers,timeoutSeconds,runtime,key
+
+rovo:skill ()
+  variant 0 required= ["source","key"] props= name,description,source,dependencies,key
+
+rovo:mcp ()
+  variant 0 required= ["name","tools","key"] props= name,tools,key
+
+runtime names: {"description":"Name of the runtime to use for app execution.","title":"name","type":"string","enum":["nodejs20.x","nodejs22.x","nodejs24.x"]}

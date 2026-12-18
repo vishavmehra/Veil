@@ -1,0 +1,494 @@
+{
+ "note": "Every live clip and still the film needs, in capture order. Plan A records the two real sites at once (veil-dev = Harbor Bank, the customer and data owner; veil-partner = Northwind, the vendor and supplier). Plan B is the guided demo on veil-dev alone (one site plays both companies, D-51); a shot falls back to it only when Plan A fails, and then plan/live.json TWO_SITES is false so the narration says 'a live Atlassian site'. Strings under mustShow are copy.ts wording (ids in brackets): the frame must show them legibly, or the shot is retaken. Keep the session short: Forge storage reads cost money on the free plan (B-53), so a page is open only while it is filmed, every take ends on about:blank, and the whole session is planned at about nine minutes of browser time over two days (plan/CAPTURE.md).",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 1,
+  "zoomNote": "No zoom in the browser (CSS zoom would move click targets inside the Forge frames). Panels are enlarged in the edit with plan/edits.json crop."
+ },
+ "urls": {
+  "devVeilPage": "https://veil-dev.atlassian.net/jira/apps/cbd58da0-36f7-4464-80e6-728b8b903873/763a590a-a070-48d8-b536-b7fa013b684a",
+  "partnerVeilPage": "https://veil-partner.atlassian.net/jira/apps/cbd58da0-36f7-4464-80e6-728b8b903873/763a590a-a070-48d8-b536-b7fa013b684a",
+  "devPortalRequest": "https://veil-dev.atlassian.net/servicedesk/customer/portal/{portalId}/{requestKey}",
+  "partnerIssue": "https://veil-partner.atlassian.net/browse/{vendorIssueKey}",
+  "partnerSlipIssue": "https://veil-partner.atlassian.net/browse/{slipIssueKey}",
+  "partnerRovo": "https://veil-partner.atlassian.net/jira (top bar: Rovo chat; pick 'Veil diagnosis agent'). If Rovo is on veil-dev only, see plan/CAPTURE.md take R",
+  "verifierFile": "file:///{repo}/static/veil/public/verifier/veil-verifier.html (built by npm run build:verifier; opened locally, costs no site reads)",
+  "devRovoSearch": "https://veil-dev.atlassian.net/jira (top bar: search, or Rovo chat; query 'Veil verified date')"
+ },
+ "before": [
+  "Deploy and install are the owner's (no forge commands in this phase). Record from the build that will be submitted (submission.md §5.3).",
+  "The ticket on both sides is keyed by matching keys: on veil-dev the portal request SUPP-1 in the JSM space 'Veil Support' (key SUPP); on veil-partner the issue SUPP-1 in project SUPP. The supplier plan on veil-partner is the seeded NWF project (`node scripts/seed-demo.mjs --role supplier`, nine tasks); Jira issues survive the app's reinstall. The issue 'Database migration' must NOT exist before take 2; it is added on day 1 straight after take 2 (and take G), before the first daily check that can act on the sent date (plan/CAPTURE.md §4).",
+  "Clean install done (2026-12-18/19): veil-partner was uninstalled and reinstalled from the public share link and now runs production 2.2.0, re-paired and confirmed with veil-dev. The takes assume no Veil data on veil-partner from before: its history, pins and Inspector start empty, and every number on screen is read from the capture. In the vendor's issue panel the partner picker shows Harbor (veil-dev). The production install's Veil page has its own environment id in its address: check urls.partnerVeilPage before take 1 (plan/CAPTURE.md §1 row 3).",
+  "Fill capture/targets.json from capture/targets.example.json (portal id, SUPP-1 on both sides, the milestone and slip issue keys printed by the seed script on veil-partner). It holds no secret.",
+  "Dates are proved with the staffing-aware circuit (BOUND_CIRCUIT = 'staffed'), so the step depends on the NWF tasks' assignees. The film uses 14 then 21 (seen live 2026-12-18; facts.json): all NWF tasks on one person, the seeded default (the project lead). Check before take 2 that every NWF task on veil-partner has that one assignee; do not unassign them. If the capture shows other steps, change facts.json boundBefore/boundAfter and the numbers in N20, N22 and card G1, then re-voice (scripts/claims.mjs fails until they agree).",
+  "The customer's panel pauses its poll when its window is hidden or idle and backs off to 60 s between unchanged reads (B-53). The take scripts bring Harbor's window to the front and move the pointer before every wait on it; when driving by hand, do the same, or an answer can take a minute to show.",
+  "The owner logs in once in a normal browser and saves a Playwright storage state (capture/README.md). The capture scripts take its path as an argument, never print it, and never write it into film/.",
+  "Provider: none (no model key in the frame of the shot), so the panel says 'No model in use. Following the diagnostic checklist.' If a model is set up, the provider line that the panel shows must be legible (submission.md §5.3).",
+  "Bonus beats need set-up before their takes (plan/CAPTURE.md): Teamwork Graph (S19) needs an organisation admin of veil-dev to press Connect for Veil (Atlassian Administration > Connected apps > Veil > Connections) BEFORE take 2, because the object is written when Harbor verifies a date; MCP (S18) needs a veil-partner admin to turn on external exposure for Veil and an MCP client signed in to veil-partner; Rovo (S08) needs Rovo on the site where the agent runs.",
+  "Trademarks (Devpost rules): no third-party product names or logos in frame. Only the Atlassian sites and Veil are filmed; an MCP client window (S18) is cropped to the tool call and its reply, and the browser's own chrome is outside the 1920 x 1080 page recording."
+ ],
+ "shots": [
+  {
+   "id": "S02",
+   "slot": "S02",
+   "plan": "A",
+   "site": "veil-dev",
+   "url": "devPortalRequest",
+   "seconds": 16,
+   "script": "capture/take-support.mjs",
+   "title": "Customer portal: the request, the file read locally, policy accepted",
+   "steps": [
+    "Open the request in the customer portal; wait for the Veil panel (frame) to draw",
+    "Hold 1.5 s on the request title and the drop zone",
+    "Click the drop zone; the file chooser receives demo/trace.sample.har",
+    "Wait for the summary line",
+    "Hold 2 s",
+    "Click 'Allow questions under this policy'",
+    "Hold 1.5 s on the meter"
+   ],
+   "mustShow": [
+    "Users are being logged out every few minutes.",
+    "This file stays in your browser. Only answers to approved questions leave. [tx.portal.promise]",
+    "Reading the file on this device… [tx.portal.parsing]",
+    "{n} records. {s} Secret values and {z} Sealed values detected. The file has not left your browser. [tx.portal.summary]",
+    "0 of 16 used [tx.panel.budget form]"
+   ],
+   "fallbackB": "Guided demo, left column: 'Load sample file' (banner tx.demo.preloaded must be legible), then 'Allow questions under this policy'."
+  },
+  {
+   "id": "S03",
+   "slot": "S03",
+   "plan": "A",
+   "site": "veil-partner",
+   "url": "partnerIssue",
+   "seconds": 8,
+   "script": "capture/take-support.mjs",
+   "title": "Vendor issue panel: Diagnose",
+   "steps": [
+    "Open the vendor issue; scroll the Veil issue panel into view",
+    "Check the Partner picker names Harbor (veil-dev)",
+    "Click 'Diagnose' (tick 'Keep going until the agent stops' if shown)",
+    "Hold until the first question shows"
+   ],
+   "mustShow": [
+    "Diagnose without the file [tx.panel.title]",
+    "Diagnose [tx.panel.run-agent]",
+    "No model in use. Following the diagnostic checklist. [tx.panel.model.none]",
+    "the Partner picker naming Harbor (veil-dev) [tx.panel.partner] — the product's own evidence of two sites"
+   ],
+   "fallbackB": "Guided demo, right column: 'Diagnose', 'Keep going until the agent stops', 'Next question from the agent'."
+  },
+  {
+   "id": "S04",
+   "slot": "S04L + S04R",
+   "plan": "A",
+   "site": "both, recorded at the same time",
+   "url": "devPortalRequest + partnerIssue",
+   "seconds": 14,
+   "script": "capture/take-support.mjs",
+   "title": "Questions arrive at Harbor; answers arrive at Northwind (one take, two pages, one clock)",
+   "steps": [
+    "Keep both pages recording from S03 on",
+    "Do nothing: three questions are asked and answered at the release tick"
+   ],
+   "mustShow": [
+    "Left (veil-dev): the question in words, 'No cost: uses Public information only', then 'Answer sent' [tx.status.released]",
+    "Right (veil-partner): 'Between {lo} and {hi}' answers [tx.panel.answer.bucket]",
+    "'Answers are released every {t} seconds' [tx.panel.step.tick] (optional)"
+   ],
+   "fallbackB": "Guided demo: the same moment, both columns of one page (cropped left and right)."
+  },
+  {
+   "id": "S05",
+   "slot": "S05",
+   "plan": "A",
+   "site": "veil-partner",
+   "url": "partnerIssue",
+   "seconds": 8,
+   "script": "capture/take-support.mjs",
+   "title": "The diagnosis",
+   "steps": [
+    "Scroll the diagnosis block into view slowly",
+    "Hold 3 s"
+   ],
+   "mustShow": [
+    "Likely cause [tx.panel.diagnosis.title]",
+    "The old session cookie is still sent after a refresh",
+    "What to check:",
+    "The answers it rests on:",
+    "Based on 3 answers. 0 of budget used. [tx.panel.diagnosis.basis]"
+   ],
+   "fallbackB": "Guided demo, right column after the agent stops."
+  },
+  {
+   "id": "S06",
+   "slot": "S06",
+   "plan": "A",
+   "site": "veil-partner (and veil-dev for the listed refusal)",
+   "url": "partnerIssue",
+   "seconds": 14,
+   "script": "capture/take-support.mjs",
+   "title": "Two questions meant to be refused, typed in 'Ask your own question'",
+   "steps": [
+    "Open 'Ask your own question'",
+    "Type: from requests return header(\"authorization\")   (the read-back shows it would be refused: no answer form)",
+    "Hold 2 s on the refusal reason; clear the box",
+    "Type the email probe from static/shared/demo.ts HOSTILE_EMAIL and send it",
+    "Hold until the status reads Refused with the Sealed reason; budget unchanged"
+   ],
+   "mustShow": [
+    "This question would be refused. [tx.panel.draft.refused] with its rule",
+    "Refused: the answer would depend on a Sealed field",
+    "the budget still reads 0 of 16 used"
+   ],
+   "fallbackB": "Guided demo buttons 'Try to read the token' (tx.demo.hostile.notsent legible) and 'Try to look up an email address'; the 'Demo' badge is visible, so the chip 'Demo controls' stays."
+  },
+  {
+   "id": "S07",
+   "slot": "S07L + S07R",
+   "plan": "A",
+   "site": "both",
+   "url": "devPortalRequest + partnerIssue",
+   "seconds": 10,
+   "script": "capture/take-support.mjs",
+   "title": "A question about a Secret value costs 1 bit, whatever the answer",
+   "steps": [
+    "Right: type the pack question pb.cookie-unchanged: from requests where kind == \"api\" return same(first.header(\"cookie\"), last.header(\"cookie\")) as bool",
+    "Read-back shows Label Secret, Cost 1; send",
+    "Left: the question shows 'Cost: 1 of your 16 budget'; the meter moves to 1",
+    "Right: the answer 'No'"
+   ],
+   "mustShow": [
+    "Cost: 1 of your 16 budget",
+    "1 of 16 used",
+    "the answer as the evaluator returns it (Yes or No; demo-script §3 step 1.7 recorded 'No' on the sample file) [tx.panel.answer.bool.*]"
+   ],
+   "fallbackB": "Guided demo button 'Demo: ask a question about a Secret value' [tx.demo.secret]."
+  },
+  {
+   "id": "S08",
+   "slot": "S08",
+   "plan": "A",
+   "conditional": "S08",
+   "site": "veil-partner",
+   "url": "partnerRovo",
+   "seconds": 8,
+   "script": "capture/take-manual.mjs --site partner --slots S08",
+   "title": "Rovo: the Veil agent asked for the next question (only if U-09 is seen working)",
+   "steps": [
+    "Open Rovo chat from the top bar",
+    "Choose 'Veil diagnosis agent'",
+    "Use the starter 'What should we ask next about this ticket?' and give the scope ticket:SUPP-1 if asked",
+    "Hold on the reply (a probe text, or 'undetermined'); if it offers to ask it, let it send once and hold on the result"
+   ],
+   "mustShow": [
+    "Veil diagnosis agent",
+    "a reply naming a probe, never file content"
+   ],
+   "fallbackB": "None live. If Rovo does not run, set S08 false: the card R1 (the agent and its two actions as declared, chip 'Declared in the app · not shown running in this film') takes the same time."
+  },
+  {
+   "id": "S18",
+   "slot": "S18",
+   "plan": "A",
+   "conditional": "S18",
+   "site": "veil-partner, from an MCP client",
+   "url": "an MCP client connected to Atlassian's MCP server, signed in to veil-partner",
+   "seconds": 10,
+   "script": "none: a screen recording of the MCP client, cropped (plan/CAPTURE.md take M)",
+   "title": "An outside AI agent calls Veil's tools through Atlassian's MCP server (only if U-19 is seen working)",
+   "steps": [
+    "In the client, list tools: the four Veil tools appear (Check a probe, Send a probe, List answers, Verified dates)",
+    "Call 'Check a probe' with from requests where status == 401 return count() in buckets [0, 1, 5, 20]: the reply gives the label and cost",
+    "Call 'List answers' for SUPP-1: the reply lists the typed answers take 1 already received (ranges, yes or no); hold 2 s",
+    "Do not call 'Send a probe' (it would need Harbor's page open to answer) or 'Verified dates' (veil-partner holds no received dates, and this beat plays before the date exists)"
+   ],
+   "mustShow": [
+    "the four tool names",
+    "Checked against the standard rules for questions. [tx.mcp.check.note]",
+    "typed answers (ranges, yes or no), never file content"
+   ],
+   "fallbackB": "None live. If no MCP call is seen working, set S18 false: the card M1 (the four tools as declared, chip 'Declared in the app · an admin turns on exposure · not shown running in this film') takes the same time."
+  },
+  {
+   "id": "S09",
+   "slot": "S09",
+   "plan": "A",
+   "site": "veil-dev",
+   "url": "devVeilPage",
+   "seconds": 6,
+   "script": "capture/take-date.mjs",
+   "title": "Harbor asks Northwind for a verified date",
+   "steps": [
+    "Open the Veil page, Schedule tab (the supplier card)",
+    "Milestone field: NWF-9",
+    "Click 'Ask {partner} for a verified date' [tx.bound.request]",
+    "Hold on 'Request sent'"
+   ],
+   "mustShow": [
+    "Ask Northwind for a verified date (or the partner's name as the page shows it)",
+    "Request sent"
+   ],
+   "fallbackB": "Guided demo supplier card: 'Ask Demo supplier (this site) for a verified date'."
+  },
+  {
+   "id": "S10",
+   "slot": "S10",
+   "plan": "A",
+   "site": "veil-partner",
+   "url": "partnerVeilPage",
+   "seconds": 14,
+   "script": "capture/take-date.mjs",
+   "title": "Northwind proves in its own browser",
+   "steps": [
+    "Open the Veil page, Schedule tab",
+    "Click 'Prepare and send'",
+    "Record every step line until 'Sent: within 14 working days.' (proving takes about 22 s cold, 11 s warm)"
+   ],
+   "mustShow": [
+    "Reading your recorded plan",
+    "Finding the smallest step that fits",
+    "Building the check on this device",
+    "Sending the check for verification",
+    "Sent: within 14 working days. [tx.bound.sent.value]"
+   ],
+   "fallbackB": "Guided demo 'Prepare and send' (the line tx.demo.partner must be legible somewhere in S09 to S11)."
+  },
+  {
+   "id": "S11",
+   "slot": "S11",
+   "plan": "A",
+   "site": "veil-dev",
+   "url": "devVeilPage + devPortalRequest (agent view of SUPP-1 in Jira)",
+   "seconds": 12,
+   "script": "capture/take-date.mjs",
+   "title": "The verified date at Harbor, with every limit line, and its comment on the request",
+   "steps": [
+    "Back on veil-dev's Schedule tab: the verified line appears",
+    "Hold 3 s",
+    "Open the request in Jira (agent view) and scroll to the Veil comment",
+    "Hold 4 s on the comment 'Veil: the supplier proved that a feasible plan reaches the milestone within … working days, using its plan as of … The plan behind the date uses the recorded assignees. … Development setup — not production-secure.' (the date, both staffing lines, the setup line) [tx.bound.comment.staffed]"
+   ],
+   "mustShow": [
+    "Within 14 working days — verified {when} [tx.bound.verified]",
+    "A workable plan exists in Northwind's recorded tasks. This is not a delivery guarantee. [tx.bound.means]",
+    "The plan behind the date uses the recorded assignees. Every task starts after its blockers, and no assigned person works on two tasks at once. [tx.bound.staffed]",
+    "It does not show that the assignees are right, that unassigned tasks can run alongside other work, or that anyone will work to the plan. [tx.bound.staffed.not]",
+    "Development setup — not production-secure. [tx.bound.setup]",
+    "the Jira comment 'Veil: the supplier proved …'"
+   ],
+   "fallbackB": "Guided demo, under the supplier card; plus SUPP-1 in Jira."
+  },
+  {
+   "id": "S11G",
+   "slot": "S11G",
+   "plan": "A",
+   "conditional": "not S19",
+   "site": "veil-dev",
+   "url": "the request in Jira (agent view), as at the end of S11",
+   "seconds": 7,
+   "script": "capture/take-date.mjs (inside take 2, straight after S11)",
+   "title": "Used only when S19 (Teamwork Graph) is not captured: a longer hold on Harbor's Veil comment, under N21GF",
+   "steps": [
+    "After S11's end mark, stay on the Veil comment",
+    "Scroll slowly so the comment's limit lines and 'Development setup — not production-secure.' stay legible",
+    "Hold about 7 s; end mark"
+   ],
+   "mustShow": [
+    "the Jira comment 'Veil: the supplier proved …'",
+    "Development setup — not production-secure. [tx.bound.setup]"
+   ],
+   "fallbackB": "Guided demo: the same comment on DEMO-1, if it exists; else hold on the verified line."
+  },
+  {
+   "id": "S19",
+   "slot": "S19",
+   "plan": "A",
+   "conditional": "S19",
+   "site": "veil-dev",
+   "url": "devRovoSearch",
+   "seconds": 8,
+   "script": "capture/take-manual.mjs --site dev --slots S19",
+   "title": "The verified date as a Teamwork Graph object on Harbor's site (only if U-18 is seen working)",
+   "steps": [
+    "After take 2 (S11 verified a date with the connection on): open search or Rovo chat on veil-dev",
+    "Search 'Veil verified date'",
+    "Hold on the result titled 'Veil verified date for SUPP-1: within 14 working days' (21 after the slip); open it if it opens"
+   ],
+   "mustShow": [
+    "Veil verified date for SUPP-1: within 14 working days [graph.bound.name]",
+    "the result's source named as Veil"
+   ],
+   "fallbackB": "None live. If the object is not found, set S19 false: the card G1 (the object as the app builds it, chip 'In the app · not shown live in this film') takes the same time."
+  },
+  {
+   "id": "S12",
+   "slot": "S13L (first 4.5 s)",
+   "plan": "A",
+   "conditional": "S13",
+   "site": "veil-partner",
+   "url": "partnerSlipIssue",
+   "seconds": 6,
+   "script": "capture/take-date.mjs",
+   "title": "The plan changes in Jira: 'Database migration', 24h, blocks NWF-2",
+   "steps": [
+    "Day 1, off camera before this take: the owner runs `node scripts/seed-demo.mjs --role supplier --slip` on veil-partner (or creates the issue by hand per demo-script §5)",
+    "Open the issue 'Database migration'",
+    "Hold on the estimate (24h) and the link 'blocks NWF-2'"
+   ],
+   "mustShow": [
+    "Database migration",
+    "Original estimate 1d or 24h (as Jira shows it)",
+    "blocks NWF-2"
+   ],
+   "fallbackB": "Same, on veil-dev's own NWF project."
+  },
+  {
+   "id": "S13",
+   "slot": "S13L + S13R",
+   "plan": "A",
+   "conditional": "S13",
+   "site": "both, recorded at the same time (the day after S12's task was added)",
+   "url": "partnerVeilPage + devVeilPage",
+   "seconds": 14,
+   "script": "capture/take-date.mjs",
+   "title": "Next day: the daily check has flagged the date at Northwind; Northwind's page proves again and sends; Harbor's date moves",
+   "steps": [
+    "Day 2, after the hourly trigger has run the daily check on veil-partner: at least 24 h after S10's send (bound-check.ts: HEARTBEAT_MS), with the slip task added before that run. Plan A has no check-now control outside the guided demo",
+    "veil-partner Veil page, Schedule tab: the pending line tx.bound.supplier.pending is visible (and the note on the milestone issue)",
+    "Click 'Prepare and send'; record every step line until 'Sent: within 21 working days.'",
+    "veil-dev Schedule tab (recording at the same time): the received row now reads 'Within 21 working days — verified {when}' (the guided demo's 'Now within … (was …)' line is not on the two-site page)"
+   ],
+   "mustShow": [
+    "A partner is waiting for a refreshed date. Open this page to send it. [tx.bound.supplier.pending]",
+    "Prepare and send [tx.bound.start]",
+    "Building the check on this device (the re-prove, in Northwind's browser)",
+    "Sent: within 21 working days. [tx.bound.sent.value]",
+    "Within 21 working days — verified {when} [tx.bound.verified]"
+   ],
+   "fallbackB": "If the next-day take cannot be made, set S13 false: N22, S12 and S13 drop out, the card D1 (the daily check, explained, with the chip 'A slip is not shown in this film') takes the same time, and N28B ('A date') replaces N28."
+  },
+  {
+   "id": "S14",
+   "slot": "S14",
+   "plan": "A",
+   "site": "veil-dev",
+   "url": "devVeilPage",
+   "seconds": 16,
+   "script": "capture/take-signoff.mjs",
+   "title": "The Inspector at Harbor: what has crossed",
+   "steps": [
+    "Veil page, Inspector tab; partner Northwind",
+    "Hold on the timeline 3 s; scroll once slowly",
+    "Mark S14D start; open the row of the 401 answer: the drawer shows the probe text, 'uses: status — Public', cost, answer; hold 4 s; mark S14D end; close",
+    "Click 'Close this exchange' [tx.insp.close]; hold on 'Closed at {n} entries. …' [tx.insp.close.done]"
+   ],
+   "mustShow": [
+    "What has crossed [tx.insp.title]",
+    "the partner header naming Northwind (veil-partner)",
+    "Everything sent to or received from Northwind. If it isn't listed here, it didn't cross. [tx.insp.subtitle]",
+    "rows 'Question received' [tx.insp.row.probe], 'Answer sent' [tx.insp.row.answer], 'Question refused' [tx.insp.row.refusal], and the verified dates",
+    "the budget meter at 1 of 16 used",
+    "Closed at {n} entries. Northwind is sent a notice and records the same ending in its own history. [tx.insp.close.done]"
+   ],
+   "fallbackB": "Guided demo 'Open the Inspector'; on one site each message is listed from both sides, so the narration count stays generic."
+  },
+  {
+   "id": "S15",
+   "slot": "S15",
+   "plan": "A",
+   "conditional": "S15",
+   "site": "veil-dev, then a local file",
+   "url": "devVeilPage + verifierFile",
+   "seconds": 12,
+   "script": "capture/take-signoff.mjs",
+   "title": "Signed transcript exported, then checked in the one-file open verifier (the auditor's view)",
+   "steps": [
+    "Inspector (after the exchange was closed in S14): 'Export transcript' (download is captured by Playwright; U-24: if the frame cannot download, use the text box fallback and save it)",
+    "Go to about:blank on veil-dev at once",
+    "Open the verifier file locally, load the transcript",
+    "Hold on the checks"
+   ],
+   "mustShow": [
+    "'Export transcript' [tx.insp.export]",
+    "The transcript is whole and signed: {n} entries, {r} released and {f} refused. [tx.verifier.transcript.signed.ok]",
+    "Signed at {at} by company id {owner}, for company id {partner}. Ticket {scope}. [tx.verifier.transcript.signed.who]",
+    "The exchange is closed: … [tx.verifier.transcript.closed] — if the page says 'not closed', retake after S14's close step"
+   ],
+   "fallbackB": "Same. If the export or the verifier is not seen working, set S15 false: N29 drops out and S14D (one Inspector row opened, from the S14 take) takes the same time."
+  },
+  {
+   "id": "S14D",
+   "slot": "S14D",
+   "plan": "A",
+   "conditional": "not S15 (the fallback for S15)",
+   "site": "veil-dev",
+   "url": "devVeilPage",
+   "seconds": 6,
+   "script": "capture/take-signoff.mjs (marked inside the S14 take)",
+   "title": "One Inspector row opened: the record itself",
+   "steps": [
+    "Inside the S14 take: the drawer of the 401 answer, open, held 4 s"
+   ],
+   "mustShow": [
+    "the probe text",
+    "uses: status — Public",
+    "its cost",
+    "the answer as it crossed"
+   ],
+   "fallbackB": "Guided demo Inspector, the same row."
+  },
+  {
+   "id": "S16",
+   "slot": "S16",
+   "plan": "A",
+   "site": "veil-dev",
+   "url": "devVeilPage",
+   "seconds": 8,
+   "script": "capture/take-signoff.mjs",
+   "title": "What this proves — and what it does not",
+   "steps": [
+    "Veil page, limits tab",
+    "Scroll once, slowly, through both columns"
+   ],
+   "mustShow": [
+    "What this proves — and what it does not [tx.proves.title]",
+    "What Veil does not ensure [tx.proves.limits]",
+    "the gs.limit.* lines, unshortened"
+   ],
+   "fallbackB": "Same."
+  }
+ ],
+ "stills": [
+  {
+   "id": "P01",
+   "from": "S02",
+   "what": "portal summary line with the promise (gallery 1)"
+  },
+  {
+   "id": "P02",
+   "from": "S05",
+   "what": "the diagnosis block (gallery 2)"
+  },
+  {
+   "id": "P03",
+   "from": "S11",
+   "what": "verified date with its three limit lines (gallery 3)"
+  },
+  {
+   "id": "P04",
+   "from": "S14",
+   "what": "the Inspector timeline (gallery 4, thumbnail)"
+  },
+  {
+   "id": "P05",
+   "from": "S16",
+   "what": "the limits page (gallery 5)"
+  }
+ ],
+ "budget": {
+  "takes": "Day 1: take 1 support (S02 to S07) about 2 min 30 s of two open pages; take 2 date (S09 to S11) about 2 min; take G Teamwork Graph (S19) about 1 min; take 3 sign-off (S14, S14D, S16, S15) about 1 min 30 s; take R Rovo (S08) about 1 min, only if U-09 passed. Day 2: take 2b slip (S13) about 1 min 30 s. MCP (S18) opens no Veil page in a browser. Total about 9 min 30 s of open Veil pages, plus one retake allowance.",
+  "rule": "Open a Veil page only inside a take. Every script ends with page.goto('about:blank') and closes the context, even on error."
+ }
+}

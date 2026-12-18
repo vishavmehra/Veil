@@ -1,0 +1,64 @@
+# Dependencies and build output
+node_modules/
+dist/
+/build/
+static/*/build/
+coverage/
+*.tsbuildinfo
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tool state
+.remember/
+.codegraph/
+.beads/*.db*
+.DS_Store
+Thumbs.db
+
+# Spike artefacts (large or binary; regenerate from scripts)
+spikes/**/bin/
+spikes/**/build/
+spikes/**/*.ptau
+spikes/**/*.zkey
+spikes/**/*.r1cs
+spikes/**/*_js/
+spikes/**/node_modules/
+
+# Circuit inputs downloaded once (record hash in docs/assets.md)
+*.ptau
+
+# Claude Code local state and agent worktrees
+.claude/
+circuits/ptau/
+circuits/bin/
+
+# Generated circuit artefacts: only the verification key and its id are committed (scripts/build-circuits.mjs)
+circuits/build/*
+!circuits/build/vkey.json
+!circuits/build/circuitId.txt
+# After a switch to a multi-party ceremony key: its transcript (npm run ceremony -- install writes it)
+!circuits/build/ceremony.json
+!circuits/build/ceremony_staffed.json
+!circuits/build/vkey_staffed.json
+!circuits/build/circuitId_staffed.txt
+/static/veil/public/prover/
+# The single-file open verifier, written by scripts/pack-verifier.mjs (npm run build:verifier) and shipped inside the veil and portal resources
+/static/veil/public/verifier/
+/static/portal/public/verifier/
+
+# Demo film (film/): generated media is rebuilt from film/audio and film/scripts; capture targets and browser state stay local
+film/node_modules/
+film/out/
+film/public/audio/
+film/public/captures/
+film/audio/auditions/
+film/capture/targets.json
+film/**/*state*.json
+
+# gstack browser state (browse logs, tokens, and \`state save\` files with plaintext cookies)
+.gstack/

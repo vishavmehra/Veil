@@ -1,0 +1,57 @@
+{
+  "name": "veil",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "stage:prover": "node scripts/stage-prover-assets.mjs",
+    "build:ui": "npm run build:verifier && vite build --config static/portal/vite.config.ts && vite build --config static/panel/vite.config.ts && vite build --config static/veil/vite.config.ts",
+    "build:verifier": "vite build --config verifier/vite.config.mjs && node scripts/pack-verifier.mjs",
+    "check:bundles": "node scripts/check-bundles.mjs",
+    "guards": "bash scripts/check-guards",
+    "hooks:install": "node scripts/install-hooks.mjs",
+    "build:circuits": "node scripts/build-circuits.mjs",
+    "test:circuits": "vitest run --config vitest.circuits.config.ts",
+    "ceremony": "node scripts/ceremony/cli.mjs",
+    "ceremony:dry-run": "node scripts/ceremony/dry-run.mjs",
+    "format": "prettier --write \"packages/*/src/**/*.ts\" \"test/**/*.ts\" \"*.{ts,js,json}\" \"packages/*/package.json\""
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "circom_tester": "0.0.24",
+    "circomlib": "2.0.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "fast-check": "5.0.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@atlaskit/button": "25.8.6",
+    "@atlaskit/lozenge": "17.0.15",
+    "@forge/api": "8.6.1",
+    "@forge/bridge": "7.5.1",
+    "@forge/kvs": "2.1.5",
+    "@forge/resolver": "2.0.2",
+    "@forge/teamwork-graph": "5.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "read-excel-file": "9.3.29",
+    "snarkjs": "0.8.0"
+  }
+}

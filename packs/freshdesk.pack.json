@@ -1,0 +1,142 @@
+{
+  "id": "pk.freshdesk.handling/1",
+  "product": "Freshdesk",
+  "schema": "sch.freshdesk-tickets/1",
+  "symptom": "Support requests are not being handled on time",
+  "causes": [
+    {
+      "id": "cz.unowned",
+      "title": "Open tickets that nobody has picked up",
+      "explain": "Many open tickets may have no one assigned, so nobody is working on them.",
+      "fix": "Check how new tickets are routed to a person or a team, and who watches the queue that has no owner.",
+      "expect": {
+        "pb.open-count": [
+          1,
+          2,
+          3
+        ],
+        "pb.waiting-count": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pb.open-unassigned": [
+          1,
+          2
+        ],
+        "pb.open-old": [
+          false,
+          true
+        ],
+        "pb.urgent-open": [
+          false,
+          true
+        ],
+        "pb.open-one-owner-group": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cz.backlog",
+      "title": "A backlog of old open tickets",
+      "explain": "Open tickets may be piling up over many months even though each has an owner.",
+      "fix": "Look at how many tickets each person carries and which old tickets can be closed or merged.",
+      "expect": {
+        "pb.open-count": [
+          2,
+          3
+        ],
+        "pb.waiting-count": [
+          0,
+          1,
+          2
+        ],
+        "pb.open-unassigned": [
+          0
+        ],
+        "pb.open-old": [
+          true
+        ],
+        "pb.urgent-open": [
+          false,
+          true
+        ],
+        "pb.open-one-owner-group": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "cz.waiting",
+      "title": "Tickets are waiting for the customer",
+      "explain": "Many tickets may be on hold or pending, so the delay may not be on the support side.",
+      "fix": "Check whether replies are being sent and whether waiting tickets are reminded or closed after a while.",
+      "expect": {
+        "pb.open-count": [
+          0,
+          1,
+          2
+        ],
+        "pb.waiting-count": [
+          2,
+          3
+        ],
+        "pb.open-unassigned": [
+          0
+        ],
+        "pb.open-old": [
+          false
+        ],
+        "pb.urgent-open": [
+          false
+        ],
+        "pb.open-one-owner-group": [
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "pb.open-count",
+      "text": "from lines where fd_status == \"open\" return count() in buckets [0, 1, 10, 50]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.waiting-count",
+      "text": "from lines where fd_status == \"pending\" return count() in buckets [0, 1, 10, 50]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.open-unassigned",
+      "text": "from lines where fd_status == \"open\" and fd_has_responder == 0 return count() in buckets [0, 1, 5]",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.open-old",
+      "text": "from lines where fd_status == \"open\" and fd_created_age == \"older\" return exists() as bool",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.urgent-open",
+      "text": "from lines where fd_status == \"open\" and fd_priority == \"urgent\" return exists() as bool",
+      "label": "public",
+      "costBits": 0
+    },
+    {
+      "id": "pb.open-one-owner-group",
+      "text": "from lines where fd_status == \"open\" return same(first.fd_company, last.fd_company) as bool",
+      "label": "secret",
+      "costBits": 1
+    }
+  ]
+}

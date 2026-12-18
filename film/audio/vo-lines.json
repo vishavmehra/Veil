@@ -1,0 +1,4787 @@
+{
+ "engine": "edge-tts",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+3%",
+ "pitch": "-2Hz",
+ "sampleRate": 48000,
+ "totalSeconds": 319.15,
+ "lines": [
+  {
+   "id": "N01",
+   "shot": "cold1",
+   "text": "Every support ticket stalls on the same five words: can you attach your logs?",
+   "seconds": 5.07,
+   "wpm": 166,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.005,
+     "end": 0.223
+    },
+    {
+     "text": "support",
+     "start": 0.223,
+     "end": 0.66
+    },
+    {
+     "text": "ticket",
+     "start": 0.745,
+     "end": 1.024
+    },
+    {
+     "text": "stalls",
+     "start": 1.024,
+     "end": 1.583
+    },
+    {
+     "text": "on",
+     "start": 1.68,
+     "end": 1.765
+    },
+    {
+     "text": "the",
+     "start": 1.765,
+     "end": 1.837
+    },
+    {
+     "text": "same",
+     "start": 1.85,
+     "end": 2.286
+    },
+    {
+     "text": "five",
+     "start": 2.42,
+     "end": 2.893
+    },
+    {
+     "text": "words",
+     "start": 2.893,
+     "end": 3.391
+    },
+    {
+     "text": "can",
+     "start": 3.828,
+     "end": 3.973
+    },
+    {
+     "text": "you",
+     "start": 3.973,
+     "end": 4.07
+    },
+    {
+     "text": "attach",
+     "start": 4.083,
+     "end": 4.41
+    },
+    {
+     "text": "your",
+     "start": 4.422,
+     "end": 4.519
+    },
+    {
+     "text": "logs",
+     "start": 4.52,
+     "end": 5.017
+    }
+   ]
+  },
+  {
+   "id": "N02",
+   "shot": "cold2",
+   "text": "Logs carry live session tokens, cookies and email addresses. Attach them, and your vendor's support desk becomes part of your attack surface.",
+   "seconds": 8.97,
+   "wpm": 147,
+   "words": [
+    {
+     "text": "Logs",
+     "start": 0.015,
+     "end": 0.246
+    },
+    {
+     "text": "carry",
+     "start": 0.246,
+     "end": 0.537
+    },
+    {
+     "text": "live",
+     "start": 0.537,
+     "end": 0.949
+    },
+    {
+     "text": "session",
+     "start": 1.022,
+     "end": 1.471
+    },
+    {
+     "text": "tokens",
+     "start": 1.471,
+     "end": 2.114
+    },
+    {
+     "text": "cookies",
+     "start": 2.357,
+     "end": 2.964
+    },
+    {
+     "text": "and",
+     "start": 3.122,
+     "end": 3.377
+    },
+    {
+     "text": "email",
+     "start": 3.51,
+     "end": 3.826
+    },
+    {
+     "text": "addresses",
+     "start": 3.826,
+     "end": 4.432
+    },
+    {
+     "text": "Attach",
+     "start": 4.833,
+     "end": 5.209
+    },
+    {
+     "text": "them",
+     "start": 5.209,
+     "end": 5.403
+    },
+    {
+     "text": "and",
+     "start": 5.852,
+     "end": 5.901
+    },
+    {
+     "text": "your",
+     "start": 5.913,
+     "end": 6.022
+    },
+    {
+     "text": "vendor's",
+     "start": 6.022,
+     "end": 6.386
+    },
+    {
+     "text": "support",
+     "start": 6.386,
+     "end": 6.86
+    },
+    {
+     "text": "desk",
+     "start": 6.86,
+     "end": 7.187
+    },
+    {
+     "text": "becomes",
+     "start": 7.187,
+     "end": 7.588
+    },
+    {
+     "text": "part",
+     "start": 7.588,
+     "end": 7.83
+    },
+    {
+     "text": "of",
+     "start": 7.843,
+     "end": 7.879
+    },
+    {
+     "text": "your",
+     "start": 7.879,
+     "end": 8.0
+    },
+    {
+     "text": "attack",
+     "start": 8.013,
+     "end": 8.316
+    },
+    {
+     "text": "surface",
+     "start": 8.328,
+     "end": 8.911
+    }
+   ]
+  },
+  {
+   "id": "N03",
+   "shot": "cold3",
+   "text": "Veil sends the questions, from a person or an AI agent, to the data instead. Answers cross. Data doesn't.",
+   "seconds": 7.63,
+   "wpm": 149,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.017,
+     "end": 0.272
+    },
+    {
+     "text": "sends",
+     "start": 0.272,
+     "end": 0.539
+    },
+    {
+     "text": "the",
+     "start": 0.539,
+     "end": 0.624
+    },
+    {
+     "text": "questions",
+     "start": 0.624,
+     "end": 1.34
+    },
+    {
+     "text": "from",
+     "start": 1.486,
+     "end": 1.595
+    },
+    {
+     "text": "a",
+     "start": 1.595,
+     "end": 1.655
+    },
+    {
+     "text": "person",
+     "start": 1.655,
+     "end": 2.25
+    },
+    {
+     "text": "or",
+     "start": 2.359,
+     "end": 2.505
+    },
+    {
+     "text": "an",
+     "start": 2.505,
+     "end": 2.638
+    },
+    {
+     "text": "AI",
+     "start": 2.711,
+     "end": 3.148
+    },
+    {
+     "text": "agent",
+     "start": 3.16,
+     "end": 3.609
+    },
+    {
+     "text": "to",
+     "start": 3.998,
+     "end": 4.083
+    },
+    {
+     "text": "the",
+     "start": 4.083,
+     "end": 4.192
+    },
+    {
+     "text": "data",
+     "start": 4.192,
+     "end": 4.604
+    },
+    {
+     "text": "instead",
+     "start": 4.726,
+     "end": 5.308
+    },
+    {
+     "text": "Answers",
+     "start": 5.709,
+     "end": 6.012
+    },
+    {
+     "text": "cross",
+     "start": 6.012,
+     "end": 6.643
+    },
+    {
+     "text": "Data",
+     "start": 7.044,
+     "end": 7.238
+    },
+    {
+     "text": "doesn't",
+     "start": 7.238,
+     "end": 7.614
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "shot": "title",
+   "text": "Veil is for vendors whose customers can't send logs. One outage, start to finish, on two live Atlassian sites.",
+   "seconds": 7.35,
+   "wpm": 155,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.003,
+     "end": 0.408
+    },
+    {
+     "text": "is",
+     "start": 0.651,
+     "end": 0.755
+    },
+    {
+     "text": "for",
+     "start": 0.755,
+     "end": 0.882
+    },
+    {
+     "text": "vendors",
+     "start": 0.882,
+     "end": 1.31
+    },
+    {
+     "text": "whose",
+     "start": 1.31,
+     "end": 1.472
+    },
+    {
+     "text": "customers",
+     "start": 1.484,
+     "end": 1.993
+    },
+    {
+     "text": "can't",
+     "start": 1.993,
+     "end": 2.271
+    },
+    {
+     "text": "send",
+     "start": 2.283,
+     "end": 2.514
+    },
+    {
+     "text": "logs",
+     "start": 2.514,
+     "end": 2.977
+    },
+    {
+     "text": "One",
+     "start": 3.359,
+     "end": 3.521
+    },
+    {
+     "text": "outage",
+     "start": 3.521,
+     "end": 4.019
+    },
+    {
+     "text": "start",
+     "start": 4.181,
+     "end": 4.412
+    },
+    {
+     "text": "to",
+     "start": 4.412,
+     "end": 4.482
+    },
+    {
+     "text": "finish",
+     "start": 4.493,
+     "end": 5.037
+    },
+    {
+     "text": "on",
+     "start": 5.234,
+     "end": 5.419
+    },
+    {
+     "text": "two",
+     "start": 5.523,
+     "end": 5.824
+    },
+    {
+     "text": "live",
+     "start": 5.824,
+     "end": 6.241
+    },
+    {
+     "text": "Atlassian",
+     "start": 6.253,
+     "end": 6.727
+    },
+    {
+     "text": "sites",
+     "start": 6.727,
+     "end": 7.294
+    }
+   ]
+  },
+  {
+   "id": "N04L",
+   "shot": "title",
+   "text": "Veil is for vendors whose customers can't send logs. One outage, start to finish, on a live Atlassian site.",
+   "seconds": 6.89,
+   "wpm": 165,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.003,
+     "end": 0.385
+    },
+    {
+     "text": "is",
+     "start": 0.628,
+     "end": 0.72
+    },
+    {
+     "text": "for",
+     "start": 0.732,
+     "end": 0.848
+    },
+    {
+     "text": "vendors",
+     "start": 0.859,
+     "end": 1.299
+    },
+    {
+     "text": "whose",
+     "start": 1.31,
+     "end": 1.472
+    },
+    {
+     "text": "customers",
+     "start": 1.484,
+     "end": 1.947
+    },
+    {
+     "text": "can't",
+     "start": 1.947,
+     "end": 2.202
+    },
+    {
+     "text": "send",
+     "start": 2.202,
+     "end": 2.445
+    },
+    {
+     "text": "logs",
+     "start": 2.445,
+     "end": 2.954
+    },
+    {
+     "text": "One",
+     "start": 3.348,
+     "end": 3.567
+    },
+    {
+     "text": "outage",
+     "start": 3.579,
+     "end": 4.111
+    },
+    {
+     "text": "start",
+     "start": 4.285,
+     "end": 4.505
+    },
+    {
+     "text": "to",
+     "start": 4.516,
+     "end": 4.586
+    },
+    {
+     "text": "finish",
+     "start": 4.586,
+     "end": 5.165
+    },
+    {
+     "text": "on",
+     "start": 5.385,
+     "end": 5.466
+    },
+    {
+     "text": "a",
+     "start": 5.477,
+     "end": 5.523
+    },
+    {
+     "text": "live",
+     "start": 5.523,
+     "end": 5.928
+    },
+    {
+     "text": "Atlassian",
+     "start": 5.94,
+     "end": 6.449
+    },
+    {
+     "text": "site",
+     "start": 6.461,
+     "end": 6.878
+    }
+   ]
+  },
+  {
+   "id": "N05",
+   "shot": "cast",
+   "text": "Harbor Bank's customers keep getting logged out. Its vendor, Northwind, wants the trace file. Daniel, Harbor's security lead, says no. Tickets like this drag on for weeks.",
+   "seconds": 10.99,
+   "wpm": 147,
+   "words": [
+    {
+     "text": "Harbor",
+     "start": 0.007,
+     "end": 0.226
+    },
+    {
+     "text": "Bank's",
+     "start": 0.226,
+     "end": 0.48
+    },
+    {
+     "text": "customers",
+     "start": 0.48,
+     "end": 0.954
+    },
+    {
+     "text": "keep",
+     "start": 0.954,
+     "end": 1.172
+    },
+    {
+     "text": "getting",
+     "start": 1.184,
+     "end": 1.427
+    },
+    {
+     "text": "logged",
+     "start": 1.439,
+     "end": 1.706
+    },
+    {
+     "text": "out",
+     "start": 1.706,
+     "end": 1.997
+    },
+    {
+     "text": "Its",
+     "start": 2.398,
+     "end": 2.531
+    },
+    {
+     "text": "vendor",
+     "start": 2.544,
+     "end": 3.078
+    },
+    {
+     "text": "Northwind",
+     "start": 3.429,
+     "end": 4.06
+    },
+    {
+     "text": "wants",
+     "start": 4.34,
+     "end": 4.461
+    },
+    {
+     "text": "the",
+     "start": 4.461,
+     "end": 4.534
+    },
+    {
+     "text": "trace",
+     "start": 4.546,
+     "end": 4.898
+    },
+    {
+     "text": "file",
+     "start": 4.91,
+     "end": 5.347
+    },
+    {
+     "text": "Daniel",
+     "start": 5.625,
+     "end": 6.038
+    },
+    {
+     "text": "Harbor's",
+     "start": 6.523,
+     "end": 6.815
+    },
+    {
+     "text": "security",
+     "start": 6.815,
+     "end": 7.288
+    },
+    {
+     "text": "lead",
+     "start": 7.288,
+     "end": 7.64
+    },
+    {
+     "text": "says",
+     "start": 7.907,
+     "end": 8.125
+    },
+    {
+     "text": "no",
+     "start": 8.125,
+     "end": 8.501
+    },
+    {
+     "text": "Tickets",
+     "start": 8.89,
+     "end": 9.217
+    },
+    {
+     "text": "like",
+     "start": 9.217,
+     "end": 9.399
+    },
+    {
+     "text": "this",
+     "start": 9.412,
+     "end": 9.557
+    },
+    {
+     "text": "drag",
+     "start": 9.569,
+     "end": 9.994
+    },
+    {
+     "text": "on",
+     "start": 10.006,
+     "end": 10.2
+    },
+    {
+     "text": "for",
+     "start": 10.213,
+     "end": 10.383
+    },
+    {
+     "text": "weeks",
+     "start": 10.395,
+     "end": 10.941
+    }
+   ]
+  },
+  {
+   "id": "N07",
+   "shot": "S02",
+   "text": "So Daniel opens it inside the support request. It is read in his browser, and it is not uploaded.",
+   "seconds": 6.67,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.005,
+     "end": 0.192
+    },
+    {
+     "text": "Daniel",
+     "start": 0.206,
+     "end": 0.651
+    },
+    {
+     "text": "opens",
+     "start": 0.652,
+     "end": 0.996
+    },
+    {
+     "text": "it",
+     "start": 0.996,
+     "end": 1.097
+    },
+    {
+     "text": "inside",
+     "start": 1.169,
+     "end": 1.93
+    },
+    {
+     "text": "the",
+     "start": 1.93,
+     "end": 2.016
+    },
+    {
+     "text": "support",
+     "start": 2.016,
+     "end": 2.491
+    },
+    {
+     "text": "request",
+     "start": 2.505,
+     "end": 3.223
+    },
+    {
+     "text": "It",
+     "start": 3.543,
+     "end": 3.615
+    },
+    {
+     "text": "is",
+     "start": 3.615,
+     "end": 3.759
+    },
+    {
+     "text": "read",
+     "start": 3.773,
+     "end": 4.089
+    },
+    {
+     "text": "in",
+     "start": 4.089,
+     "end": 4.147
+    },
+    {
+     "text": "his",
+     "start": 4.147,
+     "end": 4.261
+    },
+    {
+     "text": "browser",
+     "start": 4.261,
+     "end": 4.922
+    },
+    {
+     "text": "and",
+     "start": 5.368,
+     "end": 5.425
+    },
+    {
+     "text": "it",
+     "start": 5.425,
+     "end": 5.497
+    },
+    {
+     "text": "is",
+     "start": 5.497,
+     "end": 5.612
+    },
+    {
+     "text": "not",
+     "start": 5.612,
+     "end": 5.943
+    },
+    {
+     "text": "uploaded",
+     "start": 5.957,
+     "end": 6.603
+    }
+   ]
+  },
+  {
+   "id": "N08",
+   "shot": "I1",
+   "text": "Veil labels what it finds: Public, Secret or Sealed. Sealed values, like email addresses, are never used in any answer.",
+   "seconds": 8.04,
+   "wpm": 149,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.007,
+     "end": 0.335
+    },
+    {
+     "text": "labels",
+     "start": 0.335,
+     "end": 0.614
+    },
+    {
+     "text": "what",
+     "start": 0.614,
+     "end": 0.723
+    },
+    {
+     "text": "it",
+     "start": 0.723,
+     "end": 0.772
+    },
+    {
+     "text": "finds",
+     "start": 0.772,
+     "end": 1.415
+    },
+    {
+     "text": "Public",
+     "start": 1.633,
+     "end": 2.143
+    },
+    {
+     "text": "Secret",
+     "start": 2.374,
+     "end": 2.932
+    },
+    {
+     "text": "or",
+     "start": 3.077,
+     "end": 3.187
+    },
+    {
+     "text": "Sealed",
+     "start": 3.187,
+     "end": 3.721
+    },
+    {
+     "text": "Sealed",
+     "start": 4.019,
+     "end": 4.298
+    },
+    {
+     "text": "values",
+     "start": 4.298,
+     "end": 4.905
+    },
+    {
+     "text": "like",
+     "start": 5.111,
+     "end": 5.281
+    },
+    {
+     "text": "email",
+     "start": 5.354,
+     "end": 5.694
+    },
+    {
+     "text": "addresses",
+     "start": 5.694,
+     "end": 6.276
+    },
+    {
+     "text": "are",
+     "start": 6.507,
+     "end": 6.616
+    },
+    {
+     "text": "never",
+     "start": 6.616,
+     "end": 6.98
+    },
+    {
+     "text": "used",
+     "start": 6.98,
+     "end": 7.271
+    },
+    {
+     "text": "in",
+     "start": 7.271,
+     "end": 7.332
+    },
+    {
+     "text": "any",
+     "start": 7.344,
+     "end": 7.526
+    },
+    {
+     "text": "answer",
+     "start": 7.526,
+     "end": 7.975
+    }
+   ]
+  },
+  {
+   "id": "N09",
+   "shot": "S03",
+   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks questions, with no language model at all.",
+   "seconds": 9.63,
+   "wpm": 174,
+   "words": [
+    {
+     "text": "At",
+     "start": 0.004,
+     "end": 0.103
+    },
+    {
+     "text": "Northwind",
+     "start": 0.103,
+     "end": 0.785
+    },
+    {
+     "text": "Priya",
+     "start": 1.083,
+     "end": 1.424
+    },
+    {
+     "text": "never",
+     "start": 1.424,
+     "end": 1.737
+    },
+    {
+     "text": "gets",
+     "start": 1.737,
+     "end": 1.921
+    },
+    {
+     "text": "the",
+     "start": 1.921,
+     "end": 2.006
+    },
+    {
+     "text": "file",
+     "start": 2.006,
+     "end": 2.475
+    },
+    {
+     "text": "so",
+     "start": 2.93,
+     "end": 3.086
+    },
+    {
+     "text": "it",
+     "start": 3.086,
+     "end": 3.157
+    },
+    {
+     "text": "never",
+     "start": 3.157,
+     "end": 3.541
+    },
+    {
+     "text": "sits",
+     "start": 3.541,
+     "end": 3.81
+    },
+    {
+     "text": "in",
+     "start": 3.825,
+     "end": 3.881
+    },
+    {
+     "text": "her",
+     "start": 3.896,
+     "end": 4.038
+    },
+    {
+     "text": "support",
+     "start": 4.038,
+     "end": 4.521
+    },
+    {
+     "text": "desk",
+     "start": 4.521,
+     "end": 5.075
+    },
+    {
+     "text": "She",
+     "start": 5.383,
+     "end": 5.525
+    },
+    {
+     "text": "gets",
+     "start": 5.525,
+     "end": 5.682
+    },
+    {
+     "text": "an",
+     "start": 5.682,
+     "end": 5.852
+    },
+    {
+     "text": "agent",
+     "start": 5.866,
+     "end": 6.321
+    },
+    {
+     "text": "that",
+     "start": 6.321,
+     "end": 6.491
+    },
+    {
+     "text": "asks",
+     "start": 6.506,
+     "end": 6.861
+    },
+    {
+     "text": "questions",
+     "start": 6.861,
+     "end": 7.741
+    },
+    {
+     "text": "with",
+     "start": 7.997,
+     "end": 8.153
+    },
+    {
+     "text": "no",
+     "start": 8.168,
+     "end": 8.423
+    },
+    {
+     "text": "language",
+     "start": 8.437,
+     "end": 8.878
+    },
+    {
+     "text": "model",
+     "start": 8.878,
+     "end": 9.204
+    },
+    {
+     "text": "at",
+     "start": 9.204,
+     "end": 9.261
+    },
+    {
+     "text": "all",
+     "start": 9.261,
+     "end": 9.56
+    }
+   ]
+  },
+  {
+   "id": "N10",
+   "shot": "I2",
+   "text": "Before the file is touched, a checker reads only the wording of each question: may the answer leave, and what does it cost? Filter on a secret, and even the count is secret.",
+   "seconds": 11.57,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "Before",
+     "start": 0.011,
+     "end": 0.261
+    },
+    {
+     "text": "the",
+     "start": 0.261,
+     "end": 0.344
+    },
+    {
+     "text": "file",
+     "start": 0.344,
+     "end": 0.817
+    },
+    {
+     "text": "is",
+     "start": 0.817,
+     "end": 0.969
+    },
+    {
+     "text": "touched",
+     "start": 0.969,
+     "end": 1.511
+    },
+    {
+     "text": "a",
+     "start": 1.893,
+     "end": 1.935
+    },
+    {
+     "text": "checker",
+     "start": 1.935,
+     "end": 2.407
+    },
+    {
+     "text": "reads",
+     "start": 2.421,
+     "end": 2.907
+    },
+    {
+     "text": "only",
+     "start": 3.032,
+     "end": 3.379
+    },
+    {
+     "text": "the",
+     "start": 3.379,
+     "end": 3.491
+    },
+    {
+     "text": "wording",
+     "start": 3.491,
+     "end": 3.921
+    },
+    {
+     "text": "of",
+     "start": 3.921,
+     "end": 4.032
+    },
+    {
+     "text": "each",
+     "start": 4.157,
+     "end": 4.393
+    },
+    {
+     "text": "question",
+     "start": 4.407,
+     "end": 5.004
+    },
+    {
+     "text": "may",
+     "start": 5.424,
+     "end": 5.604
+    },
+    {
+     "text": "the",
+     "start": 5.604,
+     "end": 5.729
+    },
+    {
+     "text": "answer",
+     "start": 5.729,
+     "end": 6.118
+    },
+    {
+     "text": "leave",
+     "start": 6.118,
+     "end": 6.632
+    },
+    {
+     "text": "and",
+     "start": 6.882,
+     "end": 6.979
+    },
+    {
+     "text": "what",
+     "start": 6.979,
+     "end": 7.077
+    },
+    {
+     "text": "does",
+     "start": 7.077,
+     "end": 7.216
+    },
+    {
+     "text": "it",
+     "start": 7.216,
+     "end": 7.299
+    },
+    {
+     "text": "cost",
+     "start": 7.299,
+     "end": 7.91
+    },
+    {
+     "text": "Filter",
+     "start": 8.166,
+     "end": 8.597
+    },
+    {
+     "text": "on",
+     "start": 8.597,
+     "end": 8.708
+    },
+    {
+     "text": "a",
+     "start": 8.708,
+     "end": 8.749
+    },
+    {
+     "text": "secret",
+     "start": 8.749,
+     "end": 9.361
+    },
+    {
+     "text": "and",
+     "start": 9.805,
+     "end": 9.944
+    },
+    {
+     "text": "even",
+     "start": 10.055,
+     "end": 10.249
+    },
+    {
+     "text": "the",
+     "start": 10.263,
+     "end": 10.347
+    },
+    {
+     "text": "count",
+     "start": 10.361,
+     "end": 10.791
+    },
+    {
+     "text": "is",
+     "start": 10.805,
+     "end": 10.93
+    },
+    {
+     "text": "secret",
+     "start": 10.93,
+     "end": 11.569
+    }
+   ]
+  },
+  {
+   "id": "N11",
+   "shot": "S04",
+   "text": "Answers come back as a yes or no, a range, or a pick from a list. Never text from the file.",
+   "seconds": 6.95,
+   "wpm": 181,
+   "words": [
+    {
+     "text": "Answers",
+     "start": 0.005,
+     "end": 0.38
+    },
+    {
+     "text": "come",
+     "start": 0.396,
+     "end": 0.614
+    },
+    {
+     "text": "back",
+     "start": 0.614,
+     "end": 1.068
+    },
+    {
+     "text": "as",
+     "start": 1.068,
+     "end": 1.161
+    },
+    {
+     "text": "a",
+     "start": 1.161,
+     "end": 1.192
+    },
+    {
+     "text": "yes",
+     "start": 1.192,
+     "end": 1.661
+    },
+    {
+     "text": "or",
+     "start": 1.661,
+     "end": 1.771
+    },
+    {
+     "text": "no",
+     "start": 1.771,
+     "end": 2.177
+    },
+    {
+     "text": "a",
+     "start": 2.641,
+     "end": 2.703
+    },
+    {
+     "text": "range",
+     "start": 2.719,
+     "end": 3.578
+    },
+    {
+     "text": "or",
+     "start": 3.859,
+     "end": 3.969
+    },
+    {
+     "text": "a",
+     "start": 3.969,
+     "end": 4.047
+    },
+    {
+     "text": "pick",
+     "start": 4.047,
+     "end": 4.312
+    },
+    {
+     "text": "from",
+     "start": 4.328,
+     "end": 4.484
+    },
+    {
+     "text": "a",
+     "start": 4.484,
+     "end": 4.531
+    },
+    {
+     "text": "list",
+     "start": 4.547,
+     "end": 5.141
+    },
+    {
+     "text": "Never",
+     "start": 5.425,
+     "end": 5.706
+    },
+    {
+     "text": "text",
+     "start": 5.722,
+     "end": 6.112
+    },
+    {
+     "text": "from",
+     "start": 6.112,
+     "end": 6.238
+    },
+    {
+     "text": "the",
+     "start": 6.238,
+     "end": 6.316
+    },
+    {
+     "text": "file",
+     "start": 6.316,
+     "end": 6.878
+    }
+   ]
+  },
+  {
+   "id": "N12",
+   "shot": "S05",
+   "text": "Three free questions later, the agent names a likely cause. Zero budget spent, and it never saw the file.",
+   "seconds": 6.56,
+   "wpm": 174,
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.024,
+     "end": 0.23
+    },
+    {
+     "text": "free",
+     "start": 0.242,
+     "end": 0.521
+    },
+    {
+     "text": "questions",
+     "start": 0.521,
+     "end": 1.019
+    },
+    {
+     "text": "later",
+     "start": 1.019,
+     "end": 1.407
+    },
+    {
+     "text": "the",
+     "start": 1.662,
+     "end": 1.747
+    },
+    {
+     "text": "agent",
+     "start": 1.892,
+     "end": 2.256
+    },
+    {
+     "text": "names",
+     "start": 2.256,
+     "end": 2.572
+    },
+    {
+     "text": "a",
+     "start": 2.572,
+     "end": 2.621
+    },
+    {
+     "text": "likely",
+     "start": 2.621,
+     "end": 3.057
+    },
+    {
+     "text": "cause",
+     "start": 3.057,
+     "end": 3.689
+    },
+    {
+     "text": "Zero",
+     "start": 4.041,
+     "end": 4.356
+    },
+    {
+     "text": "budget",
+     "start": 4.356,
+     "end": 4.72
+    },
+    {
+     "text": "spent",
+     "start": 4.733,
+     "end": 5.157
+    },
+    {
+     "text": "and",
+     "start": 5.436,
+     "end": 5.485
+    },
+    {
+     "text": "it",
+     "start": 5.485,
+     "end": 5.558
+    },
+    {
+     "text": "never",
+     "start": 5.558,
+     "end": 5.764
+    },
+    {
+     "text": "saw",
+     "start": 5.776,
+     "end": 5.97
+    },
+    {
+     "text": "the",
+     "start": 5.97,
+     "end": 6.043
+    },
+    {
+     "text": "file",
+     "start": 6.043,
+     "end": 6.553
+    }
+   ]
+  },
+  {
+   "id": "N13",
+   "shot": "S06",
+   "text": "Now, ask it for the token. Refused: no answer shape can carry it.",
+   "seconds": 4.61,
+   "wpm": 169,
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.007,
+     "end": 0.257
+    },
+    {
+     "text": "ask",
+     "start": 0.271,
+     "end": 0.535
+    },
+    {
+     "text": "it",
+     "start": 0.535,
+     "end": 0.618
+    },
+    {
+     "text": "for",
+     "start": 0.618,
+     "end": 0.702
+    },
+    {
+     "text": "the",
+     "start": 0.702,
+     "end": 0.757
+    },
+    {
+     "text": "token",
+     "start": 0.757,
+     "end": 1.202
+    },
+    {
+     "text": "Refused",
+     "start": 1.66,
+     "end": 2.313
+    },
+    {
+     "text": "no",
+     "start": 2.618,
+     "end": 2.938
+    },
+    {
+     "text": "answer",
+     "start": 2.952,
+     "end": 3.271
+    },
+    {
+     "text": "shape",
+     "start": 3.271,
+     "end": 3.702
+    },
+    {
+     "text": "can",
+     "start": 3.799,
+     "end": 3.952
+    },
+    {
+     "text": "carry",
+     "start": 3.952,
+     "end": 4.368
+    },
+    {
+     "text": "it",
+     "start": 4.368,
+     "end": 4.535
+    }
+   ]
+  },
+  {
+   "id": "N14",
+   "shot": "S06",
+   "text": "Ask about an email address: refused, from the wording alone. It costs nothing, and reveals nothing about the file.",
+   "seconds": 6.87,
+   "wpm": 166,
+   "words": [
+    {
+     "text": "Ask",
+     "start": 0.007,
+     "end": 0.201
+    },
+    {
+     "text": "about",
+     "start": 0.201,
+     "end": 0.408
+    },
+    {
+     "text": "an",
+     "start": 0.408,
+     "end": 0.505
+    },
+    {
+     "text": "email",
+     "start": 0.517,
+     "end": 0.893
+    },
+    {
+     "text": "address",
+     "start": 0.893,
+     "end": 1.427
+    },
+    {
+     "text": "refused",
+     "start": 1.791,
+     "end": 2.434
+    },
+    {
+     "text": "from",
+     "start": 2.507,
+     "end": 2.616
+    },
+    {
+     "text": "the",
+     "start": 2.616,
+     "end": 2.677
+    },
+    {
+     "text": "wording",
+     "start": 2.689,
+     "end": 2.968
+    },
+    {
+     "text": "alone",
+     "start": 2.968,
+     "end": 3.344
+    },
+    {
+     "text": "It",
+     "start": 3.733,
+     "end": 3.806
+    },
+    {
+     "text": "costs",
+     "start": 3.818,
+     "end": 4.23
+    },
+    {
+     "text": "nothing",
+     "start": 4.23,
+     "end": 4.776
+    },
+    {
+     "text": "and",
+     "start": 5.141,
+     "end": 5.213
+    },
+    {
+     "text": "reveals",
+     "start": 5.213,
+     "end": 5.662
+    },
+    {
+     "text": "nothing",
+     "start": 5.675,
+     "end": 6.099
+    },
+    {
+     "text": "about",
+     "start": 6.099,
+     "end": 6.306
+    },
+    {
+     "text": "the",
+     "start": 6.306,
+     "end": 6.366
+    },
+    {
+     "text": "file",
+     "start": 6.378,
+     "end": 6.852
+    }
+   ]
+  },
+  {
+   "id": "N15",
+   "shot": "S07",
+   "text": "Priya can still ask about a secret, in one of three narrow shapes: is the cookie on the first request the same as on the last? One bit, of Daniel's sixteen.",
+   "seconds": 10.76,
+   "wpm": 173,
+   "words": [
+    {
+     "text": "Priya",
+     "start": 0,
+     "end": 0.347
+    },
+    {
+     "text": "can",
+     "start": 0.347,
+     "end": 0.484
+    },
+    {
+     "text": "still",
+     "start": 0.498,
+     "end": 0.924
+    },
+    {
+     "text": "ask",
+     "start": 0.938,
+     "end": 1.254
+    },
+    {
+     "text": "about",
+     "start": 1.254,
+     "end": 1.487
+    },
+    {
+     "text": "a",
+     "start": 1.487,
+     "end": 1.515
+    },
+    {
+     "text": "secret",
+     "start": 1.528,
+     "end": 2.133
+    },
+    {
+     "text": "in",
+     "start": 2.559,
+     "end": 2.668
+    },
+    {
+     "text": "one",
+     "start": 2.682,
+     "end": 2.833
+    },
+    {
+     "text": "of",
+     "start": 2.833,
+     "end": 2.943
+    },
+    {
+     "text": "three",
+     "start": 2.943,
+     "end": 3.438
+    },
+    {
+     "text": "narrow",
+     "start": 3.438,
+     "end": 3.864
+    },
+    {
+     "text": "shapes",
+     "start": 3.877,
+     "end": 4.55
+    },
+    {
+     "text": "is",
+     "start": 4.966,
+     "end": 5.09
+    },
+    {
+     "text": "the",
+     "start": 5.103,
+     "end": 5.2
+    },
+    {
+     "text": "cookie",
+     "start": 5.213,
+     "end": 5.612
+    },
+    {
+     "text": "on",
+     "start": 5.612,
+     "end": 5.708
+    },
+    {
+     "text": "the",
+     "start": 5.722,
+     "end": 5.79
+    },
+    {
+     "text": "first",
+     "start": 5.804,
+     "end": 6.285
+    },
+    {
+     "text": "request",
+     "start": 6.285,
+     "end": 6.765
+    },
+    {
+     "text": "the",
+     "start": 6.779,
+     "end": 6.862
+    },
+    {
+     "text": "same",
+     "start": 6.875,
+     "end": 7.37
+    },
+    {
+     "text": "as",
+     "start": 7.603,
+     "end": 7.727
+    },
+    {
+     "text": "on",
+     "start": 7.727,
+     "end": 7.837
+    },
+    {
+     "text": "the",
+     "start": 7.837,
+     "end": 7.906
+    },
+    {
+     "text": "last",
+     "start": 7.919,
+     "end": 8.524
+    },
+    {
+     "text": "One",
+     "start": 8.83,
+     "end": 9.049
+    },
+    {
+     "text": "bit",
+     "start": 9.049,
+     "end": 9.365
+    },
+    {
+     "text": "of",
+     "start": 9.599,
+     "end": 9.709
+    },
+    {
+     "text": "Daniel's",
+     "start": 9.709,
+     "end": 10.08
+    },
+    {
+     "text": "sixteen",
+     "start": 10.08,
+     "end": 10.684
+    }
+   ]
+  },
+  {
+   "id": "N15B",
+   "shot": "I3",
+   "text": "Twenty questions, with a meter. The price is set by the question, not the answer, and it is never refunded.",
+   "seconds": 7.12,
+   "wpm": 169,
+   "words": [
+    {
+     "text": "Twenty",
+     "start": 0,
+     "end": 0.28
+    },
+    {
+     "text": "questions",
+     "start": 0.28,
+     "end": 1.086
+    },
+    {
+     "text": "with",
+     "start": 1.274,
+     "end": 1.422
+    },
+    {
+     "text": "a",
+     "start": 1.422,
+     "end": 1.463
+    },
+    {
+     "text": "meter",
+     "start": 1.476,
+     "end": 2.081
+    },
+    {
+     "text": "The",
+     "start": 2.524,
+     "end": 2.592
+    },
+    {
+     "text": "price",
+     "start": 2.592,
+     "end": 2.901
+    },
+    {
+     "text": "is",
+     "start": 2.901,
+     "end": 3.008
+    },
+    {
+     "text": "set",
+     "start": 3.022,
+     "end": 3.223
+    },
+    {
+     "text": "by",
+     "start": 3.223,
+     "end": 3.344
+    },
+    {
+     "text": "the",
+     "start": 3.344,
+     "end": 3.425
+    },
+    {
+     "text": "question",
+     "start": 3.425,
+     "end": 4.003
+    },
+    {
+     "text": "not",
+     "start": 4.446,
+     "end": 4.675
+    },
+    {
+     "text": "the",
+     "start": 4.675,
+     "end": 4.796
+    },
+    {
+     "text": "answer",
+     "start": 4.796,
+     "end": 5.36
+    },
+    {
+     "text": "and",
+     "start": 5.844,
+     "end": 5.898
+    },
+    {
+     "text": "it",
+     "start": 5.898,
+     "end": 5.965
+    },
+    {
+     "text": "is",
+     "start": 5.979,
+     "end": 6.086
+    },
+    {
+     "text": "never",
+     "start": 6.1,
+     "end": 6.489
+    },
+    {
+     "text": "refunded",
+     "start": 6.489,
+     "end": 7.041
+    }
+   ]
+  },
+  {
+   "id": "N16",
+   "shot": "I4",
+   "text": "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file.",
+   "seconds": 7.03,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.007,
+     "end": 0.177
+    },
+    {
+     "text": "any",
+     "start": 0.189,
+     "end": 0.395
+    },
+    {
+     "text": "language",
+     "start": 0.395,
+     "end": 0.784
+    },
+    {
+     "text": "model",
+     "start": 0.796,
+     "end": 1.172
+    },
+    {
+     "text": "helping",
+     "start": 1.233,
+     "end": 1.536
+    },
+    {
+     "text": "the",
+     "start": 1.536,
+     "end": 1.609
+    },
+    {
+     "text": "agent",
+     "start": 1.621,
+     "end": 1.985
+    },
+    {
+     "text": "receives",
+     "start": 1.997,
+     "end": 2.701
+    },
+    {
+     "text": "only",
+     "start": 2.762,
+     "end": 3.065
+    },
+    {
+     "text": "the",
+     "start": 3.065,
+     "end": 3.162
+    },
+    {
+     "text": "ticket",
+     "start": 3.162,
+     "end": 3.563
+    },
+    {
+     "text": "the",
+     "start": 3.781,
+     "end": 3.854
+    },
+    {
+     "text": "question",
+     "start": 3.866,
+     "end": 4.315
+    },
+    {
+     "text": "list",
+     "start": 4.315,
+     "end": 4.728
+    },
+    {
+     "text": "and",
+     "start": 4.874,
+     "end": 4.983
+    },
+    {
+     "text": "typed",
+     "start": 4.983,
+     "end": 5.347
+    },
+    {
+     "text": "answers",
+     "start": 5.347,
+     "end": 5.893
+    },
+    {
+     "text": "Never",
+     "start": 6.281,
+     "end": 6.439
+    },
+    {
+     "text": "the",
+     "start": 6.439,
+     "end": 6.5
+    },
+    {
+     "text": "file",
+     "start": 6.512,
+     "end": 6.973
+    }
+   ]
+  },
+  {
+   "id": "N16R",
+   "shot": "S08",
+   "text": "Priya can also ask from Rovo. The agent picks the next question, and Harbor's gate still decides.",
+   "seconds": 5.97,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "Priya",
+     "start": 0.004,
+     "end": 0.186
+    },
+    {
+     "text": "can",
+     "start": 0.186,
+     "end": 0.291
+    },
+    {
+     "text": "also",
+     "start": 0.291,
+     "end": 0.629
+    },
+    {
+     "text": "ask",
+     "start": 0.629,
+     "end": 0.929
+    },
+    {
+     "text": "from",
+     "start": 0.942,
+     "end": 1.124
+    },
+    {
+     "text": "Rovo",
+     "start": 1.137,
+     "end": 1.593
+    },
+    {
+     "text": "The",
+     "start": 2.009,
+     "end": 2.061
+    },
+    {
+     "text": "agent",
+     "start": 2.074,
+     "end": 2.543
+    },
+    {
+     "text": "picks",
+     "start": 2.543,
+     "end": 2.869
+    },
+    {
+     "text": "the",
+     "start": 2.882,
+     "end": 2.96
+    },
+    {
+     "text": "next",
+     "start": 2.96,
+     "end": 3.22
+    },
+    {
+     "text": "question",
+     "start": 3.22,
+     "end": 3.702
+    },
+    {
+     "text": "and",
+     "start": 4.132,
+     "end": 4.197
+    },
+    {
+     "text": "Harbor's",
+     "start": 4.197,
+     "end": 4.588
+    },
+    {
+     "text": "gate",
+     "start": 4.588,
+     "end": 4.861
+    },
+    {
+     "text": "still",
+     "start": 4.874,
+     "end": 5.173
+    },
+    {
+     "text": "decides",
+     "start": 5.173,
+     "end": 5.916
+    }
+   ]
+  },
+  {
+   "id": "N16RF",
+   "shot": "R1",
+   "text": "The same agent is also declared as a Rovo agent, with two actions, behind the same gate.",
+   "seconds": 5.73,
+   "wpm": 178,
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.068
+    },
+    {
+     "text": "same",
+     "start": 0.08,
+     "end": 0.351
+    },
+    {
+     "text": "agent",
+     "start": 0.351,
+     "end": 0.776
+    },
+    {
+     "text": "is",
+     "start": 0.905,
+     "end": 1.008
+    },
+    {
+     "text": "also",
+     "start": 1.021,
+     "end": 1.369
+    },
+    {
+     "text": "declared",
+     "start": 1.369,
+     "end": 1.91
+    },
+    {
+     "text": "as",
+     "start": 1.923,
+     "end": 2.065
+    },
+    {
+     "text": "a",
+     "start": 2.065,
+     "end": 2.091
+    },
+    {
+     "text": "Rovo",
+     "start": 2.104,
+     "end": 2.671
+    },
+    {
+     "text": "agent",
+     "start": 2.671,
+     "end": 3.07
+    },
+    {
+     "text": "with",
+     "start": 3.315,
+     "end": 3.482
+    },
+    {
+     "text": "two",
+     "start": 3.482,
+     "end": 3.792
+    },
+    {
+     "text": "actions",
+     "start": 3.792,
+     "end": 4.449
+    },
+    {
+     "text": "behind",
+     "start": 4.642,
+     "end": 4.99
+    },
+    {
+     "text": "the",
+     "start": 4.99,
+     "end": 5.042
+    },
+    {
+     "text": "same",
+     "start": 5.055,
+     "end": 5.39
+    },
+    {
+     "text": "gate",
+     "start": 5.39,
+     "end": 5.776
+    }
+   ]
+  },
+  {
+   "id": "N16A",
+   "shot": "AG",
+   "text": "The same agent is also declared for Rovo, with two actions, and as four MCP tools for outside AI agents.",
+   "seconds": 7.05,
+   "wpm": 170,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.007,
+     "end": 0.08
+    },
+    {
+     "text": "same",
+     "start": 0.08,
+     "end": 0.347
+    },
+    {
+     "text": "agent",
+     "start": 0.347,
+     "end": 0.687
+    },
+    {
+     "text": "is",
+     "start": 0.699,
+     "end": 0.796
+    },
+    {
+     "text": "also",
+     "start": 0.808,
+     "end": 1.148
+    },
+    {
+     "text": "declared",
+     "start": 1.16,
+     "end": 1.621
+    },
+    {
+     "text": "for",
+     "start": 1.621,
+     "end": 1.815
+    },
+    {
+     "text": "Rovo",
+     "start": 1.815,
+     "end": 2.313
+    },
+    {
+     "text": "with",
+     "start": 2.592,
+     "end": 2.75
+    },
+    {
+     "text": "two",
+     "start": 2.75,
+     "end": 2.992
+    },
+    {
+     "text": "actions",
+     "start": 3.005,
+     "end": 3.611
+    },
+    {
+     "text": "and",
+     "start": 3.988,
+     "end": 4.109
+    },
+    {
+     "text": "as",
+     "start": 4.121,
+     "end": 4.255
+    },
+    {
+     "text": "four",
+     "start": 4.267,
+     "end": 4.619
+    },
+    {
+     "text": "MCP",
+     "start": 4.619,
+     "end": 5.128
+    },
+    {
+     "text": "tools",
+     "start": 5.128,
+     "end": 5.42
+    },
+    {
+     "text": "for",
+     "start": 5.42,
+     "end": 5.553
+    },
+    {
+     "text": "outside",
+     "start": 5.565,
+     "end": 6.099
+    },
+    {
+     "text": "AI",
+     "start": 6.099,
+     "end": 6.451
+    },
+    {
+     "text": "agents",
+     "start": 6.451,
+     "end": 6.997
+    }
+   ]
+  },
+  {
+   "id": "N16A2",
+   "shot": "AG",
+   "text": "Each one is thin: it calls the same code as the issue panel, so every question still meets Harbor's gate.",
+   "seconds": 6.66,
+   "wpm": 180,
+   "words": [
+    {
+     "text": "Each",
+     "start": 0.017,
+     "end": 0.211
+    },
+    {
+     "text": "one",
+     "start": 0.211,
+     "end": 0.515
+    },
+    {
+     "text": "is",
+     "start": 0.527,
+     "end": 0.685
+    },
+    {
+     "text": "thin",
+     "start": 0.685,
+     "end": 1.061
+    },
+    {
+     "text": "it",
+     "start": 1.517,
+     "end": 1.565
+    },
+    {
+     "text": "calls",
+     "start": 1.578,
+     "end": 1.82
+    },
+    {
+     "text": "the",
+     "start": 1.82,
+     "end": 1.917
+    },
+    {
+     "text": "same",
+     "start": 1.929,
+     "end": 2.318
+    },
+    {
+     "text": "code",
+     "start": 2.318,
+     "end": 2.779
+    },
+    {
+     "text": "as",
+     "start": 3.034,
+     "end": 3.167
+    },
+    {
+     "text": "the",
+     "start": 3.18,
+     "end": 3.277
+    },
+    {
+     "text": "issue",
+     "start": 3.337,
+     "end": 3.653
+    },
+    {
+     "text": "panel",
+     "start": 3.653,
+     "end": 4.065
+    },
+    {
+     "text": "so",
+     "start": 4.405,
+     "end": 4.599
+    },
+    {
+     "text": "every",
+     "start": 4.672,
+     "end": 4.927
+    },
+    {
+     "text": "question",
+     "start": 4.939,
+     "end": 5.4
+    },
+    {
+     "text": "still",
+     "start": 5.413,
+     "end": 5.716
+    },
+    {
+     "text": "meets",
+     "start": 5.716,
+     "end": 5.922
+    },
+    {
+     "text": "Harbor's",
+     "start": 5.922,
+     "end": 6.25
+    },
+    {
+     "text": "gate",
+     "start": 6.25,
+     "end": 6.602
+    }
+   ]
+  },
+  {
+   "id": "N16M",
+   "shot": "S18",
+   "text": "Outside AI agents get the same gate: four tools on Atlassian's MCP server, to check, send and read typed answers.",
+   "seconds": 7.5,
+   "wpm": 160,
+   "words": [
+    {
+     "text": "Outside",
+     "start": 0.013,
+     "end": 0.492
+    },
+    {
+     "text": "AI",
+     "start": 0.504,
+     "end": 0.948
+    },
+    {
+     "text": "agents",
+     "start": 0.948,
+     "end": 1.322
+    },
+    {
+     "text": "get",
+     "start": 1.322,
+     "end": 1.462
+    },
+    {
+     "text": "the",
+     "start": 1.462,
+     "end": 1.532
+    },
+    {
+     "text": "same",
+     "start": 1.532,
+     "end": 1.883
+    },
+    {
+     "text": "gate",
+     "start": 1.894,
+     "end": 2.221
+    },
+    {
+     "text": "four",
+     "start": 2.465,
+     "end": 2.676
+    },
+    {
+     "text": "tools",
+     "start": 2.676,
+     "end": 2.991
+    },
+    {
+     "text": "on",
+     "start": 3.003,
+     "end": 3.073
+    },
+    {
+     "text": "Atlassian's",
+     "start": 3.073,
+     "end": 3.762
+    },
+    {
+     "text": "MCP",
+     "start": 3.774,
+     "end": 4.288
+    },
+    {
+     "text": "server",
+     "start": 4.288,
+     "end": 4.79
+    },
+    {
+     "text": "to",
+     "start": 5.035,
+     "end": 5.117
+    },
+    {
+     "text": "check",
+     "start": 5.117,
+     "end": 5.468
+    },
+    {
+     "text": "send",
+     "start": 5.701,
+     "end": 6.098
+    },
+    {
+     "text": "and",
+     "start": 6.18,
+     "end": 6.332
+    },
+    {
+     "text": "read",
+     "start": 6.344,
+     "end": 6.577
+    },
+    {
+     "text": "typed",
+     "start": 6.577,
+     "end": 6.881
+    },
+    {
+     "text": "answers",
+     "start": 6.893,
+     "end": 7.442
+    }
+   ]
+  },
+  {
+   "id": "N16MF",
+   "shot": "M1",
+   "text": "And four MCP tools let outside AI agents ask the same typed questions, behind the same gate.",
+   "seconds": 6.29,
+   "wpm": 162,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.007,
+     "end": 0.116
+    },
+    {
+     "text": "four",
+     "start": 0.116,
+     "end": 0.347
+    },
+    {
+     "text": "MCP",
+     "start": 0.347,
+     "end": 0.869
+    },
+    {
+     "text": "tools",
+     "start": 0.881,
+     "end": 1.33
+    },
+    {
+     "text": "let",
+     "start": 1.415,
+     "end": 1.621
+    },
+    {
+     "text": "outside",
+     "start": 1.621,
+     "end": 2.204
+    },
+    {
+     "text": "AI",
+     "start": 2.216,
+     "end": 2.665
+    },
+    {
+     "text": "agents",
+     "start": 2.738,
+     "end": 3.247
+    },
+    {
+     "text": "ask",
+     "start": 3.369,
+     "end": 3.624
+    },
+    {
+     "text": "the",
+     "start": 3.624,
+     "end": 3.696
+    },
+    {
+     "text": "same",
+     "start": 3.709,
+     "end": 4.121
+    },
+    {
+     "text": "typed",
+     "start": 4.133,
+     "end": 4.4
+    },
+    {
+     "text": "questions",
+     "start": 4.4,
+     "end": 5.043
+    },
+    {
+     "text": "behind",
+     "start": 5.226,
+     "end": 5.517
+    },
+    {
+     "text": "the",
+     "start": 5.517,
+     "end": 5.565
+    },
+    {
+     "text": "same",
+     "start": 5.577,
+     "end": 5.857
+    },
+    {
+     "text": "gate",
+     "start": 5.857,
+     "end": 6.245
+    }
+   ]
+  },
+  {
+   "id": "N17",
+   "shot": "S09",
+   "text": "Cause found. Now, when is the fix? Harbor wants a date backed by Northwind's plan, without seeing its backlog.",
+   "seconds": 6.82,
+   "wpm": 167,
+   "words": [
+    {
+     "text": "Cause",
+     "start": 0.007,
+     "end": 0.274
+    },
+    {
+     "text": "found",
+     "start": 0.274,
+     "end": 0.711
+    },
+    {
+     "text": "Now",
+     "start": 1.111,
+     "end": 1.318
+    },
+    {
+     "text": "when",
+     "start": 1.318,
+     "end": 1.427
+    },
+    {
+     "text": "is",
+     "start": 1.427,
+     "end": 1.536
+    },
+    {
+     "text": "the",
+     "start": 1.536,
+     "end": 1.597
+    },
+    {
+     "text": "fix",
+     "start": 1.609,
+     "end": 2.24
+    },
+    {
+     "text": "Harbor",
+     "start": 2.641,
+     "end": 2.908
+    },
+    {
+     "text": "wants",
+     "start": 2.908,
+     "end": 3.102
+    },
+    {
+     "text": "a",
+     "start": 3.102,
+     "end": 3.162
+    },
+    {
+     "text": "date",
+     "start": 3.175,
+     "end": 3.466
+    },
+    {
+     "text": "backed",
+     "start": 3.466,
+     "end": 3.818
+    },
+    {
+     "text": "by",
+     "start": 3.83,
+     "end": 3.939
+    },
+    {
+     "text": "Northwind's",
+     "start": 3.939,
+     "end": 4.497
+    },
+    {
+     "text": "plan",
+     "start": 4.497,
+     "end": 4.946
+    },
+    {
+     "text": "without",
+     "start": 5.323,
+     "end": 5.614
+    },
+    {
+     "text": "seeing",
+     "start": 5.614,
+     "end": 6.002
+    },
+    {
+     "text": "its",
+     "start": 6.014,
+     "end": 6.099
+    },
+    {
+     "text": "backlog",
+     "start": 6.099,
+     "end": 6.743
+    }
+   ]
+  },
+  {
+   "id": "N19",
+   "shot": "S10",
+   "text": "Northwind's browser reads its plan and assignees from Jira, and builds a zero-knowledge proof that a workable plan reaches the milestone within a set number of working days.",
+   "seconds": 9.7,
+   "wpm": 173,
+   "words": [
+    {
+     "text": "Northwind's",
+     "start": 0.005,
+     "end": 0.466
+    },
+    {
+     "text": "browser",
+     "start": 0.466,
+     "end": 0.952
+    },
+    {
+     "text": "reads",
+     "start": 0.964,
+     "end": 1.328
+    },
+    {
+     "text": "its",
+     "start": 1.34,
+     "end": 1.486
+    },
+    {
+     "text": "plan",
+     "start": 1.486,
+     "end": 2.08
+    },
+    {
+     "text": "and",
+     "start": 2.202,
+     "end": 2.311
+    },
+    {
+     "text": "assignees",
+     "start": 2.311,
+     "end": 2.93
+    },
+    {
+     "text": "from",
+     "start": 2.942,
+     "end": 3.1
+    },
+    {
+     "text": "Jira",
+     "start": 3.1,
+     "end": 3.573
+    },
+    {
+     "text": "and",
+     "start": 3.949,
+     "end": 4.046
+    },
+    {
+     "text": "builds",
+     "start": 4.046,
+     "end": 4.362
+    },
+    {
+     "text": "a",
+     "start": 4.374,
+     "end": 4.422
+    },
+    {
+     "text": "zero-knowledge",
+     "start": 4.435,
+     "end": 5.09
+    },
+    {
+     "text": "proof",
+     "start": 5.09,
+     "end": 5.442
+    },
+    {
+     "text": "that",
+     "start": 5.454,
+     "end": 5.551
+    },
+    {
+     "text": "a",
+     "start": 5.551,
+     "end": 5.587
+    },
+    {
+     "text": "workable",
+     "start": 5.587,
+     "end": 6.061
+    },
+    {
+     "text": "plan",
+     "start": 6.061,
+     "end": 6.425
+    },
+    {
+     "text": "reaches",
+     "start": 6.437,
+     "end": 6.789
+    },
+    {
+     "text": "the",
+     "start": 6.789,
+     "end": 6.862
+    },
+    {
+     "text": "milestone",
+     "start": 6.862,
+     "end": 7.736
+    },
+    {
+     "text": "within",
+     "start": 7.82,
+     "end": 8.1
+    },
+    {
+     "text": "a",
+     "start": 8.1,
+     "end": 8.136
+    },
+    {
+     "text": "set",
+     "start": 8.148,
+     "end": 8.5
+    },
+    {
+     "text": "number",
+     "start": 8.5,
+     "end": 8.816
+    },
+    {
+     "text": "of",
+     "start": 8.816,
+     "end": 8.876
+    },
+    {
+     "text": "working",
+     "start": 8.876,
+     "end": 9.18
+    },
+    {
+     "text": "days",
+     "start": 9.192,
+     "end": 9.653
+    }
+   ]
+  },
+  {
+   "id": "N20",
+   "shot": "I5",
+   "text": "Harbor's site verifies it, and learns a step on a fixed ladder, fourteen working days, and a signed fingerprint of Northwind's history. Not the tasks, not the estimates, not the names.",
+   "seconds": 11.25,
+   "wpm": 165,
+   "words": [
+    {
+     "text": "Harbor's",
+     "start": 0.009,
+     "end": 0.361
+    },
+    {
+     "text": "site",
+     "start": 0.361,
+     "end": 0.652
+    },
+    {
+     "text": "verifies",
+     "start": 0.665,
+     "end": 1.283
+    },
+    {
+     "text": "it",
+     "start": 1.283,
+     "end": 1.405
+    },
+    {
+     "text": "and",
+     "start": 1.781,
+     "end": 1.902
+    },
+    {
+     "text": "learns",
+     "start": 1.902,
+     "end": 2.145
+    },
+    {
+     "text": "a",
+     "start": 2.145,
+     "end": 2.194
+    },
+    {
+     "text": "step",
+     "start": 2.194,
+     "end": 2.57
+    },
+    {
+     "text": "on",
+     "start": 2.667,
+     "end": 2.74
+    },
+    {
+     "text": "a",
+     "start": 2.752,
+     "end": 2.813
+    },
+    {
+     "text": "fixed",
+     "start": 2.813,
+     "end": 3.201
+    },
+    {
+     "text": "ladder",
+     "start": 3.201,
+     "end": 3.589
+    },
+    {
+     "text": "fourteen",
+     "start": 3.844,
+     "end": 4.39
+    },
+    {
+     "text": "working",
+     "start": 4.39,
+     "end": 4.694
+    },
+    {
+     "text": "days",
+     "start": 4.706,
+     "end": 5.203
+    },
+    {
+     "text": "and",
+     "start": 5.458,
+     "end": 5.567
+    },
+    {
+     "text": "a",
+     "start": 5.58,
+     "end": 5.616
+    },
+    {
+     "text": "signed",
+     "start": 5.628,
+     "end": 6.041
+    },
+    {
+     "text": "fingerprint",
+     "start": 6.041,
+     "end": 6.599
+    },
+    {
+     "text": "of",
+     "start": 6.672,
+     "end": 6.757
+    },
+    {
+     "text": "Northwind's",
+     "start": 6.769,
+     "end": 7.242
+    },
+    {
+     "text": "history",
+     "start": 7.242,
+     "end": 7.728
+    },
+    {
+     "text": "Not",
+     "start": 8.018,
+     "end": 8.212
+    },
+    {
+     "text": "the",
+     "start": 8.212,
+     "end": 8.285
+    },
+    {
+     "text": "tasks",
+     "start": 8.285,
+     "end": 9.001
+    },
+    {
+     "text": "not",
+     "start": 9.207,
+     "end": 9.402
+    },
+    {
+     "text": "the",
+     "start": 9.402,
+     "end": 9.511
+    },
+    {
+     "text": "estimates",
+     "start": 9.511,
+     "end": 10.227
+    },
+    {
+     "text": "not",
+     "start": 10.397,
+     "end": 10.591
+    },
+    {
+     "text": "the",
+     "start": 10.591,
+     "end": 10.652
+    },
+    {
+     "text": "names",
+     "start": 10.652,
+     "end": 11.21
+    }
+   ]
+  },
+  {
+   "id": "N21",
+   "shot": "S11",
+   "text": "It lands on Daniel's request as a Jira comment: the plan takes the recorded assignees as given, no assigned person works on two tasks at once, and it is not a delivery guarantee.",
+   "seconds": 10.89,
+   "wpm": 182,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.017,
+     "end": 0.102
+    },
+    {
+     "text": "lands",
+     "start": 0.102,
+     "end": 0.405
+    },
+    {
+     "text": "on",
+     "start": 0.405,
+     "end": 0.527
+    },
+    {
+     "text": "Daniel's",
+     "start": 0.527,
+     "end": 0.915
+    },
+    {
+     "text": "request",
+     "start": 0.915,
+     "end": 1.57
+    },
+    {
+     "text": "as",
+     "start": 1.874,
+     "end": 2.007
+    },
+    {
+     "text": "a",
+     "start": 2.007,
+     "end": 2.056
+    },
+    {
+     "text": "Jira",
+     "start": 2.056,
+     "end": 2.359
+    },
+    {
+     "text": "comment",
+     "start": 2.359,
+     "end": 2.784
+    },
+    {
+     "text": "the",
+     "start": 3.16,
+     "end": 3.245
+    },
+    {
+     "text": "plan",
+     "start": 3.245,
+     "end": 3.585
+    },
+    {
+     "text": "takes",
+     "start": 3.585,
+     "end": 3.828
+    },
+    {
+     "text": "the",
+     "start": 3.828,
+     "end": 3.913
+    },
+    {
+     "text": "recorded",
+     "start": 3.913,
+     "end": 4.337
+    },
+    {
+     "text": "assignees",
+     "start": 4.337,
+     "end": 5.078
+    },
+    {
+     "text": "as",
+     "start": 5.345,
+     "end": 5.575
+    },
+    {
+     "text": "given",
+     "start": 5.575,
+     "end": 5.939
+    },
+    {
+     "text": "no",
+     "start": 6.34,
+     "end": 6.546
+    },
+    {
+     "text": "assigned",
+     "start": 6.546,
+     "end": 6.886
+    },
+    {
+     "text": "person",
+     "start": 6.886,
+     "end": 7.202
+    },
+    {
+     "text": "works",
+     "start": 7.202,
+     "end": 7.493
+    },
+    {
+     "text": "on",
+     "start": 7.493,
+     "end": 7.638
+    },
+    {
+     "text": "two",
+     "start": 7.651,
+     "end": 7.881
+    },
+    {
+     "text": "tasks",
+     "start": 7.893,
+     "end": 8.318
+    },
+    {
+     "text": "at",
+     "start": 8.318,
+     "end": 8.391
+    },
+    {
+     "text": "once",
+     "start": 8.391,
+     "end": 8.84
+    },
+    {
+     "text": "and",
+     "start": 9.216,
+     "end": 9.325
+    },
+    {
+     "text": "it",
+     "start": 9.325,
+     "end": 9.386
+    },
+    {
+     "text": "is",
+     "start": 9.386,
+     "end": 9.483
+    },
+    {
+     "text": "not",
+     "start": 9.483,
+     "end": 9.762
+    },
+    {
+     "text": "a",
+     "start": 9.774,
+     "end": 9.823
+    },
+    {
+     "text": "delivery",
+     "start": 9.823,
+     "end": 10.248
+    },
+    {
+     "text": "guarantee",
+     "start": 10.248,
+     "end": 10.83
+    }
+   ]
+  },
+  {
+   "id": "N21G",
+   "shot": "S19",
+   "text": "With Teamwork Graph connected, the date is written there too, named for Daniel's request.",
+   "seconds": 5.32,
+   "wpm": 158,
+   "words": [
+    {
+     "text": "With",
+     "start": 0.017,
+     "end": 0.151
+    },
+    {
+     "text": "Teamwork",
+     "start": 0.151,
+     "end": 0.612
+    },
+    {
+     "text": "Graph",
+     "start": 0.612,
+     "end": 0.964
+    },
+    {
+     "text": "connected",
+     "start": 0.964,
+     "end": 1.461
+    },
+    {
+     "text": "the",
+     "start": 1.825,
+     "end": 1.935
+    },
+    {
+     "text": "date",
+     "start": 1.935,
+     "end": 2.25
+    },
+    {
+     "text": "is",
+     "start": 2.384,
+     "end": 2.59
+    },
+    {
+     "text": "written",
+     "start": 2.59,
+     "end": 2.905
+    },
+    {
+     "text": "there",
+     "start": 2.905,
+     "end": 3.1
+    },
+    {
+     "text": "too",
+     "start": 3.1,
+     "end": 3.476
+    },
+    {
+     "text": "named",
+     "start": 3.943,
+     "end": 4.161
+    },
+    {
+     "text": "for",
+     "start": 4.161,
+     "end": 4.27
+    },
+    {
+     "text": "Daniel's",
+     "start": 4.282,
+     "end": 4.671
+    },
+    {
+     "text": "request",
+     "start": 4.671,
+     "end": 5.253
+    }
+   ]
+  },
+  {
+   "id": "N21GF",
+   "shot": "G1",
+   "text": "Each verified date can also be written to Teamwork Graph, once an admin connects it.",
+   "seconds": 5.28,
+   "wpm": 170,
+   "words": [
+    {
+     "text": "Each",
+     "start": 0.006,
+     "end": 0.219
+    },
+    {
+     "text": "verified",
+     "start": 0.219,
+     "end": 0.871
+    },
+    {
+     "text": "date",
+     "start": 0.871,
+     "end": 1.177
+    },
+    {
+     "text": "can",
+     "start": 1.323,
+     "end": 1.482
+    },
+    {
+     "text": "also",
+     "start": 1.482,
+     "end": 1.788
+    },
+    {
+     "text": "be",
+     "start": 1.788,
+     "end": 1.961
+    },
+    {
+     "text": "written",
+     "start": 1.974,
+     "end": 2.28
+    },
+    {
+     "text": "to",
+     "start": 2.28,
+     "end": 2.387
+    },
+    {
+     "text": "Teamwork",
+     "start": 2.4,
+     "end": 3.038
+    },
+    {
+     "text": "Graph",
+     "start": 3.038,
+     "end": 3.597
+    },
+    {
+     "text": "once",
+     "start": 3.882,
+     "end": 4.108
+    },
+    {
+     "text": "an",
+     "start": 4.122,
+     "end": 4.295
+    },
+    {
+     "text": "admin",
+     "start": 4.308,
+     "end": 4.667
+    },
+    {
+     "text": "connects",
+     "start": 4.667,
+     "end": 5.079
+    },
+    {
+     "text": "it",
+     "start": 5.079,
+     "end": 5.265
+    }
+   ]
+  },
+  {
+   "id": "N22",
+   "shot": "S13",
+   "text": "When the plan slips, the daily check flags it, and Northwind proves again. A new proof, step and signed head cross: twenty-one, was fourteen.",
+   "seconds": 9.06,
+   "wpm": 159,
+   "words": [
+    {
+     "text": "When",
+     "start": 0.017,
+     "end": 0.09
+    },
+    {
+     "text": "the",
+     "start": 0.102,
+     "end": 0.163
+    },
+    {
+     "text": "plan",
+     "start": 0.163,
+     "end": 0.478
+    },
+    {
+     "text": "slips",
+     "start": 0.478,
+     "end": 1.121
+    },
+    {
+     "text": "the",
+     "start": 1.303,
+     "end": 1.413
+    },
+    {
+     "text": "daily",
+     "start": 1.425,
+     "end": 1.74
+    },
+    {
+     "text": "check",
+     "start": 1.74,
+     "end": 1.983
+    },
+    {
+     "text": "flags",
+     "start": 1.983,
+     "end": 2.469
+    },
+    {
+     "text": "it",
+     "start": 2.469,
+     "end": 2.614
+    },
+    {
+     "text": "and",
+     "start": 2.987,
+     "end": 3.133
+    },
+    {
+     "text": "Northwind",
+     "start": 3.145,
+     "end": 3.849
+    },
+    {
+     "text": "proves",
+     "start": 3.91,
+     "end": 4.25
+    },
+    {
+     "text": "again",
+     "start": 4.25,
+     "end": 4.589
+    },
+    {
+     "text": "A",
+     "start": 4.954,
+     "end": 5.002
+    },
+    {
+     "text": "new",
+     "start": 5.014,
+     "end": 5.22
+    },
+    {
+     "text": "proof",
+     "start": 5.233,
+     "end": 5.779
+    },
+    {
+     "text": "step",
+     "start": 6.021,
+     "end": 6.361
+    },
+    {
+     "text": "and",
+     "start": 6.373,
+     "end": 6.446
+    },
+    {
+     "text": "signed",
+     "start": 6.446,
+     "end": 6.774
+    },
+    {
+     "text": "head",
+     "start": 6.786,
+     "end": 6.992
+    },
+    {
+     "text": "cross",
+     "start": 6.992,
+     "end": 7.623
+    },
+    {
+     "text": "twenty-one",
+     "start": 7.818,
+     "end": 8.303
+    },
+    {
+     "text": "was",
+     "start": 8.315,
+     "end": 8.424
+    },
+    {
+     "text": "fourteen",
+     "start": 8.424,
+     "end": 8.97
+    }
+   ]
+  },
+  {
+   "id": "N22F",
+   "shot": "D1",
+   "text": "Each day, Northwind's site reads the plan again. If the step has changed, it flags the date, and only Northwind's browser proves again.",
+   "seconds": 8.1,
+   "wpm": 170,
+   "words": [
+    {
+     "text": "Each",
+     "start": 0.011,
+     "end": 0.213
+    },
+    {
+     "text": "day",
+     "start": 0.213,
+     "end": 0.554
+    },
+    {
+     "text": "Northwind's",
+     "start": 0.958,
+     "end": 1.4
+    },
+    {
+     "text": "site",
+     "start": 1.4,
+     "end": 1.753
+    },
+    {
+     "text": "reads",
+     "start": 1.93,
+     "end": 2.145
+    },
+    {
+     "text": "the",
+     "start": 2.145,
+     "end": 2.233
+    },
+    {
+     "text": "plan",
+     "start": 2.233,
+     "end": 2.473
+    },
+    {
+     "text": "again",
+     "start": 2.486,
+     "end": 2.814
+    },
+    {
+     "text": "If",
+     "start": 3.218,
+     "end": 3.319
+    },
+    {
+     "text": "the",
+     "start": 3.319,
+     "end": 3.382
+    },
+    {
+     "text": "step",
+     "start": 3.382,
+     "end": 3.635
+    },
+    {
+     "text": "has",
+     "start": 3.635,
+     "end": 3.799
+    },
+    {
+     "text": "changed",
+     "start": 3.799,
+     "end": 4.43
+    },
+    {
+     "text": "it",
+     "start": 4.556,
+     "end": 4.607
+    },
+    {
+     "text": "flags",
+     "start": 4.62,
+     "end": 5.036
+    },
+    {
+     "text": "the",
+     "start": 5.036,
+     "end": 5.137
+    },
+    {
+     "text": "date",
+     "start": 5.137,
+     "end": 5.478
+    },
+    {
+     "text": "and",
+     "start": 5.907,
+     "end": 6.084
+    },
+    {
+     "text": "only",
+     "start": 6.147,
+     "end": 6.375
+    },
+    {
+     "text": "Northwind's",
+     "start": 6.375,
+     "end": 6.918
+    },
+    {
+     "text": "browser",
+     "start": 6.918,
+     "end": 7.397
+    },
+    {
+     "text": "proves",
+     "start": 7.397,
+     "end": 7.675
+    },
+    {
+     "text": "again",
+     "start": 7.675,
+     "end": 8.029
+    }
+   ]
+  },
+  {
+   "id": "N25",
+   "shot": "I6",
+   "text": "Every step rests on an append-only log of work events, with signed fingerprints. A partner who has received one can detect a later rewrite.",
+   "seconds": 8.43,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.005,
+     "end": 0.223
+    },
+    {
+     "text": "step",
+     "start": 0.223,
+     "end": 0.503
+    },
+    {
+     "text": "rests",
+     "start": 0.503,
+     "end": 0.988
+    },
+    {
+     "text": "on",
+     "start": 1.0,
+     "end": 1.134
+    },
+    {
+     "text": "an",
+     "start": 1.146,
+     "end": 1.206
+    },
+    {
+     "text": "append-only",
+     "start": 1.206,
+     "end": 1.947
+    },
+    {
+     "text": "log",
+     "start": 1.947,
+     "end": 2.42
+    },
+    {
+     "text": "of",
+     "start": 2.432,
+     "end": 2.541
+    },
+    {
+     "text": "work",
+     "start": 2.541,
+     "end": 2.796
+    },
+    {
+     "text": "events",
+     "start": 2.796,
+     "end": 3.33
+    },
+    {
+     "text": "with",
+     "start": 3.585,
+     "end": 3.706
+    },
+    {
+     "text": "signed",
+     "start": 3.706,
+     "end": 4.022
+    },
+    {
+     "text": "fingerprints",
+     "start": 4.022,
+     "end": 4.702
+    },
+    {
+     "text": "A",
+     "start": 5.078,
+     "end": 5.126
+    },
+    {
+     "text": "partner",
+     "start": 5.138,
+     "end": 5.49
+    },
+    {
+     "text": "who",
+     "start": 5.49,
+     "end": 5.575
+    },
+    {
+     "text": "has",
+     "start": 5.575,
+     "end": 5.721
+    },
+    {
+     "text": "received",
+     "start": 5.721,
+     "end": 6.194
+    },
+    {
+     "text": "one",
+     "start": 6.194,
+     "end": 6.534
+    },
+    {
+     "text": "can",
+     "start": 6.607,
+     "end": 6.74
+    },
+    {
+     "text": "detect",
+     "start": 6.74,
+     "end": 7.189
+    },
+    {
+     "text": "a",
+     "start": 7.408,
+     "end": 7.456
+    },
+    {
+     "text": "later",
+     "start": 7.469,
+     "end": 7.845
+    },
+    {
+     "text": "rewrite",
+     "start": 7.857,
+     "end": 8.367
+    }
+   ]
+  },
+  {
+   "id": "N26",
+   "shot": "S14",
+   "text": "The ticket closes. Daniel opens the Inspector to sign it off.",
+   "seconds": 3.81,
+   "wpm": 173,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.007,
+     "end": 0.068
+    },
+    {
+     "text": "ticket",
+     "start": 0.08,
+     "end": 0.408
+    },
+    {
+     "text": "closes",
+     "start": 0.42,
+     "end": 1.111
+    },
+    {
+     "text": "Daniel",
+     "start": 1.512,
+     "end": 1.84
+    },
+    {
+     "text": "opens",
+     "start": 1.973,
+     "end": 2.289
+    },
+    {
+     "text": "the",
+     "start": 2.289,
+     "end": 2.349
+    },
+    {
+     "text": "Inspector",
+     "start": 2.349,
+     "end": 2.944
+    },
+    {
+     "text": "to",
+     "start": 2.944,
+     "end": 3.029
+    },
+    {
+     "text": "sign",
+     "start": 3.029,
+     "end": 3.308
+    },
+    {
+     "text": "it",
+     "start": 3.32,
+     "end": 3.369
+    },
+    {
+     "text": "off",
+     "start": 3.381,
+     "end": 3.781
+    }
+   ]
+  },
+  {
+   "id": "N27",
+   "shot": "S14",
+   "text": "Everything that crossed to or from Northwind is on one page. If it isn't listed, it didn't cross.",
+   "seconds": 6.07,
+   "wpm": 178,
+   "words": [
+    {
+     "text": "Everything",
+     "start": 0.005,
+     "end": 0.393
+    },
+    {
+     "text": "that",
+     "start": 0.393,
+     "end": 0.502
+    },
+    {
+     "text": "crossed",
+     "start": 0.515,
+     "end": 0.939
+    },
+    {
+     "text": "to",
+     "start": 0.939,
+     "end": 1.255
+    },
+    {
+     "text": "or",
+     "start": 1.51,
+     "end": 1.631
+    },
+    {
+     "text": "from",
+     "start": 1.631,
+     "end": 1.777
+    },
+    {
+     "text": "Northwind",
+     "start": 1.777,
+     "end": 2.347
+    },
+    {
+     "text": "is",
+     "start": 2.602,
+     "end": 2.711
+    },
+    {
+     "text": "on",
+     "start": 2.723,
+     "end": 2.881
+    },
+    {
+     "text": "one",
+     "start": 2.881,
+     "end": 3.075
+    },
+    {
+     "text": "page",
+     "start": 3.075,
+     "end": 3.597
+    },
+    {
+     "text": "If",
+     "start": 3.986,
+     "end": 4.07
+    },
+    {
+     "text": "it",
+     "start": 4.07,
+     "end": 4.119
+    },
+    {
+     "text": "isn't",
+     "start": 4.131,
+     "end": 4.337
+    },
+    {
+     "text": "listed",
+     "start": 4.337,
+     "end": 4.799
+    },
+    {
+     "text": "it",
+     "start": 5.041,
+     "end": 5.126
+    },
+    {
+     "text": "didn't",
+     "start": 5.126,
+     "end": 5.345
+    },
+    {
+     "text": "cross",
+     "start": 5.345,
+     "end": 6.024
+    }
+   ]
+  },
+  {
+   "id": "N28",
+   "shot": "S14",
+   "text": "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks.",
+   "seconds": 5.51,
+   "wpm": 120,
+   "words": [
+    {
+     "text": "Ranges",
+     "start": 0.015,
+     "end": 0.537
+    },
+    {
+     "text": "Yes",
+     "start": 0.925,
+     "end": 1.119
+    },
+    {
+     "text": "or",
+     "start": 1.119,
+     "end": 1.18
+    },
+    {
+     "text": "no",
+     "start": 1.192,
+     "end": 1.483
+    },
+    {
+     "text": "Fingerprints",
+     "start": 1.92,
+     "end": 2.588
+    },
+    {
+     "text": "Two",
+     "start": 2.976,
+     "end": 3.134
+    },
+    {
+     "text": "dates",
+     "start": 3.134,
+     "end": 3.631
+    },
+    {
+     "text": "No",
+     "start": 4.02,
+     "end": 4.165
+    },
+    {
+     "text": "file",
+     "start": 4.178,
+     "end": 4.542
+    },
+    {
+     "text": "no",
+     "start": 4.554,
+     "end": 4.748
+    },
+    {
+     "text": "tasks",
+     "start": 4.748,
+     "end": 5.44
+    }
+   ]
+  },
+  {
+   "id": "N28B",
+   "shot": "S14",
+   "text": "Ranges. Yes or no. Fingerprints. A date. No file, no tasks.",
+   "seconds": 5.31,
+   "wpm": 124,
+   "words": [
+    {
+     "text": "Ranges",
+     "start": 0.017,
+     "end": 0.539
+    },
+    {
+     "text": "Yes",
+     "start": 0.915,
+     "end": 1.097
+    },
+    {
+     "text": "or",
+     "start": 1.097,
+     "end": 1.158
+    },
+    {
+     "text": "no",
+     "start": 1.158,
+     "end": 1.461
+    },
+    {
+     "text": "Fingerprints",
+     "start": 1.898,
+     "end": 2.578
+    },
+    {
+     "text": "A",
+     "start": 2.954,
+     "end": 3.015
+    },
+    {
+     "text": "date",
+     "start": 3.027,
+     "end": 3.367
+    },
+    {
+     "text": "No",
+     "start": 3.677,
+     "end": 3.811
+    },
+    {
+     "text": "file",
+     "start": 3.823,
+     "end": 4.211
+    },
+    {
+     "text": "no",
+     "start": 4.393,
+     "end": 4.563
+    },
+    {
+     "text": "tasks",
+     "start": 4.563,
+     "end": 5.267
+    }
+   ]
+  },
+  {
+   "id": "N29",
+   "shot": "S15",
+   "text": "He forwards the signed transcript to his auditor, unedited, and one offline page checks that it is whole, signed and closed.",
+   "seconds": 7.37,
+   "wpm": 171,
+   "words": [
+    {
+     "text": "He",
+     "start": 0.015,
+     "end": 0.076
+    },
+    {
+     "text": "forwards",
+     "start": 0.076,
+     "end": 0.5
+    },
+    {
+     "text": "the",
+     "start": 0.5,
+     "end": 0.585
+    },
+    {
+     "text": "signed",
+     "start": 0.585,
+     "end": 0.986
+    },
+    {
+     "text": "transcript",
+     "start": 0.986,
+     "end": 1.69
+    },
+    {
+     "text": "to",
+     "start": 1.702,
+     "end": 1.811
+    },
+    {
+     "text": "his",
+     "start": 1.811,
+     "end": 1.896
+    },
+    {
+     "text": "auditor",
+     "start": 1.908,
+     "end": 2.369
+    },
+    {
+     "text": "unedited",
+     "start": 2.746,
+     "end": 3.28
+    },
+    {
+     "text": "and",
+     "start": 3.68,
+     "end": 3.814
+    },
+    {
+     "text": "one",
+     "start": 3.826,
+     "end": 4.044
+    },
+    {
+     "text": "offline",
+     "start": 4.056,
+     "end": 4.517
+    },
+    {
+     "text": "page",
+     "start": 4.53,
+     "end": 4.845
+    },
+    {
+     "text": "checks",
+     "start": 4.845,
+     "end": 5.173
+    },
+    {
+     "text": "that",
+     "start": 5.185,
+     "end": 5.294
+    },
+    {
+     "text": "it",
+     "start": 5.294,
+     "end": 5.343
+    },
+    {
+     "text": "is",
+     "start": 5.355,
+     "end": 5.452
+    },
+    {
+     "text": "whole",
+     "start": 5.464,
+     "end": 5.913
+    },
+    {
+     "text": "signed",
+     "start": 6.131,
+     "end": 6.617
+    },
+    {
+     "text": "and",
+     "start": 6.617,
+     "end": 6.69
+    },
+    {
+     "text": "closed",
+     "start": 6.702,
+     "end": 7.309
+    }
+   ]
+  },
+  {
+   "id": "N29B",
+   "shot": "S14D",
+   "text": "Open any row, and it is the record itself: the exact question, the field it used, its cost, and what crossed.",
+   "seconds": 7.44,
+   "wpm": 169,
+   "words": [
+    {
+     "text": "Open",
+     "start": 0.0,
+     "end": 0.232
+    },
+    {
+     "text": "any",
+     "start": 0.232,
+     "end": 0.4
+    },
+    {
+     "text": "row",
+     "start": 0.4,
+     "end": 0.773
+    },
+    {
+     "text": "and",
+     "start": 1.199,
+     "end": 1.328
+    },
+    {
+     "text": "it",
+     "start": 1.34,
+     "end": 1.405
+    },
+    {
+     "text": "is",
+     "start": 1.418,
+     "end": 1.547
+    },
+    {
+     "text": "the",
+     "start": 1.547,
+     "end": 1.65
+    },
+    {
+     "text": "record",
+     "start": 1.65,
+     "end": 2.01
+    },
+    {
+     "text": "itself",
+     "start": 2.01,
+     "end": 2.694
+    },
+    {
+     "text": "the",
+     "start": 2.9,
+     "end": 2.965
+    },
+    {
+     "text": "exact",
+     "start": 2.965,
+     "end": 3.416
+    },
+    {
+     "text": "question",
+     "start": 3.416,
+     "end": 3.996
+    },
+    {
+     "text": "the",
+     "start": 4.305,
+     "end": 4.395
+    },
+    {
+     "text": "field",
+     "start": 4.395,
+     "end": 4.756
+    },
+    {
+     "text": "it",
+     "start": 4.756,
+     "end": 4.859
+    },
+    {
+     "text": "used",
+     "start": 4.859,
+     "end": 5.452
+    },
+    {
+     "text": "its",
+     "start": 5.619,
+     "end": 5.722
+    },
+    {
+     "text": "cost",
+     "start": 5.722,
+     "end": 6.328
+    },
+    {
+     "text": "and",
+     "start": 6.56,
+     "end": 6.624
+    },
+    {
+     "text": "what",
+     "start": 6.625,
+     "end": 6.74
+    },
+    {
+     "text": "crossed",
+     "start": 6.74,
+     "end": 7.385
+    }
+   ]
+  },
+  {
+   "id": "N30",
+   "shot": "S16",
+   "text": "Veil also lists what it does not ensure: protection depends on labels, the proof setup is for development and not production-secure, and there has been no independent review.",
+   "seconds": 9.6,
+   "wpm": 175,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.007,
+     "end": 0.359
+    },
+    {
+     "text": "also",
+     "start": 0.371,
+     "end": 0.723
+    },
+    {
+     "text": "lists",
+     "start": 0.723,
+     "end": 1.124
+    },
+    {
+     "text": "what",
+     "start": 1.124,
+     "end": 1.245
+    },
+    {
+     "text": "it",
+     "start": 1.245,
+     "end": 1.33
+    },
+    {
+     "text": "does",
+     "start": 1.33,
+     "end": 1.488
+    },
+    {
+     "text": "not",
+     "start": 1.488,
+     "end": 1.827
+    },
+    {
+     "text": "ensure",
+     "start": 1.827,
+     "end": 2.276
+    },
+    {
+     "text": "protection",
+     "start": 2.653,
+     "end": 3.138
+    },
+    {
+     "text": "depends",
+     "start": 3.138,
+     "end": 3.442
+    },
+    {
+     "text": "on",
+     "start": 3.442,
+     "end": 3.575
+    },
+    {
+     "text": "labels",
+     "start": 3.575,
+     "end": 4.097
+    },
+    {
+     "text": "the",
+     "start": 4.315,
+     "end": 4.412
+    },
+    {
+     "text": "proof",
+     "start": 4.425,
+     "end": 4.704
+    },
+    {
+     "text": "setup",
+     "start": 4.704,
+     "end": 5.08
+    },
+    {
+     "text": "is",
+     "start": 5.165,
+     "end": 5.25
+    },
+    {
+     "text": "for",
+     "start": 5.25,
+     "end": 5.359
+    },
+    {
+     "text": "development",
+     "start": 5.371,
+     "end": 5.942
+    },
+    {
+     "text": "and",
+     "start": 6.221,
+     "end": 6.33
+    },
+    {
+     "text": "not",
+     "start": 6.33,
+     "end": 6.597
+    },
+    {
+     "text": "production-secure",
+     "start": 6.597,
+     "end": 7.446
+    },
+    {
+     "text": "and",
+     "start": 7.883,
+     "end": 7.944
+    },
+    {
+     "text": "there",
+     "start": 7.956,
+     "end": 8.053
+    },
+    {
+     "text": "has",
+     "start": 8.053,
+     "end": 8.162
+    },
+    {
+     "text": "been",
+     "start": 8.162,
+     "end": 8.357
+    },
+    {
+     "text": "no",
+     "start": 8.369,
+     "end": 8.648
+    },
+    {
+     "text": "independent",
+     "start": 8.66,
+     "end": 9.121
+    },
+    {
+     "text": "review",
+     "start": 9.121,
+     "end": 9.546
+    }
+   ]
+  },
+  {
+   "id": "N31",
+   "shot": "impact",
+   "text": "Tickets stuck on 'we can't send that' can move. Support diagnoses without holding anyone's tokens, and the security lead signs off from one page.",
+   "seconds": 8.77,
+   "wpm": 164,
+   "words": [
+    {
+     "text": "Tickets",
+     "start": 0.007,
+     "end": 0.286
+    },
+    {
+     "text": "stuck",
+     "start": 0.286,
+     "end": 0.517
+    },
+    {
+     "text": "on",
+     "start": 0.517,
+     "end": 0.602
+    },
+    {
+     "text": "we",
+     "start": 0.602,
+     "end": 0.711
+    },
+    {
+     "text": "can't",
+     "start": 0.723,
+     "end": 0.99
+    },
+    {
+     "text": "send",
+     "start": 0.99,
+     "end": 1.269
+    },
+    {
+     "text": "that",
+     "start": 1.281,
+     "end": 1.391
+    },
+    {
+     "text": "can",
+     "start": 1.391,
+     "end": 1.536
+    },
+    {
+     "text": "move",
+     "start": 1.548,
+     "end": 2.022
+    },
+    {
+     "text": "Support",
+     "start": 2.272,
+     "end": 2.77
+    },
+    {
+     "text": "diagnoses",
+     "start": 2.782,
+     "end": 3.607
+    },
+    {
+     "text": "without",
+     "start": 3.619,
+     "end": 4.056
+    },
+    {
+     "text": "holding",
+     "start": 4.068,
+     "end": 4.542
+    },
+    {
+     "text": "anyone's",
+     "start": 4.554,
+     "end": 5.003
+    },
+    {
+     "text": "tokens",
+     "start": 5.003,
+     "end": 5.622
+    },
+    {
+     "text": "and",
+     "start": 5.998,
+     "end": 6.083
+    },
+    {
+     "text": "the",
+     "start": 6.083,
+     "end": 6.156
+    },
+    {
+     "text": "security",
+     "start": 6.156,
+     "end": 6.75
+    },
+    {
+     "text": "lead",
+     "start": 6.908,
+     "end": 7.114
+    },
+    {
+     "text": "signs",
+     "start": 7.114,
+     "end": 7.515
+    },
+    {
+     "text": "off",
+     "start": 7.527,
+     "end": 7.782
+    },
+    {
+     "text": "from",
+     "start": 7.782,
+     "end": 7.952
+    },
+    {
+     "text": "one",
+     "start": 7.964,
+     "end": 8.17
+    },
+    {
+     "text": "page",
+     "start": 8.17,
+     "end": 8.716
+    }
+   ]
+  },
+  {
+   "id": "N31B",
+   "shot": "impact",
+   "text": "And as support moves to AI agents, the agent you watched found the cause without ever being handed the data.",
+   "seconds": 6.99,
+   "wpm": 172,
+   "words": [
+    {
+     "text": "And",
+     "start": 0,
+     "end": 0.199
+    },
+    {
+     "text": "as",
+     "start": 0.213,
+     "end": 0.347
+    },
+    {
+     "text": "support",
+     "start": 0.347,
+     "end": 0.858
+    },
+    {
+     "text": "moves",
+     "start": 0.858,
+     "end": 1.368
+    },
+    {
+     "text": "to",
+     "start": 1.368,
+     "end": 1.597
+    },
+    {
+     "text": "AI",
+     "start": 1.704,
+     "end": 2.202
+    },
+    {
+     "text": "agents",
+     "start": 2.215,
+     "end": 2.86
+    },
+    {
+     "text": "the",
+     "start": 3.062,
+     "end": 3.183
+    },
+    {
+     "text": "agent",
+     "start": 3.291,
+     "end": 3.694
+    },
+    {
+     "text": "you",
+     "start": 3.694,
+     "end": 3.828
+    },
+    {
+     "text": "watched",
+     "start": 3.842,
+     "end": 4.285
+    },
+    {
+     "text": "found",
+     "start": 4.285,
+     "end": 4.514
+    },
+    {
+     "text": "the",
+     "start": 4.514,
+     "end": 4.567
+    },
+    {
+     "text": "cause",
+     "start": 4.581,
+     "end": 5.024
+    },
+    {
+     "text": "without",
+     "start": 5.024,
+     "end": 5.428
+    },
+    {
+     "text": "ever",
+     "start": 5.441,
+     "end": 5.67
+    },
+    {
+     "text": "being",
+     "start": 5.67,
+     "end": 5.979
+    },
+    {
+     "text": "handed",
+     "start": 5.979,
+     "end": 6.368
+    },
+    {
+     "text": "the",
+     "start": 6.368,
+     "end": 6.449
+    },
+    {
+     "text": "data",
+     "start": 6.449,
+     "end": 6.933
+    }
+   ]
+  },
+  {
+   "id": "N32",
+   "shot": "forge",
+   "text": "One Forge app does all of it: panels in Jira Service Management and Jira, a web trigger between sites, scheduled checks, and storage.",
+   "seconds": 8.84,
+   "wpm": 156,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.007,
+     "end": 0.213
+    },
+    {
+     "text": "Forge",
+     "start": 0.213,
+     "end": 0.565
+    },
+    {
+     "text": "app",
+     "start": 0.577,
+     "end": 0.917
+    },
+    {
+     "text": "does",
+     "start": 1.051,
+     "end": 1.427
+    },
+    {
+     "text": "all",
+     "start": 1.524,
+     "end": 1.791
+    },
+    {
+     "text": "of",
+     "start": 1.803,
+     "end": 1.9
+    },
+    {
+     "text": "it",
+     "start": 1.912,
+     "end": 2.07
+    },
+    {
+     "text": "panels",
+     "start": 2.368,
+     "end": 2.768
+    },
+    {
+     "text": "in",
+     "start": 2.768,
+     "end": 2.902
+    },
+    {
+     "text": "Jira",
+     "start": 2.914,
+     "end": 3.242
+    },
+    {
+     "text": "Service",
+     "start": 3.242,
+     "end": 3.581
+    },
+    {
+     "text": "Management",
+     "start": 3.594,
+     "end": 4.079
+    },
+    {
+     "text": "and",
+     "start": 4.091,
+     "end": 4.2
+    },
+    {
+     "text": "Jira",
+     "start": 4.212,
+     "end": 4.746
+    },
+    {
+     "text": "a",
+     "start": 5.159,
+     "end": 5.208
+    },
+    {
+     "text": "web",
+     "start": 5.22,
+     "end": 5.523
+    },
+    {
+     "text": "trigger",
+     "start": 5.523,
+     "end": 5.814
+    },
+    {
+     "text": "between",
+     "start": 5.814,
+     "end": 6.154
+    },
+    {
+     "text": "sites",
+     "start": 6.154,
+     "end": 6.725
+    },
+    {
+     "text": "scheduled",
+     "start": 6.894,
+     "end": 7.331
+    },
+    {
+     "text": "checks",
+     "start": 7.344,
+     "end": 7.853
+    },
+    {
+     "text": "and",
+     "start": 8.047,
+     "end": 8.157
+    },
+    {
+     "text": "storage",
+     "start": 8.157,
+     "end": 8.788
+    }
+   ]
+  },
+  {
+   "id": "N33",
+   "shot": "end",
+   "text": "Veil. Answers cross. Data doesn't.",
+   "seconds": 2.68,
+   "wpm": 112,
+   "words": [
+    {
+     "text": "Veil",
+     "start": 0.007,
+     "end": 0.359
+    },
+    {
+     "text": "Answers",
+     "start": 0.747,
+     "end": 1.039
+    },
+    {
+     "text": "cross",
+     "start": 1.051,
+     "end": 1.658
+    },
+    {
+     "text": "Data",
+     "start": 2.046,
+     "end": 2.252
+    },
+    {
+     "text": "doesn't",
+     "start": 2.252,
+     "end": 2.616
+    }
+   ]
+  }
+ ]
+}

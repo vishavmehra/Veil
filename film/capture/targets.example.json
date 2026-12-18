@@ -1,0 +1,13 @@
+{
+ "note": "Copy to capture/targets.json (git-ignored) and fill in from the live sites. No secret goes here: only ids and keys that are visible in page addresses. The two sides of the ticket are linked by matching keys: the customer's portal request on veil-dev (JSM space 'Veil Support', key SUPP) and the vendor's issue on veil-partner (project SUPP) are both SUPP-1. veil-partner is reinstalled from the public share link and re-paired before the captures, so nothing here may rely on Veil data it had before: read milestone and slipIssueKey from the seed script's output on veil-partner, after the reinstall. The customer's panel pauses its poll when its window is hidden or idle and backs off to 60 s; the take scripts bring it to the front before waiting on it.",
+ "devSite": "veil-dev.atlassian.net",
+ "partnerSite": "veil-partner.atlassian.net",
+ "portalId": "<the 'Veil Support' portal id, from the portal page address>",
+ "requestKey": "SUPP-1",
+ "vendorIssueKey": "SUPP-1",
+ "milestone": "<milestone issue key on veil-partner (seed-demo prints it)>",
+ "slipIssueKey": "<the 'Database migration' issue key on veil-partner (seed-demo --slip prints it)>",
+ "slipSummary": "Database migration",
+ "harFile": "../demo/trace.sample.har",
+ "verifierFile": "../static/veil/public/verifier/veil-verifier.html"
+}

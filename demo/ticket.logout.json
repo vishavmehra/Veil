@@ -1,0 +1,7 @@
+{
+  "id": "dm.ticket.logout",
+  "note": "Synthetic sample request for the customer side of the demo (content.md 3.4). No real names, domains or tokens.",
+  "project": { "key": "DEMO", "name": "Veil demo" },
+  "summary": "Users are being logged out every few minutes",
+  "description": "Since this morning, people using the DemoApp web client are signed out every few minutes. We have a browser trace, but it holds session data we cannot send. Please find the cause by asking questions about it."
+}

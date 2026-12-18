@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Veil, the film: one outage between two companies, about 4:30</title>
+<desc id="desc">Poster for the Veil film. Left of a dashed boundary line: Harbor Bank, the customer, on veil-dev.atlassian.net, with Daniel, its security lead, and a trace file that does not leave. Right: Northwind, the vendor, on veil-partner.atlassian.net, with Priya, a support engineer, and a diagnostic agent. A play button sits on the boundary. Below: Veil. Answers cross. Data doesn't. One outage, start to finish, on two live Atlassian sites. Harbor Bank and Northwind are fictional; the sites and the app are real.</desc>
+<rect x="0.75" y="0.75" width="1278.5" height="718.5" rx="20" fill="#0B0F14" stroke="#222A36" stroke-width="1.5"/>
+<g font-family="'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<text x="64" y="68" font-size="12" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="2">VEIL · THE FILM</text>
+<text x="1216" y="68" font-size="12" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="2" text-anchor="end">ABOUT 4:30</text>
+<text x="616" y="112" font-size="11" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="3" text-anchor="end">LOCAL</text>
+<text x="664" y="112" font-size="11" fill="#5BE0A5" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="3">CROSSED</text>
+<line x1="640" y1="96" x2="640" y2="500" stroke="#5BE0A5" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7"/>
+<text x="96" y="176" font-size="11" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="2">THE CUSTOMER</text>
+<text x="96" y="218" font-size="34" fill="#E9EDF2" font-weight="700" letter-spacing="-0.5">Harbor Bank</text>
+<text x="96" y="248" font-size="14" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">veil-dev.atlassian.net</text>
+<text x="96" y="290" font-size="16" fill="#A7B1BF">Daniel, security lead</text>
+<rect x="96" y="314" width="236" height="34" rx="17" fill="#10151D" stroke="#F3C04F" stroke-width="1.5"/>
+<text x="214" y="336" font-size="13" fill="#F3C04F" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" text-anchor="middle">trace.har · does not leave</text>
+<text x="720" y="176" font-size="11" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="2">THE VENDOR</text>
+<text x="720" y="218" font-size="34" fill="#E9EDF2" font-weight="700" letter-spacing="-0.5">Northwind</text>
+<text x="720" y="248" font-size="14" fill="#717D8E" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">veil-partner.atlassian.net</text>
+<text x="720" y="290" font-size="16" fill="#A7B1BF">Priya, support engineer, and a diagnostic agent</text>
+<rect x="720" y="314" width="236" height="34" rx="17" fill="#10151D" stroke="#5BE0A5" stroke-width="1.5"/>
+<rect x="720" y="314" width="236" height="34" rx="17" fill="#5BE0A5" fill-opacity="0.10"/>
+<text x="838" y="336" font-size="13" fill="#5BE0A5" font-family="'Cascadia Mono', 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" text-anchor="middle">small answers arrive</text>
+<circle cx="640" cy="420" r="58" fill="#0B0F14" stroke="#5BE0A5" stroke-width="2.5"/>
+<circle cx="640" cy="420" r="58" fill="#5BE0A5" fill-opacity="0.08"/>
+<path d="M624,392 L668,420 L624,448 Z" fill="#5BE0A5" stroke="#5BE0A5" stroke-width="3" stroke-linejoin="round"/>
+<line x1="64" y1="540" x2="1216" y2="540" stroke="#222A36" stroke-width="1" stroke-linecap="round"/>
+<text x="64" y="626" font-size="64" fill="#E9EDF2" font-weight="700" letter-spacing="-1">Veil</text>
+<text x="220" y="606" font-size="26" fill="#5BE0A5" font-weight="600">Answers cross. Data doesn’t.</text>
+<text x="220" y="638" font-size="15" fill="#A7B1BF">One outage, start to finish, on two live Atlassian sites.</text>
+<text x="1216" y="638" font-size="13" fill="#717D8E" text-anchor="end">Harbor Bank and Northwind are fictional. The sites and the app are real.</text>
+</g>
+</svg>

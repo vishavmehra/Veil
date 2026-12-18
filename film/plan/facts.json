@@ -1,0 +1,37 @@
+{
+ "note": "Every number or quoted string the motion graphics put on screen, with its source. Phase 2 re-reads each from the final build and the live captures (demo-script §14.4: read numbers from the recording, not from docs) and edits only this file. scripts/claims.mjs checks the film's words; these values are checked by a person.",
+ "values": {
+  "records": 58,
+  "secretValues": 160,
+  "sealedValues": 76,
+  "budgetBits": 16,
+  "secretQuestionBits": 1,
+  "dateBits": 4,
+  "boundBefore": 14,
+  "boundAfter": 21,
+  "ladder": "3 5 7 10 14 21 28 42 56",
+  "freeQuestions": 3,
+  "constraints64": "86,820",
+  "verifyMs": "about 10 ms",
+  "provingKeyMB": "65.6 MB",
+  "tests": "3,707 tests in 270 files",
+  "circuitTests": "84 circuit tests in 8 files",
+  "headSeq": 13,
+  "provingCold": "21.9 s",
+  "provingWarm": "11.1 s",
+  "provingDate": "2026-12-18",
+  "demoEndBits": 9
+ },
+ "sources": {
+  "records, secretValues, sealedValues": "demo-script.md §3 step 1.2 (measured 2026-12-18 on demo/trace.sample.har); re-read from capture S02",
+  "budgetBits, secretQuestionBits, dateBits": "design-doc §10.3, demo-script §3 step 1.7 and §4 step 2.4 (COST_BOUND_BITS)",
+  "boundBefore, boundAfter, ladder": "Seen live 2026-12-18 with the staffed circuit: 'Within 14 working days — verified', then after the plan change 'Now within 21 working days (was 14)' (guided demo wording). Decision for the film (2026-12-18): keep 14 then 21, the steps the staffed circuit gives when the NWF tasks are all on one person (the project lead, the seeded default); the NWF tasks are NOT unassigned to get 10 then 14, because one person who cannot do two tasks at once is exactly what the staffed proof is about. Read both from the S10/S13 captures on veil-partner; if they differ, change them here and the words in N20, N22 (and the card G1), then re-voice",
+  "freeQuestions": "demo-script §3 expected run (test/ui/demo.flow.test.ts)",
+  "tests, circuitTests": "the lead's check on ai/foundations 8e00e01, 2026-12-18 (npm run check: 270 files, 3,707 tests; npm run test:circuits: 8 files, 84 tests); re-run before the final render",
+  "headSeq": "illustrative position in the motion graphic only; replace with the size shown on the History tab if a capture shows it",
+  "constraints64": "docs/diff.md C-077: the staffing-aware circuit (schedule_bound_staffed, 64 tasks), on since BOUND_CIRCUIT = 'staffed' (fff2307)",
+  "verifyMs, provingKeyMB": "submission.md §4.3 (spikes/u02-proof/RESULTS.md), measured on the parallel circuit; not shown on screen",
+  "provingCold, provingWarm, provingDate": "measured in the browser on 2026-12-18 (the lead's live check of the staffed circuit, U-37): 21.9 s for the first proof, 11.1 s once the proving files are cached. Shown dated in I5's fine print",
+  "demoEndBits": "the guided demo (Plan B, one site) ends at 9 of 16 bits: the 1-bit Secret question plus two 4-bit dates, all on one site's ledger. Plan A (two sites) shows 1 of 16 at Harbor, because a date is charged on the sender's ledger"
+ }
+}

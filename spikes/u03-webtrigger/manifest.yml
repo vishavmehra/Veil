@@ -1,0 +1,47 @@
+# U-03 spike manifest. Throwaway.
+# `forge register veil-u03-spike` (run by the owner) replaces app.id below with a real ARI.
+modules:
+  webtrigger:
+    # Inbound endpoint: the "other site" posts here. Dynamic because it returns computed JSON
+    # (static triggers can only return pre-declared outputs).
+    # urlFormat v2 per docs: "Use v2 for new web triggers."
+    # https://developer.atlassian.com/platform/forge/manifest-reference/modules/web-trigger/
+    - key: veil-inbound
+      function: inbound
+      urlFormat: v2
+      response:
+        type: dynamic
+    # Only a way to run the sender on demand with curl. Public, unauthenticated; delete its URL after the spike
+    # (forge webtrigger delete). It takes no input except an optional ?bytes=N padding size.
+    - key: veil-send
+      function: send
+      urlFormat: v2
+      response:
+        type: dynamic
+  function:
+    - key: inbound
+      handler: index.inbound
+    - key: send
+      handler: index.send
+app:
+  runtime:
+    # Docs: "Forge functions support Node.js 22, 24, and 26." and "We recommend upgrading to nodejs26.x."
+    # https://developer.atlassian.com/platform/forge/function-reference/nodejs-runtime/
+    name: nodejs26.x
+  id: ari:cloud:ecosystem::app/REPLACE-BY-forge-register
+permissions:
+  external:
+    fetch:
+      backend:
+        # Egress to web trigger hosts. Docs: wildcard "*.example.com" covers all nested subdomains,
+        # "Adding one domain allows access to any URL on that domain", paths are not declared, and
+        # "Calls made to any domain that is not defined in the manifest.yml file of your app will be rejected."
+        # https://developer.atlassian.com/platform/forge/manifest-reference/permissions/
+        # Object form `address:` because @forge/manifest 13.11.0 warns that plain-string entries are deprecated.
+        # `inScopeEUD` left at its default (true: declares end-user data may egress; makes the app ineligible for Runs on Atlassian).
+        # v2 trigger URL example (web-trigger runtime page): https://1234.webtrigger.atlassian.app/public/5678
+        # https://developer.atlassian.com/platform/forge/runtime-reference/web-trigger-api/
+        - address: "*.webtrigger.atlassian.app"
+        # v1 trigger URL example (web-trigger module page): https://<id>.hello.atlassian-dev.net/x1/<token>
+        # Kept only so a v1 URL can be tried if v2 is refused. Remove for the final app.
+        - address: "*.hello.atlassian-dev.net"

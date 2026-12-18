@@ -1,0 +1,17 @@
+{
+  "name": "veil-spike-u03-webtrigger",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Throwaway spike: can one Forge installation POST to another installation's web trigger? (U-03, U-05, U-06)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

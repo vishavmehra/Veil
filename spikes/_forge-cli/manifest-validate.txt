@@ -1,0 +1,20 @@
+# offline validation with @forge/manifest 13.7.0 bundled in @forge/cli 14.2.0
+dir: D:\Development\AI ML\Veil\spikes\u01-customui
+success: true
+
+dir: D:\Development\AI ML\Veil\spikes\_forge-cli\variants\wasm-unsafe-eval
+success: false
+ERROR: Invalid 'content.scripts' permission in the manifest.yml file - 'wasm-unsafe-eval'. Learn more about permissions at: https://go.atlassian.com/forge-permissions. (valid-permissions-required) error
+
+dir: D:\Development\AI ML\Veil\spikes\_forge-cli\variants\bad-resource-path
+success: false
+ERROR: missing resource 'nope' is being referenced by 'u01-main' in resources (valid-resource-required) error
+
+dir: D:\Development\AI ML\Veil\spikes\_forge-cli\variants\u04-all-modules
+success: true
+
+dir: D:\Development\AI ML\Veil\spikes\_forge-cli\variants\u04-bad
+success: false
+ERROR: scheduledTrigger property interval 'month' allowed values are 'fiveMinute', 'hour', 'day', 'week' (valid-document-required) error
+ERROR: scheduledTrigger should NOT have additional property 'function' (valid-document-required) error
+

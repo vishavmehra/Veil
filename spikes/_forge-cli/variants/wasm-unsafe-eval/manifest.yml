@@ -1,0 +1,41 @@
+# Veil U-01 spike. Throwaway. Not deployed by the AI session; the owner registers and deploys it (see README.md).
+modules:
+  jira:issuePanel:
+    - key: u01-spike-panel
+      resource: u01-main
+      title: Veil U-01 spike
+      # icon is a required property per the module reference (checked 2026-12-17):
+      # https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-panel/
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+resources:
+  - key: u01-main
+    # Custom UI: "path to the static resources directory"; must contain index.html.
+    # https://developer.atlassian.com/platform/forge/manifest-reference/resources/
+    path: static
+
+permissions:
+  content:
+    scripts:
+      # Documented valid values of permissions.content.scripts: unsafe-inline, unsafe-hashes,
+      # unsafe-eval, blob:, <sha256|sha384|sha512>-<base64>.
+      # https://developer.atlassian.com/platform/forge/manifest-reference/permissions/
+      #
+      # 'unsafe-eval': documented as "Allows the use of eval() and similar methods for creating code
+      #   from strings." The docs never mention WebAssembly. Chrome needs 'unsafe-eval' or
+      #   'wasm-unsafe-eval' in script-src to compile wasm under a CSP; 'wasm-unsafe-eval' is NOT a
+      #   documented Forge value, so 'unsafe-eval' is the only documented route. UNVERIFIED on a real site.
+      #   Community thread (2023) reports this exact setup: https://community.developer.atlassian.com/t/is-there-anything-special-need-to-get-unsafe-eval-working/72127
+      #   Side effect: Atlassian says adding any "unsafe-*" CSP can need a major version upgrade
+      #   and "may make your app ineligible for Runs on Atlassian":
+      #   https://developer.atlassian.com/platform/forge/add-content-security-and-egress-controls/
+      - wasm-unsafe-eval
+      # 'blob:': documented as "Allows blob: URIs to be used as a content source." Needed only for the
+      #   blob-worker check. A 2021 staff reply said blob: was not supported in script-src (since
+      #   documented; current behaviour UNVERIFIED): https://community.developer.atlassian.com/t/content-security-policies-csp-and-custom-ui-issue/51417
+      - 'blob:'
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000 # PLACEHOLDER; `forge register` replaces it
+  runtime:
+    name: nodejs22.x

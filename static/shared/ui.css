@@ -1,0 +1,271 @@
+/*
+ * Veil UI, shared by the three bundles (panel, portal, veil page). Atlassian Design System tokens with light fallbacks,
+ * so it also reads outside Jira. Colour meaning (design-doc §20): neutral = local, blue accent = crossed, red = refused.
+ * Colour is never the only cue: every coloured mark is also a word, a position or a shape.
+ * Motion: one authored moment (the boundary crossing) plus short feedback on release, refusal and budget change.
+ * Everything that moves is switched off or reduced to a fade under prefers-reduced-motion.
+ */
+:root {
+  --vl-text: var(--ds-text, #172b4d);
+  --vl-muted: var(--ds-text-subtle, #505f79);
+  --vl-surface: var(--ds-surface, #ffffff);
+  --vl-raised: var(--ds-surface-raised, #ffffff);
+  --vl-sunken: var(--ds-background-neutral, rgba(9, 30, 66, 0.06));
+  --vl-border: var(--ds-border, rgba(9, 30, 66, 0.14));
+  --vl-input-border: var(--ds-border-input, #8590a2);
+  --vl-focus: var(--ds-border-focused, #1868db);
+  /* Crossed. */
+  --vl-accent: var(--ds-border-information, #0c66e4);
+  --vl-accent-text: var(--ds-text-information, #0055cc);
+  --vl-accent-bg: var(--ds-background-information, #e9f2ff);
+  --vl-link: var(--ds-link, var(--vl-accent-text));
+  /* Refused, failed, used up. */
+  --vl-danger: var(--ds-border-danger, #e2483d);
+  --vl-danger-text: var(--ds-text-danger, #ae2e24);
+  --vl-danger-bg: var(--ds-background-danger, #ffeceb);
+  --vl-danger-line: color-mix(in srgb, var(--vl-danger) 45%, var(--vl-surface));
+  /* Running low. The text-warning token, not the icon one: it keeps 3:1 against the meter track in light and dark (test/ui/contrast.test.ts). */
+  --vl-warn: var(--ds-text-warning, #9e4c00);
+  --vl-track: var(--ds-background-neutral, rgba(9, 30, 66, 0.14));
+  --vl-selected: var(--ds-background-selected, #e9f2ff);
+  --vl-hover: var(--ds-background-neutral-subtle-hovered, rgba(9, 30, 66, 0.06));
+  --vl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --vl-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 14px/20px var(--ds-font-family-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  color: var(--vl-text);
+  background: var(--vl-surface);
+  -webkit-text-size-adjust: 100%;
+}
+::selection { background: var(--ds-background-accent-blue-subtler, #cce0ff); color: inherit; }
+/* A heading's level is its place in the outline (ui.tsx `Heading`); how it is drawn is its `look`, so a deeply nested one is not smaller. */
+h1, h2, h3, h4, h5, h6 { font-size: 14px; line-height: 20px; font-weight: 600; margin: 16px 0 4px; }
+.vl-h-page { font-size: 20px; line-height: 24px; margin: 0 0 12px; }
+.vl-h-section { font-size: 16px; margin: 16px 0 8px; }
+.vl-h-section:first-child { margin-top: 0; }
+.vl-h-sub { margin: 16px 0 4px; }
+.vl-h-card { margin: 0; }
+p { margin: 4px 0 8px; }
+:focus-visible { outline: 2px solid var(--vl-focus); outline-offset: 2px; }
+
+/* ---- Controls ---- */
+textarea, input[type='text'], input[type='number'], select {
+  font: inherit;
+  color: inherit;
+  background: var(--ds-background-input, var(--vl-surface));
+  border: 1px solid var(--vl-input-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  min-height: 32px;
+  max-width: 100%;
+  caret-color: var(--vl-accent);
+}
+textarea { width: 100%; min-height: 72px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+textarea::placeholder, input::placeholder { color: var(--vl-muted); opacity: 1; }
+textarea:disabled, input:disabled, select:disabled { background: var(--ds-background-disabled, var(--vl-sunken)); color: var(--ds-text-disabled, var(--vl-muted)); cursor: not-allowed; }
+textarea:focus-visible, input[type='text']:focus-visible, input[type='number']:focus-visible, select:focus-visible { outline-offset: 0; border-color: var(--vl-focus); }
+/* Target size (WCAG 2.5.8): the box is 24px, and its label is part of the same click target. */
+input[type='checkbox'] { accent-color: var(--vl-accent); width: 24px; height: 24px; margin: 0; flex: none; }
+input[type='file']::file-selector-button {
+  font: inherit; color: inherit; background: var(--vl-sunken); border: 0; border-radius: 4px; padding: 6px 12px; margin-right: 8px; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  textarea:hover:not(:disabled), input[type='text']:hover:not(:disabled), input[type='number']:hover:not(:disabled), select:hover:not(:disabled) { background: var(--ds-background-input-hovered, var(--vl-surface)); }
+  input[type='file']::file-selector-button:hover { background: var(--ds-background-neutral-hovered, rgba(9, 30, 66, 0.1)); }
+}
+.vl-link { background: none; border: 0; padding: 4px 8px; margin: -4px -8px; min-height: 28px; font: inherit; color: var(--vl-link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* ---- Layout ---- */
+.vl-app { padding: 16px; max-width: 980px; }
+/* The demo puts a whole panel inside a card: no card inside a card, no second gutter. */
+.vl-card .vl-app { padding: 0; max-width: none; }
+.vl-card .vl-card { border: 0; border-top: 1px solid var(--vl-border); border-radius: 0; background: none; padding: 12px 0 0; margin: 12px 0 0; }
+.vl-card { border: 1px solid var(--vl-border); border-radius: 8px; background: var(--vl-raised); padding: 16px; margin: 0 0 16px; }
+.vl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.vl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.vl-row:has(> .vl-field) { align-items: flex-end; }
+.vl-field { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+/* Statements are read, not scanned: keep the line short enough to read in one pass. */
+.vl-app ol:not(.vl-list) { max-width: 72ch; padding-left: 24px; margin: 8px 0 16px; }
+.vl-app ol:not(.vl-list) li { margin: 0 0 6px; padding-left: 4px; }
+.vl-field-label { font-size: 12px; color: var(--vl-muted); }
+.vl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .vl-two { grid-template-columns: 1fr; } }
+.vl-list { list-style: none; margin: 0; padding: 0; }
+.vl-item { border-top: 1px solid var(--vl-border); padding: 12px 0; }
+.vl-item:first-child { border-top: 0; padding-top: 4px; }
+.vl-list > li:not([class]) { margin: 0 0 6px; }
+/* A policy preset: its button and what it does side by side, so every row reads the same; stacked in a narrow panel. */
+.vl-preset { display: grid; grid-template-columns: 8.5rem 1fr; gap: 4px 12px; align-items: baseline; margin: 8px 0; }
+.vl-preset > button { justify-self: start; }
+.vl-preset > .vl-muted { margin: 0; }
+@media (max-width: 480px) { .vl-preset { grid-template-columns: 1fr; } }
+.vl-item[aria-current='step'] { background: var(--vl-selected); border-radius: 6px; padding-inline: 8px; margin-inline: -8px; border-top-color: transparent; }
+.vl-item[aria-current='step'] + .vl-item { border-top-color: transparent; }
+/* A guided-demo step: its state word, then its sentence, then the button that opens it; the sentence wraps, the word does not. */
+.vl-item[data-state] > .vl-row { flex-wrap: nowrap; align-items: baseline; }
+.vl-item[data-state] > .vl-row > :nth-child(2) { flex: 1 1 0; min-width: 0; }
+.vl-item[data-state] > .vl-row > button { flex: none; }
+/* Narrow panels: the step's button drops under its sentence instead of squeezing it into a sliver. */
+@media (max-width: 480px) {
+  .vl-item[data-state] > .vl-row { flex-wrap: wrap; }
+  .vl-item[data-state] > .vl-row > :nth-child(2) { flex-basis: 10rem; }
+}
+.vl-scroll { overflow-x: auto; }
+.vl-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* One event of the history: its fields as label and value (History page). */
+.vl-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 8px 0; }
+.vl-facts > div { display: contents; }
+.vl-facts dt { color: var(--vl-muted); }
+.vl-facts dd { margin: 0; min-width: 0; }
+@media (max-width: 480px) { .vl-facts { grid-template-columns: minmax(0, 1fr); } .vl-facts dd { margin-bottom: 6px; } }
+.vl-events .vl-num, .vl-events .vl-time { white-space: nowrap; color: var(--vl-muted); }
+
+/* ---- Type helpers ---- */
+.vl-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.vl-muted { color: var(--vl-muted); margin: 4px 0; }
+.vl-link { color: var(--ds-link, #0c66e4); text-decoration: underline; }
+.vl-probe { display: block; margin: 8px 0; padding: 8px 12px; background: var(--vl-sunken); border-radius: 4px; }
+.vl-answer { font-size: 16px; line-height: 24px; margin: 8px 0; }
+.vl-answer strong { font-weight: 600; }
+.vl-twin-box { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--vl-border); }
+.vl-twin { margin: 8px 0; padding: 8px 12px; background: var(--vl-sunken); border: 1px dashed var(--vl-muted); border-radius: 6px; }
+.vl-twin p { margin: 4px 0; }
+/* A fingerprint is compared by eye against the other person's: large, grouped, easy to find. */
+.vl-fp { margin: 4px 0 12px; }
+.vl-fp-value { letter-spacing: 1px; font-size: 15px; padding: 2px 8px; background: var(--vl-sunken); border-radius: 4px; }
+.vl-status-note { color: var(--vl-muted); }
+
+/* ---- Statements: promise, refusal, error ---- */
+.vl-promise { padding: 8px 12px; margin: 0 0 16px; background: var(--vl-sunken); border-radius: 6px; }
+.vl-refusal { padding: 8px 12px; margin: 8px 0; background: var(--vl-danger-bg); border: 1px solid var(--vl-danger-line); border-radius: 6px; }
+.vl-error { color: var(--vl-danger-text); margin: 8px 0; }
+p.vl-error { padding: 8px 12px; background: var(--vl-danger-bg); border: 1px solid var(--vl-danger-line); border-radius: 6px; }
+
+/* ---- Empty and loading ---- */
+.vl-empty { margin: 8px 0; padding: 16px; border: 1px dashed var(--vl-input-border); border-radius: 8px; color: var(--vl-muted); }
+.vl-loading { padding: 4px 0; }
+.vl-skel { display: block; height: 12px; width: 60%; margin: 8px 0; border-radius: 4px; background: var(--vl-sunken); }
+.vl-skel-short { width: 35%; }
+
+/* ---- Drop zone ---- */
+.vl-dropzone { border: 2px dashed var(--vl-input-border); border-radius: 8px; padding: 16px; text-align: center; }
+/* Dragging over it: the dashes turn solid as well as blue. Choosing a file with the button is the keyboard way in. */
+.vl-dropzone[data-over='true'] { border-style: solid; border-color: var(--vl-accent); background: var(--vl-accent-bg); }
+.vl-dropzone .vl-row { justify-content: center; }
+
+/* ---- Tabs ---- */
+.vl-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--vl-border); margin-bottom: 16px; }
+.vl-tab { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 4px 4px 0 0; padding: 10px 12px; font: inherit; color: var(--vl-muted); cursor: pointer; }
+.vl-tab[aria-selected='true'] { border-bottom-color: var(--vl-accent); color: var(--vl-text); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .vl-tab:hover { background: var(--vl-hover); color: var(--vl-text); } }
+
+/* ---- Budget meter: one segment per bit while the budget is small ---- */
+.vl-meter { margin: 8px 0 16px; --vl-meter-color: var(--vl-accent); }
+.vl-meter[data-state='warn'] { --vl-meter-color: var(--vl-warn); }
+.vl-meter[data-state='out'] { --vl-meter-color: var(--vl-danger); }
+.vl-meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+.vl-meter-title { color: var(--vl-muted); }
+.vl-meter-text { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vl-meter-bar { position: relative; height: 8px; margin-top: 6px; border-radius: 4px; overflow: hidden; background: var(--vl-track); }
+.vl-meter-fill { position: absolute; inset: 0; background: var(--vl-meter-color); transform-origin: left center; transform: scaleX(var(--vl-fraction, 0)); }
+.vl-meter-bar[data-segmented='true'] {
+  --vl-seg-gap: 2px;
+  border-radius: 0;
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0, #000 calc(100% / var(--vl-seg) - var(--vl-seg-gap)), transparent calc(100% / var(--vl-seg) - var(--vl-seg-gap)), transparent calc(100% / var(--vl-seg)));
+  mask-image: repeating-linear-gradient(to right, #000 0, #000 calc(100% / var(--vl-seg) - var(--vl-seg-gap)), transparent calc(100% / var(--vl-seg) - var(--vl-seg-gap)), transparent calc(100% / var(--vl-seg)));
+}
+.vl-meter-out { margin-top: 6px; font-weight: 600; color: var(--vl-danger-text); }
+.vl-meter-low { margin-top: 6px; font-weight: 600; color: var(--vl-warn); }
+
+/* ---- Tables, and the Inspector timeline with its boundary ---- */
+.vl-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.vl-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--vl-muted); padding: 6px 8px; border-bottom: 1px solid var(--vl-border); }
+.vl-table td { padding: 8px; border-top: 1px solid var(--vl-border); vertical-align: top; }
+/* A row whose details are open: a bar on its left as well as the tint, so the tint is not the only cue. */
+.vl-table tbody th { font-size: inherit; font-weight: inherit; color: inherit; padding: 8px; border-top: 1px solid var(--vl-border); border-bottom: 0; vertical-align: top; }
+.vl-table tr[data-selected='true'] { background: var(--vl-selected); }
+/* Not colour alone (1.4.1): the open row is also boxed, so it reads in greyscale and in forced colours. */
+.vl-table tr[data-selected='true'] { outline: 2px solid var(--vl-accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .vl-table tbody tr:hover { background: var(--vl-hover); } .vl-table tr[data-selected='true']:hover { background: var(--vl-selected); } }
+.vl-timeline td { vertical-align: middle; }
+.vl-timeline .vl-num, .vl-timeline .vl-time { white-space: nowrap; color: var(--vl-muted); }
+/* The rule between the two sides is the left edge of the "Crossed" column; a short tick joins a row to its side. */
+.vl-timeline .vl-lane-local, .vl-timeline .vl-lane-cross { position: relative; width: 28%; }
+.vl-timeline .vl-lane-local { text-align: right; padding-right: 32px; }
+.vl-timeline .vl-lane-cross { padding-left: 24px; border-left: 2px solid var(--vl-accent); }
+.vl-timeline th.vl-lane-cross { color: var(--vl-accent-text); }
+.vl-timeline td.vl-lane-cross:not(:empty)::before, .vl-timeline td.vl-lane-local:not(:empty)::after { content: ''; position: absolute; top: 50%; width: 12px; height: 2px; margin-top: -1px; }
+.vl-timeline td.vl-lane-cross:not(:empty)::before { left: 0; background: var(--vl-accent); }
+/* A tick that stops short of the rule: this row did not reach the other side. */
+.vl-timeline td.vl-lane-local:not(:empty)::after { right: 10px; background: var(--vl-muted); }
+.vl-timeline tr[data-kind='refusal'] td.vl-lane-local { color: var(--vl-danger-text); }
+.vl-timeline tr[data-kind='refusal'] td.vl-lane-local::after { background: var(--vl-danger); }
+
+.vl-drawer { border: 1px solid var(--vl-border); border-radius: 8px; padding: 16px; margin: 0 0 16px; background: var(--vl-raised); }
+.vl-drawer .vl-h-sub { color: var(--vl-muted); }
+
+/* ---- The boundary crossing: local on the left of the rule, crossed on the right ---- */
+.vl-cross { max-width: 24rem; display: grid;grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); grid-template-rows: auto 28px; align-items: center; margin: 8px 0; font-size: 12px; color: var(--vl-muted); }
+.vl-cross-here { grid-area: 1 / 1; text-align: right; padding-right: 12px; }
+.vl-cross-there { grid-area: 1 / 3; padding-left: 12px; color: var(--vl-accent-text); }
+.vl-cross-line { grid-area: 1 / 2 / 3 / 3; align-self: stretch; position: relative; background: var(--vl-accent); }
+.vl-cross-line::after { content: ''; position: absolute; inset: 0 -2px; background: var(--vl-accent); opacity: 0; }
+.vl-cross-chip {
+  grid-area: 2 / 3; justify-self: start; margin-left: 12px; padding: 2px 8px; white-space: nowrap; font-weight: 600;
+  border: 1px solid var(--vl-accent); border-radius: 4px; background: var(--vl-accent-bg); color: var(--vl-accent-text);
+}
+
+/* ---- Motion ---- */
+@keyframes vl-cross-chip {
+  0% { transform: translateX(calc(-100% - 26px)); opacity: 0; background-color: var(--vl-sunken); border-color: var(--vl-input-border); color: var(--vl-text); }
+  18% { opacity: 1; }
+  42% { background-color: var(--vl-sunken); border-color: var(--vl-input-border); color: var(--vl-text); }
+  62% { background-color: var(--vl-accent-bg); border-color: var(--vl-accent); color: var(--vl-accent-text); }
+  100% { transform: translateX(0); opacity: 1; background-color: var(--vl-accent-bg); border-color: var(--vl-accent); color: var(--vl-accent-text); }
+}
+@keyframes vl-cross-flash { 0%, 30% { opacity: 0; } 55% { opacity: 0.55; } 100% { opacity: 0; } }
+@keyframes vl-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vl-settle { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes vl-bump { from { opacity: 0.4; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes vl-pulse { 50% { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vl-cross[data-play='true'] .vl-cross-chip { animation: vl-cross-chip 460ms var(--vl-ease-in-out) both; }
+  .vl-cross[data-play='true'] .vl-cross-line::after { animation: vl-cross-flash 560ms var(--vl-ease-out) both; }
+  .vl-refusal { animation: vl-settle 180ms var(--vl-ease-out); }
+  .vl-meter-fill { transition: transform 260ms var(--vl-ease-out), background-color 200ms ease; }
+  .vl-meter-text[data-bump='true'] { animation: vl-bump 220ms var(--vl-ease-out); }
+  .vl-status[data-changed='true'] { display: inline-block; animation: vl-bump 180ms var(--vl-ease-out); }
+  .vl-skel { animation: vl-pulse 1.4s ease-in-out infinite; }
+  .vl-dropzone { transition: border-color 150ms var(--vl-ease-out), background-color 150ms var(--vl-ease-out); }
+  /* Pressing a button gives at once: Atlassian buttons keep their own colour transitions, plus a small press. */
+  .vl-app button { transition: transform 120ms var(--vl-ease-out), background-color 100ms ease-out, box-shadow 150ms ease-out; }
+  .vl-app button:not(:disabled):active { transform: scale(0.97); }
+}
+/* Reduced motion keeps what aids comprehension (a fade, a colour change) and drops the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .vl-cross[data-play='true'] .vl-cross-chip { animation: vl-fade 200ms ease-out both; }
+  .vl-cross[data-play='true'] .vl-cross-line::after { animation: vl-cross-flash 400ms ease-out both; }
+  .vl-refusal { animation: vl-fade 150ms ease-out; }
+}
+
+/*
+ * Forced colours (Windows high contrast): backgrounds are replaced, so a bar that is only a background vanishes.
+ * The meter's fill and the boundary line keep a system colour, and the meter gets an outline; the words beside them
+ * (the used-of-total text, the lane names) carry the same meaning either way.
+ */
+@media (forced-colors: active) {
+  .vl-meter-bar { border: 1px solid CanvasText; }
+  .vl-meter-fill { forced-color-adjust: none; background: Highlight; }
+  .vl-cross-line, .vl-timeline td.vl-lane-cross:not(:empty)::before { forced-color-adjust: none; background: CanvasText; }
+  .vl-timeline td.vl-lane-local:not(:empty)::after { forced-color-adjust: none; background: GrayText; }
+  .vl-timeline .vl-lane-cross { border-left-color: CanvasText; }
+  .vl-cross-chip { border-color: CanvasText; }
+  .vl-table tr[data-selected='true'] { outline-color: Highlight; }
+}

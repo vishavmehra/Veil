@@ -1,0 +1,13 @@
+{
+ "note": "Which live material exists. Phase 2 sets each flag after the capture is seen and checked frame by frame. TWO_SITES: the questions and the date really crossed between veil-dev and veil-partner (false = the guided demo on one site, and the narration says so). Conditional beats, each with an honest fallback of the same length (timeline `pair`), so the cut runs 4:50 to 4:59 whichever are true: S08 the Veil agent in Rovo (fallback R1), S18 an outside AI agent calling Veil's tools through Atlassian's MCP server (fallback M1), S19 a verified date seen as a Teamwork Graph object on veil-dev (fallback G1), S13 the slip and the re-prove (fallback D1, the daily check explained), S15 the signed transcript checked in the open verifier (fallback S14D, one Inspector row opened). When S08 and S18 are both false, one merged card AG (both modules, and the resolver call they share) takes both slots' time. audio/plan.py --all keeps every beat, --none every fallback. ANCHOR: a public RFC 3161 time-stamp (FreeTSA) was seen on a live head (History tab or verifier), so I6 may show the stamp. NET: AT-07 was run and the S02 take's network log (capture/lib.mjs writes it) shows no request body near the file's size, so S02 may show the request tally. Values below are the plan as of 2026-12-18, not evidence: S18 and S19 start false until a capture shows them.",
+ "flags": {
+  "TWO_SITES": true,
+  "S08": false,
+  "S13": true,
+  "S15": true,
+  "S18": false,
+  "S19": false,
+  "ANCHOR": false,
+  "NET": false
+ }
+}

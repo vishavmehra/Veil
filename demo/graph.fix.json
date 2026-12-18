@@ -1,0 +1,30 @@
+{
+  "id": "dm.graph.fix",
+  "note": "Synthetic supplier task graph (content.md 3.4): 9 tasks, 11 links, milestone 'release'. Hours are remaining estimates (8 hours = 1 working day). Longest path: 9 working days, so the smallest ladder step is 10.",
+  "project": { "key": "NWF", "name": "Northwind Fixes" },
+  "milestone": "release",
+  "tasks": [
+    { "id": "reproduce", "summary": "Reproduce the unexpected logouts", "hours": 8 },
+    { "id": "fix", "summary": "Replace the session cookie as soon as a refresh returns", "hours": 24 },
+    { "id": "tests", "summary": "Add regression tests for token refresh", "hours": 16 },
+    { "id": "sdk", "summary": "Update the client library", "hours": 16 },
+    { "id": "review", "summary": "Review the change", "hours": 8 },
+    { "id": "security", "summary": "Check session handling for security issues", "hours": 8 },
+    { "id": "staging", "summary": "Verify the fix on the staging environment", "hours": 8 },
+    { "id": "notes", "summary": "Write the release notes", "hours": 8 },
+    { "id": "release", "summary": "Fix released", "hours": 8 }
+  ],
+  "links": [
+    { "blocker": "reproduce", "blocked": "fix" },
+    { "blocker": "reproduce", "blocked": "security" },
+    { "blocker": "fix", "blocked": "tests" },
+    { "blocker": "fix", "blocked": "sdk" },
+    { "blocker": "fix", "blocked": "notes" },
+    { "blocker": "tests", "blocked": "review" },
+    { "blocker": "sdk", "blocked": "review" },
+    { "blocker": "review", "blocked": "staging" },
+    { "blocker": "security", "blocked": "staging" },
+    { "blocker": "staging", "blocked": "release" },
+    { "blocker": "notes", "blocked": "release" }
+  ]
+}

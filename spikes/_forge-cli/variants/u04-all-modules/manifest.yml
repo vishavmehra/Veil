@@ -1,0 +1,78 @@
+# U-04 shape check only: every module key Veil plans to use, validated offline against the schema bundled in @forge/cli 14.2.0.
+modules:
+  jira:issuePanel:
+    - key: panel
+      resource: ui
+      resolver:
+        function: resolver
+      title: Veil panel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: portal-panel
+      resource: ui
+      resolver:
+        function: resolver
+      title: Veil portal panel
+  jira:globalPage:
+    - key: veil-page
+      resource: ui
+      resolver:
+        function: resolver
+      title: Veil
+      layout: blank
+  trigger:
+    - key: issue-trigger
+      function: on-issue
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+  scheduledTrigger:
+    - key: tick
+      function: on-tick
+      interval: hour
+  webtrigger:
+    - key: inbound
+      function: on-web
+      urlFormat: v2
+  rovo:agent:
+    - key: veil-agent
+      name: Veil agent
+      description: Asks typed probes.
+      prompt: You are a careful assistant.
+      conversationStarters:
+        - What can you tell me?
+      actions:
+        - ask-probe
+  action:
+    - key: ask-probe
+      name: Ask probe
+      function: probe-fn
+      actionVerb: GET
+      description: Send one typed probe.
+      inputs:
+        probe:
+          title: Probe
+          type: string
+          required: true
+          description: The typed probe text
+  function:
+    - key: resolver
+      handler: index.run
+    - key: on-issue
+      handler: index.run
+    - key: on-tick
+      handler: index.run
+    - key: on-web
+      handler: index.run
+    - key: probe-fn
+      handler: index.run
+resources:
+  - key: ui
+    path: static
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+permissions:
+  scopes:
+    - read:jira-work

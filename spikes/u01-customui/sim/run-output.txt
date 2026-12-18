@@ -1,0 +1,67 @@
+Chrome 158.0.8127.109 (simulated CSP)
+
+| check | control-no-csp | A-strict-self | B-wasm-unsafe-eval | C-unsafe-eval | D-unsafe-eval+blob | E-wasm-unsafe-eval+blob | F-forge-observed-2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| js-eval-info | PASS | FAIL | FAIL | PASS | PASS | FAIL | FAIL |
+| wasm-main-thread | PASS | FAIL | PASS | PASS | PASS | PASS | FAIL |
+| wasm-instantiateStreaming | PASS | FAIL | PASS | PASS | PASS | PASS | FAIL |
+| wasm-fetch-bytes | PASS | FAIL | PASS | PASS | PASS | PASS | FAIL |
+| worker-file-ping | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| worker-file-wasm | PASS | FAIL | PASS | PASS | PASS | PASS | FAIL |
+| worker-blob-ping | PASS | FAIL | FAIL | FAIL | PASS | PASS | FAIL |
+| worker-blob-wasm | PASS | FAIL | FAIL | FAIL | PASS | PASS | FAIL |
+| file-input | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| drag-drop | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+
+Details of FAIL results:
+- A-strict-self / js-eval-info: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'".
+
+- A-strict-self / wasm-main-thread: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'".
+- A-strict-self / wasm-instantiateStreaming: CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'".
+- A-strict-self / wasm-fetch-bytes: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'".
+- A-strict-self / worker-file-wasm: Error: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'".
+- A-strict-self / worker-blob-ping: Error: worker error event: blocked or failed to load
+- A-strict-self / worker-blob-wasm: Error: worker error event: blocked or failed to load
+- B-wasm-unsafe-eval / js-eval-info: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'".
+
+- B-wasm-unsafe-eval / worker-blob-ping: Error: worker error event: blocked or failed to load
+- B-wasm-unsafe-eval / worker-blob-wasm: Error: worker error event: blocked or failed to load
+- C-unsafe-eval / worker-blob-ping: Error: worker error event: blocked or failed to load
+- C-unsafe-eval / worker-blob-wasm: Error: worker error event: blocked or failed to load
+- E-wasm-unsafe-eval+blob / js-eval-info: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval' blob:".
+
+- F-forge-observed-2025 / js-eval-info: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'".
+
+- F-forge-observed-2025 / wasm-main-thread: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'".
+- F-forge-observed-2025 / wasm-instantiateStreaming: CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'".
+- F-forge-observed-2025 / wasm-fetch-bytes: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'".
+- F-forge-observed-2025 / worker-file-wasm: Error: CompileError: WebAssembly.instantiate(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self' https://forge.cdn.prod.atlassian-dev.net 'unsafe-inline'".
+- F-forge-observed-2025 / worker-blob-ping: Error: worker error event: blocked or failed to load
+- F-forge-observed-2025 / worker-blob-wasm: Error: worker error event: blocked or failed to load
+
+CSP violations per variant:
+- control-no-csp: none
+- A-strict-self: 
+    script-src blocked eval
+    script-src blocked wasm-eval
+    script-src blocked wasm-eval
+    script-src blocked wasm-eval
+    worker-src blocked blob
+    worker-src blocked blob
+- B-wasm-unsafe-eval: 
+    script-src blocked eval
+    worker-src blocked blob
+    worker-src blocked blob
+- C-unsafe-eval: 
+    worker-src blocked blob
+    worker-src blocked blob
+- D-unsafe-eval+blob: none
+- E-wasm-unsafe-eval+blob: 
+    script-src blocked eval
+- F-forge-observed-2025: 
+    script-src blocked eval
+    script-src blocked wasm-eval
+    script-src blocked wasm-eval
+    script-src blocked wasm-eval
+    worker-src blocked blob
+    worker-src blocked blob
