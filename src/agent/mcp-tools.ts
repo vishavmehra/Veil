@@ -30,6 +30,7 @@ import {
   typeProbe,
   ulid,
   type Label,
+  type Partner,
   type Probe,
   type RefusalRule,
   type Schema,
@@ -41,7 +42,17 @@ import { listPartners } from '../state/partners';
 import { outProbesOfScope } from '../state/records';
 import { TimelineTooLong, loadCrossings, receivedBounds } from '../../static/shared/received-bounds';
 import type { Invoke } from '../../static/shared/bridge';
-import { mcpAnswersNotes, mcpCheckNote, mcpDatesNotes, mcpNoDates, mcpSendNote } from '../text';
+import { LOOPBACK_URL } from '../transport/loopback';
+import {
+  mcpAnswersNotes,
+  mcpCheckNote,
+  mcpDatesNotes,
+  mcpDemoPartnerName,
+  mcpNoDates,
+  mcpSendCrossed,
+  mcpSendNote,
+  type PartnerChoice,
+} from '../text';
 import { loadPack, schemaIdOf } from './pack';
 
 /** The declared inputs, untrusted: whatever the outside client sent. Every tool validates what it reads. */
@@ -125,15 +136,41 @@ function textOf(v: unknown): string {
   return typeof v === 'string' && v.trim() !== '' ? v : bad('text must be the probe text');
 }
 
-/** The partner asked about: the one named, else the only active one. With several, the agent is told which exist. */
-async function partnerOf(deps: Deps, v: unknown): Promise<string> {
-  if (!absent(v)) return isOrg(v) ? v : bad('partner must be a 32-character partner id');
+const partnerIdOf = (v: unknown): string => (isOrg(v) ? v : bad('partner must be a 32-character partner id'));
+
+/** The guided demo's supplier is this site itself over the loopback link (D-51): a partner on paper, not another company. */
+const isDemo = (p: Partner): boolean => p.inboundUrl === LOOPBACK_URL;
+/** What the agent is told a partner is called: this site's display name for it (D-243), else '' (the id says it). */
+const nameOf = (p: Partner | undefined): string =>
+  p === undefined ? '' : p.name !== '' ? p.name : isDemo(p) ? mcpDemoPartnerName() : '';
+const labelOf = (all: readonly Partner[], id: string): string => {
+  const name = nameOf(all.find((p) => p.id === id));
+  return name === '' ? id : `${name} (${id})`;
+};
+
+interface PartnerPick {
+  id: string;
+  name: string;
+  chosen: PartnerChoice;
+}
+
+/**
+ * The partner a question goes to (D-249): the one named; else the only real partner, so the guided demo's supplier does
+ * not make a site with one real partner look like it has two; else, when the demo's supplier is all there is, that. With
+ * several real partners the agent is told which exist, by name and id, and asked to choose. Nothing is guessed.
+ */
+async function pickPartner(deps: Deps, v: unknown): Promise<PartnerPick> {
+  const id = absent(v) ? undefined : partnerIdOf(v);
   const active = (await listPartners(deps)).filter((p) => p.state === 'active');
-  if (active.length === 1 && active[0] !== undefined) return active[0].id;
+  if (id !== undefined) return { id, name: nameOf(active.find((p) => p.id === id)), chosen: 'named' };
+  const real = active.filter((p) => !isDemo(p));
+  const pool = real.length > 0 ? real : active;
+  const only = pool.length === 1 ? pool[0] : undefined;
+  if (only !== undefined) return { id: only.id, name: nameOf(only), chosen: real.length > 0 ? 'only-partner' : 'guided-demo' };
   return bad(
     active.length === 0
       ? 'no active partner is paired with this site'
-      : `name one partner: ${active.map((p) => p.id).join(', ')}`,
+      : `name one partner: ${pool.map((p) => labelOf(active, p.id)).join(', ')}`,
   );
 }
 
@@ -155,9 +192,24 @@ async function takeSendSlot(deps: Deps): Promise<() => Promise<void>> {
   return giveBack;
 }
 
-export type DraftCheck =
-  | { ok: true; verdict: 'release'; costBits: number; label: Label; schema: string; note: string }
-  | { ok: true; verdict: 'refuse'; rule: RefusalRule; detail: string; schema: string; note: string };
+type Verdict = { verdict: 'release'; costBits: number; label: Label } | { verdict: 'refuse'; rule: RefusalRule; detail: string };
+
+export type DraftCheck = { ok: true; schema: string; note: string } & Verdict;
+
+/** The standard rules' verdict on a question, from its text and schema alone: parser, typer, release rule. No data. */
+function judge(text: string, schema: Schema): Verdict {
+  try {
+    const probe: Probe = { id: '', text, schemaId: schema.id, sender: '', sig: '' };
+    const typed = typeProbe(probe, parseProbe(text), schema);
+    const d = releaseRule(typed);
+    return d.kind === 'release'
+      ? { verdict: 'release', costBits: d.costBits, label: typed.resultLabel }
+      : { verdict: 'refuse', rule: d.rule, detail: d.detail };
+  } catch (e) {
+    if (e instanceof ProbeError) return { verdict: 'refuse', rule: e.rule, detail: e.detail };
+    throw e;
+  }
+}
 
 /**
  * `veil-draft-probe-check`: would this question be released, and at what cost in bits? Parser, typer and release rule
@@ -168,44 +220,54 @@ export function mcpDraftProbeCheck(payload: McpPayload): DraftCheck | ToolFailur
   try {
     const text = textOf(payload['text']);
     const schema = schemaOf(payload['schema']);
-    const base = { ok: true, schema: schema.id, note: mcpCheckNote() } as const;
-    try {
-      const probe: Probe = { id: '', text, schemaId: schema.id, sender: '', sig: '' };
-      const typed = typeProbe(probe, parseProbe(text), schema);
-      const d = releaseRule(typed);
-      return d.kind === 'release'
-        ? { ...base, verdict: 'release', costBits: d.costBits, label: typed.resultLabel }
-        : { ...base, verdict: 'refuse', rule: d.rule, detail: d.detail };
-    } catch (e) {
-      if (e instanceof ProbeError) return { ...base, verdict: 'refuse', rule: e.rule, detail: e.detail };
-      throw e;
-    }
+    return { ok: true, schema: schema.id, note: mcpCheckNote(), ...judge(text, schema) };
   } catch (e) {
     return failure(e);
   }
 }
 
+export interface SendReceipt {
+  ok: true;
+  probeId: string;
+  scope: string;
+  /** Who it went to: the partner id, and this site's display name for it ('' when it has none). */
+  to: { partner: string; name: string };
+  chosen: PartnerChoice;
+  /** The standard rules' verdict from the text alone. Not a decision: the data owner's gate has its own labels and budget. */
+  preview: Verdict;
+  /** One fixed sentence on what the message that left held. */
+  crossed: string;
+  note: string;
+}
+
 /**
  * `veil-send-probe`: sends one typed question to a paired partner, through `probe.send` (the issue panel's own call).
  * The question is signed with this site's key, queued, charged and decided on the other side; this tool never sees the
- * decision. It does not pre-screen the text: whether it may be answered is the data owner's gate's call alone (I-2).
+ * decision. It does not pre-screen the text: whether it may be answered is the data owner's gate's call alone (I-2). The
+ * receipt says who it went to and why, what the standard rules expect (computed after the send, from the text alone), and
+ * what left this site.
  */
-export async function mcpSendProbe(
-  deps: Deps,
-  payload: McpPayload,
-  context?: McpContext,
-): Promise<{ ok: true; probeId: string; scope: string; note: string } | ToolFailure> {
+export async function mcpSendProbe(deps: Deps, payload: McpPayload, context?: McpContext): Promise<SendReceipt | ToolFailure> {
   return guarded(deps, 'send-probe', async () => {
     const caller = callerOf(context);
     const scope = scopeOf(payload['scope']);
     await assertCanSee(deps, keyOfScope(scope)); // first, so a person who may not see the ticket is also not told which partners exist
     const text = textOf(payload['text']);
-    const schemaId = schemaOf(payload['schema']).id;
-    const partner = await partnerOf(deps, payload['partner']);
+    const schema = schemaOf(payload['schema']);
+    const to = await pickPartner(deps, payload['partner']);
     const giveBack = await takeSendSlot(deps);
     try {
-      const { probeId } = await callResolver(deps, 'probe.send', { partner, text, schemaId, scope }, caller);
-      return { ok: true, probeId, scope, note: mcpSendNote() };
+      const { probeId } = await callResolver(deps, 'probe.send', { partner: to.id, text, schemaId: schema.id, scope }, caller);
+      return {
+        ok: true,
+        probeId,
+        scope,
+        to: { partner: to.id, name: to.name },
+        chosen: to.chosen,
+        preview: judge(text, schema),
+        crossed: mcpSendCrossed(),
+        note: mcpSendNote(to.chosen, to.name === '' ? to.id : to.name),
+      };
     } catch (e) {
       // A `probe: ...` refusal is thrown before `probe.send` saves or sends anything, so nothing left this site. Any other
       // failure may have happened after the question was saved, so its place stays used.
@@ -249,9 +311,12 @@ export async function mcpListAnswers(
     const scope = scopeOf(payload['scope']);
     await assertCanSee(deps, keyOfScope(scope));
     const sent = await outProbesOfScope(deps, scope);
-    const named = absent(payload['partner']) ? undefined : await partnerOf(deps, payload['partner']);
+    const named = absent(payload['partner']) ? undefined : partnerIdOf(payload['partner']);
     const asked = [...new Set(sent.map((o) => o.to))];
-    if (named === undefined && asked.length > 1) return bad(`name one partner: ${asked.join(', ')}`);
+    if (named === undefined && asked.length > 1) {
+      const all = await listPartners(deps);
+      return bad(`name one partner: ${asked.map((id) => labelOf(all, id)).join(', ')}`);
+    }
     const mine = sent.filter((o) => named === undefined || o.to === named);
     const ids = new Set(mine.map((o) => o.probe.id));
     const found = await callResolver(deps, 'answers.list', { scope }, caller);
@@ -287,7 +352,7 @@ export async function mcpVerifiedDates(
 ): Promise<{ ok: true; dates: DateLine[]; notes: string[] } | ToolFailure> {
   return guarded(deps, 'verified-dates', async () => {
     const caller = callerOf(context);
-    const named = absent(payload['partner']) ? undefined : await partnerOf(deps, payload['partner']);
+    const named = absent(payload['partner']) ? undefined : partnerIdOf(payload['partner']);
     const partners = named === undefined ? (await listPartners(deps)).map((p) => p.id) : [named];
     const invoke: Invoke = (name, request) => callResolver(deps, name, request, caller);
     const dates: DateLine[] = [];

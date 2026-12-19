@@ -655,7 +655,15 @@ export const COPY = {
   'tx.mcp.check.note':
     "Checked against the standard rules for questions. The data owner's gate decides for real, with its own labels and the budget it has left.",
   'tx.mcp.send.note':
-    "Sent. The data owner's gate decides whether it may be answered, and what it costs. List the answers to see what came back.",
+    "The data owner's gate decides whether it may be answered, and what it costs. List the answers to see what came back.",
+  // D-249 (owner, 2026-12-19 23:40 IST: "make such that it looks fascinating"). New wording, owner to review: who the question
+  // went to and why, and what the message that left held (envelope body: scope and the signed probe, sealed; transport/body.ts).
+  'tx.mcp.send.to.named': 'Sent to {partner}.',
+  'tx.mcp.send.to.only': 'Sent to {partner}, the only partner paired with this site.',
+  'tx.mcp.send.to.demo':
+    "Sent to the guided demo's supplier, which is this site itself. Pair a partner site to ask across companies.",
+  'tx.mcp.send.crossed':
+    'What left this site: one message, sealed for the partner and signed, with the question, its schema, the ticket key and an id. No file and no record.',
 
   // ---- ui-gaps (B-13, B-19). UI-GAP: all new wording, owner to review. Also changed in place: `tx.set.overrides.note`, which
   // said lowering a label was a second click; a saved change is now lowered by resetting it to the field's own label. ----

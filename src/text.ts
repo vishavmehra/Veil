@@ -31,7 +31,17 @@ export const boundChangedComment = (
 
 // Partner query tools (task p1-rovo-mcp). Approved statements are reused as they are; only two sentences are new.
 export const mcpCheckNote = (): string => t('tx.mcp.check.note');
-export const mcpSendNote = (): string => t('tx.mcp.send.note');
+/** How a send picked its partner (D-249): named by the agent, the only real partner, or the guided demo's own supplier. */
+export type PartnerChoice = 'named' | 'only-partner' | 'guided-demo';
+const SENT_TO: Record<PartnerChoice, CopyId> = {
+  named: 'tx.mcp.send.to.named',
+  'only-partner': 'tx.mcp.send.to.only',
+  'guided-demo': 'tx.mcp.send.to.demo',
+};
+export const mcpSendNote = (chosen: PartnerChoice, partner: string): string =>
+  `${t(SENT_TO[chosen], { partner })} ${t('tx.mcp.send.note')}`;
+export const mcpSendCrossed = (): string => t('tx.mcp.send.crossed');
+export const mcpDemoPartnerName = (): string => t('tx.demo.loopback.name');
 export const mcpAnswersNotes = (): string[] => [t('gs.limit.answers'), t('gs.limit.model')];
 export const mcpDatesNotes = (): string[] => [t('gs.limit.bound'), t('gs.limit.parallel'), t('gs.limit.setup')];
 export const mcpNoDates = (): string => t('tx.bound.received.none');

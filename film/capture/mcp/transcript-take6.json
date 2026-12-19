@@ -1,0 +1,244 @@
+[
+  {
+    "at": "2026-12-19T18:29:06.909Z",
+    "step": "dcr",
+    "status": 201,
+    "client_id_present": true,
+    "error": null,
+    "error_description": null
+  },
+  {
+    "at": "2026-12-19T18:46:58.525Z",
+    "step": "token",
+    "status": 200,
+    "token_type": "Bearer",
+    "scope": "email offline_access read:account read:all:twg read:comment:confluence read:component:compass read:confluence-user read:event:compass read:hierarchical-content:confluence read:jira-work read:me read:metric:compass read:page:confluence read:scorecard:compass read:space:confluence search:confluence write:all:twg write:comment:confluence write:component:compass write:jira-work write:page:confluence write:scorecard:compass",
+    "expires_in": 28800,
+    "error": null,
+    "error_description": null
+  },
+  {
+    "at": "2026-12-19T18:46:58.826Z",
+    "step": "rpc",
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "veil-mcp-check",
+        "version": "1.0.0"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "integrations-service",
+          "version": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T18:46:59.008Z",
+    "step": "rpc",
+    "method": "notifications/initialized",
+    "params": {},
+    "status": 202,
+    "response": "Accepted"
+  },
+  {
+    "at": "2026-12-19T18:46:59.988Z",
+    "step": "rpc",
+    "method": "tools/list",
+    "params": {},
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "name": "veil-mcp-check-probe",
+            "description": "Checks whether a typed probe would be released by the data owner's gate, and its cost in bits. Reads nothing from any file. Use it before sending a probe.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "schema": {
+                  "type": "string",
+                  "title": "Schema",
+                  "description": "Schema id. Defaults to the standard request-log schema, har/1."
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Probe",
+                  "description": "The probe text."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Check a probe",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-send-probe",
+            "description": "Sends one typed probe to a paired partner. The partner's gate decides whether it is answered and what it costs against your budget with them. Returns a probe id; list the answers to see the outcome.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "scope",
+                "text"
+              ],
+              "properties": {
+                "partner": {
+                  "type": "string",
+                  "title": "Partner",
+                  "description": "The partner's id (32 hex characters). Optional when exactly one partner is paired."
+                },
+                "schema": {
+                  "type": "string",
+                  "title": "Schema",
+                  "description": "Schema id. Defaults to har/1."
+                },
+                "scope": {
+                  "type": "string",
+                  "title": "Ticket",
+                  "description": "The partner's ticket key, such as ACME-12."
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Probe",
+                  "description": "The probe text. Check it first with the check tool."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Send a probe",
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-list-answers",
+            "description": "Lists the answers that came back for one ticket, and the probes sent with no answer (waiting, refused, withheld or expired). Answers are typed values such as yes or no, never file content.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "scope"
+              ],
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "title": "Ticket",
+                  "description": "The partner's ticket key, such as ACME-12."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "List answers",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-verified-dates",
+            "description": "Lists the verified dates this site holds from partners, as a number of working days per milestone. A verified date is not a delivery guarantee.",
+            "inputSchema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "partner": {
+                  "type": "string",
+                  "title": "Partner",
+                  "description": "The partner's id (32 hex characters). Omit to list every partner."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Verified dates",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T18:47:09.923Z",
+    "step": "rpc",
+    "method": "tools/call",
+    "params": {
+      "name": "veil-mcp-send-probe",
+      "arguments": {
+        "scope": "SUPP-4",
+        "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"probeId\":\"01MA7T22GDR3F35R6CA7TVM6PX\",\"scope\":\"ticket:SUPP-4\",\"to\":{\"partner\":\"facadb16175bc4f82f9d0f0caaeae1dd\",\"name\":\"Harbor Bank\"},\"chosen\":\"only-partner\",\"preview\":{\"verdict\":\"release\",\"costBits\":0,\"label\":\"public\"},\"crossed\":\"What left this site: one message, sealed for the partner and signed, with the question, its schema, the ticket key and an id. No file and no record.\",\"note\":\"Sent to Harbor Bank, the only partner paired with this site. The data owner's gate decides whether it may be answered, and what it costs. List the answers to see what came back.\"}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "probeId": "01MA7T22GDR3F35R6CA7TVM6PX",
+          "scope": "ticket:SUPP-4",
+          "to": {
+            "partner": "facadb16175bc4f82f9d0f0caaeae1dd",
+            "name": "Harbor Bank"
+          },
+          "chosen": "only-partner",
+          "preview": {
+            "verdict": "release",
+            "costBits": 0,
+            "label": "public"
+          },
+          "crossed": "What left this site: one message, sealed for the partner and signed, with the question, its schema, the ticket key and an id. No file and no record.",
+          "note": "Sent to Harbor Bank, the only partner paired with this site. The data owner's gate decides whether it may be answered, and what it costs. List the answers to see what came back."
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T18:47:10.326Z",
+    "step": "revoke-refresh-token",
+    "status": 200
+  },
+  {
+    "at": "2026-12-19T18:47:10.327Z",
+    "step": "done"
+  }
+]
