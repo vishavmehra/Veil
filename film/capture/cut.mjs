@@ -1,6 +1,6 @@
 // Cuts the live slots out of the recorded takes: public/captures/<slot>.mp4 (H.264, 1920x1080, 30 fps) plus <slot>.json
 // (seconds, source take, and for S02 the network tally). Split shots take the same interval from both windows, so they
-// stay on one clock. plan/edits.json may list `cuts` (source seconds to drop, e.g. a release-tick wait) per shot id (S04 cuts both S04L and S04R);
+// stay on one clock. plan/edits.json may list `cuts` (source seconds to drop) or `clipCuts` (seconds from the clip's start) per shot id (S07 cuts both S07L and S07R);
 // `in`, `rate` and `crop` are keyed by slot id (S04L) and applied later by Remotion.     node capture/cut.mjs [take ...]   (default: every take found)
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -10,11 +10,13 @@ import { FILM } from "./lib.mjs";
 // slot id -> [mark slot, page]
 const MAP = {
   S02: ["S02", "dev"], S03: ["S03", "partner"], S04L: ["S04", "dev"], S04R: ["S04", "partner"], S05: ["S05", "partner"],
-  S06: ["S06", "partner"], S07L: ["S07", "dev"], S07R: ["S07", "partner"], S08: ["S08", "partner"], S09: ["S09", "dev"],
+  S06: ["S06", "partner"], S07L: ["S07", "dev"], S07R: ["S07", "partner"], S09: ["S09", "dev"],
   S10: ["S10", "partner"], S11: ["S11", "dev"], S11G: ["S11G", "dev"], S13L: ["S13", "partner"], S13R: ["S13", "dev"], S14: ["S14", "dev"],
-  S14D: ["S14D", "dev"], S15: ["S15", "dev"], S16: ["S16", "dev"], S19: ["S19", "dev"],
+  S14D: ["S14D", "dev"], S15: ["S15", "dev"], S16: ["S16", "dev"],
+  S18K: ["S18K", "agent"], S18: ["S18", "dev"], S19A: ["S19A", "dev"], S19C: ["S19C", "dev"],
 };
-// S18 is not here: it is a screen recording of an MCP client (plan/CAPTURE.md take M), trimmed by hand to public/captures/S18.mp4.
+// S18K and S18 come from take M (capture/take-mcp.mjs): the consent page in the agent window, then Harbor's portal answering.
+// S19A and S19C come from take G (capture/take-graph.mjs): the admin page with the connection, and the date's Jira comment.
 const PAD = 0.4;
 const root = path.join(FILM, "out", "captures");
 const outDir = path.join(FILM, "public", "captures");
@@ -35,7 +37,9 @@ for (const take of takes) {
     const src = path.join(root, take, `${pg}.webm`);
     if (!fs.existsSync(src)) continue;
     const t0 = Math.max(0, a.at[pg] - PAD), t1 = b.at[pg] + PAD;
-    const drop = (edits[m]?.cuts ?? []).map(([x, y]) => [x, y]).sort((p, q) => p[0] - q[0]);
+    // `cuts` are source seconds of one webm; `clipCuts` are seconds from the clip's start, so a split shot drops the same
+    // instant from both windows (their recordings start a fraction of a second apart).
+    const drop = [...(edits[m]?.cuts ?? []), ...(edits[m]?.clipCuts ?? []).map(([x, y]) => [t0 + x, t0 + y])].sort((p, q) => p[0] - q[0]);
     const keep = [];
     let cur = t0;
     for (const [x, y] of drop) { if (x > cur) keep.push([cur, Math.min(x, t1)]); cur = Math.max(cur, y); }

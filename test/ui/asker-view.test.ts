@@ -177,7 +177,7 @@ describe('sentStatus: the seen-live bug (a refused question listed as "being ans
 
   it('has words for every state, taken from copy.ts', () => {
     const s = sentStatus(email, [crossing(1, 'refusal', email.id, 'sealed-dependency')]);
-    expect(s.kind === 'refused' && t(`rf.${s.rule}`, { max: 8 })).toBe(COPY['rf.sealed-dependency']);
+    expect(s.kind === 'refused' && s.rule !== undefined && t(`rf.${s.rule}`, { max: 8 })).toBe(COPY['rf.sealed-dependency']);
     expect(COPY['tx.status.withheld']).toContain('Withheld');
   });
 });

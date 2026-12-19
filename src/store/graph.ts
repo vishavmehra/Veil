@@ -23,7 +23,7 @@ export interface GraphPort {
 }
 
 const MAX_KEYS = 5;
-const MAX_ERROR_CHARS = 200;
+const MAX_ERROR_CHARS = 500; // 200 cut a live rejection off before its reason (B-104)
 
 export function graphPortFrom(sdk: GraphSdk, siteUrl: () => Promise<string | undefined>): GraphPort {
   return {

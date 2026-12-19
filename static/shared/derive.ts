@@ -40,9 +40,13 @@ export function inboxStatus(item: InboxItem): 'pending' | 'refused' | 'released'
 export const isDue = (item: InboxItem, partner: OrgId | undefined): boolean =>
   item.settled === undefined && item.decision.kind === 'release' && item.probe.sender === partner;
 
-/** The partner a ticket is bound to: the sender of the earliest inbox probe that was not refused before binding. */
+/**
+ * The partner a ticket is bound to: the sender of the latest inbox probe that was not refused before binding. Only one
+ * partner's probes pass the binding until an administrator removes it (`partner.remove`, live check 3, N4); after that
+ * the next partner's probes do, and they are the later ones.
+ */
 export function boundPartner(items: readonly InboxItem[]): OrgId | undefined {
-  return items.find((i) => i.decision.kind === 'release' || !UNBOUND.includes(i.decision.rule))?.probe.sender;
+  return [...items].reverse().find((i) => i.decision.kind === 'release' || !UNBOUND.includes(i.decision.rule))?.probe.sender;
 }
 
 // Schemas whose records are `lines`. Their field names share nothing (tested), so a probe that names a field fits at most

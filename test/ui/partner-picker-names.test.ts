@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { PartnerList } from '@veil/core';
 import { partnerName } from '../../static/shared/format';
 import { partnersFrom } from '../../static/shared/site-reads';
+import { askablePartners } from '../../static/shared/store';
 
 const ID = 'facadb16c3a24b6e8d1f0a9b7c5e3d21';
 const OTHER = '16d6096c2e7f4a1b9c8d3e5f0a7b6c42';
@@ -38,5 +39,17 @@ describe('partner picker names', () => {
     expect(shown(partnersFrom(listOf([summary(ID, 'Harbor Systems')], domains), []), ID)).toBe('Harbor Systems');
     expect(shown(partnersFrom(listOf([summary(ID, '')], domains), [{ id: ID, name: 'old', state: 'active' }]), ID)).toBe('veil-partner.example.com');
     expect(shown(partnersFrom(listOf([summary(ID, '')]), [{ id: ID, name: 'old', state: 'active' }]), ID)).toBe('old');
+  });
+});
+
+describe('partners a question can be sent to', () => {
+  it('leaves out a removed partner and keeps active, pending and remembered ones', () => {
+    const rows = [
+      { id: ID, name: '', state: 'suspended' as const },
+      { id: OTHER, name: '', state: 'active' as const },
+      { id: 'p3', name: '', state: 'pending' as const },
+      { id: 'p4', name: '', state: 'unknown' as const },
+    ];
+    expect(askablePartners(rows).map((p) => p.id)).toEqual([OTHER, 'p3', 'p4']);
   });
 });

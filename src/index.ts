@@ -51,7 +51,9 @@ export const heartbeatHandler = () => onHeartbeat(prodDeps());
 
 /** `action` modules for the Rovo agent. */
 export const nextProbeActionHandler = (payload: NextProbePayload) => nextProbeAction(prodDeps(), payload);
-export const askProbeActionHandler = (payload: AskProbePayload) => askProbeAction(prodDeps(), payload);
+// Live check 3: the ask action reads the invoking user from `context`, like the MCP tools below (VERIFY IN FORGE, U-09).
+export const askProbeActionHandler = (payload: AskProbePayload, context: McpContext) =>
+  askProbeAction(prodDeps(), payload, context);
 
 /**
  * Partner query tools (P1 item 9): `action` modules an outside agent reaches through a `rovo:mcp` module. Written and

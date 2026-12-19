@@ -12,11 +12,11 @@ import { assertFrameScope } from './frame';
 import { answersList, gateDecide, gateSetPolicy, probeInbox, probeSend } from './gate';
 import { inspectorClose, inspectorExportSigned } from './closure';
 import { scheduleExportDate } from './export-date';
-import { inspectorExport, inspectorTimeline } from './inspector';
+import { inspectorEntry, inspectorExport, inspectorTimeline } from './inspector';
 import { ledgerGet, ledgerSetBudget } from './ledger';
 import { logHead } from './log';
 import { gateGetPolicy, recordAnswerOrWithhold } from './owner';
-import { partnerConfirm, partnerInvite, partnerJoin, partnerList } from './partner';
+import { partnerConfirm, partnerInvite, partnerJoin, partnerList, partnerRemove, partnerSetName } from './partner';
 import { logProcessProof } from './process-proof';
 import { scheduleSubmit } from './proof';
 import { scheduleCommit, scheduleRefresh, scheduleRequest, scheduleSnapshot } from './schedule';
@@ -41,6 +41,7 @@ export const HANDLERS: { [N in ResolverName]: Handler<N> } = {
   'schedule.commit': scheduleCommit,
   'schedule.refresh': scheduleRefresh,
   'inspector.export': inspectorExport,
+  'inspector.entry': inspectorEntry,
   'inspector.exportSigned': inspectorExportSigned,
   'inspector.close': inspectorClose,
   'schedule.exportDate': scheduleExportDate,
@@ -55,6 +56,8 @@ export const HANDLERS: { [N in ResolverName]: Handler<N> } = {
   'partner.join': partnerJoin,
   'partner.confirm': partnerConfirm,
   'partner.list': partnerList,
+  'partner.remove': partnerRemove,
+  'partner.setName': partnerSetName,
   'inspector.timeline': inspectorTimeline,
   'agent.next': agentNext,
   'agent.claim': agentClaim,

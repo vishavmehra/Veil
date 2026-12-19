@@ -31,8 +31,9 @@ const WAKE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'focus'] as const;
  * Each poll is a resolver call and Forge key-value reads, which are billed. So an answer equal to the last one doubles the
  * wait (up to POLL_BACKOFF_MAX_MS) and a new answer resets it; while the page is hidden, or after POLL_IDLE_PAUSE_MS with no
  * input in the frame, polling stops. Someone arriving (the page shown, the frame focused, a pointer or key) loads at once
- * and restarts the backoff, unless the last load started less than max(intervalMs, POLL_WAKE_AFTER_MS) ago: steady input
- * then loads no faster than that, and a frame nobody touches polls as before (live check 2, bug 3).
+ * and restarts the backoff, or, if the last load started less than max(intervalMs, POLL_WAKE_AFTER_MS) ago, as soon as that
+ * much time has passed (live check 3, N2: it was dropped, and the next load waited out the backoff). Steady input loads no
+ * faster than that, and a frame nobody touches polls as before (live check 2, bug 3).
  */
 export function startPoll<T>(
   getLoad: () => (() => Promise<T>) | null,
@@ -47,17 +48,25 @@ export function startPoll<T>(
   let last: string | undefined;
   let lastInput = Date.now();
   let lastStart = -Infinity;
+  let due = Infinity; // when the pending timer fires
+  let wantBy = Infinity; // someone arrived: load no later than this
   const schedule = (): void => {
-    if (alive) timer = window.setTimeout(run, delay);
+    if (!alive) return;
+    const now = Date.now();
+    due = Math.min(now + delay, wantBy);
+    timer = window.setTimeout(run, due - now);
   };
   const run = (): void => {
     timer = undefined;
+    due = Infinity;
     const fn = getLoad();
     if (!alive || fn === null || busy) return;
     if (document.hidden || Date.now() - lastInput > POLL_IDLE_PAUSE_MS) {
       paused = true;
       return;
     }
+    if (Date.now() >= wantBy) delay = intervalMs; // the load someone asked for restarts the backoff
+    wantBy = Infinity;
     busy = true;
     lastStart = Date.now();
     fn().then(
@@ -83,11 +92,13 @@ export function startPoll<T>(
   const wake = (): void => {
     const now = Date.now();
     lastInput = now;
-    if (busy || document.hidden || (!paused && now - lastStart < Math.max(intervalMs, POLL_WAKE_AFTER_MS))) return;
+    if (document.hidden) return;
+    wantBy = paused ? now : lastStart + Math.max(intervalMs, POLL_WAKE_AFTER_MS);
     paused = false;
-    delay = intervalMs;
+    if (busy || due <= wantBy) return; // the load under way, or the one already set, comes soon enough
     window.clearTimeout(timer);
-    run();
+    if (wantBy <= now) run();
+    else schedule();
   };
   for (const name of WAKE_EVENTS) window.addEventListener(name, wake, { passive: true });
   document.addEventListener('visibilitychange', wake);

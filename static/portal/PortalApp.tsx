@@ -15,7 +15,7 @@ import { formatAnswer, formatBytes, formatCost, partnerName, shortHash } from '.
 import { useAnnouncer, useChangeCount, useEngine, useOnFresh, usePoll, useTicketKey } from '../shared/hooks';
 import { DEFAULT_POLICY, PolicyForm } from '../shared/PolicyForm';
 import type { PolicyValue } from '../shared/PolicyForm';
-import { rememberPartnerId } from '../shared/store';
+import { consentHolds, hasConsent, rememberConsent, rememberPartnerId } from '../shared/store';
 import { BoundaryCrossing, BudgetMeter, Button, Card, CostLozenge, Empty, ErrorNote, Field, LiveRegion, Loading, Muted, Page, RefusalNote, StatusLozenge } from '../shared/ui';
 import { CheaperForms, TranscriptPanel } from './lazy-parts';
 
@@ -46,6 +46,7 @@ export function PortalApp(props: PortalProps) {
 
   const [policy, setPolicy] = useState<PolicyValue>(DEFAULT_POLICY);
   const [accepted, setAccepted] = useState(false);
+  const [restored, setRestored] = useState<PolicyValue | undefined>(undefined);
   const [auto, setAuto] = useState(true);
   const [reading, setReading] = useState(false);
   const [fileError, setFileError] = useState<string | undefined>(undefined);
@@ -68,6 +69,24 @@ export function PortalApp(props: PortalProps) {
   useEffect(() => {
     if (partner !== undefined) rememberPartnerId(partner);
   }, [partner]);
+
+  // Live check 3, N5: consent given in this browser for this ticket stands after a reload, while the gate holds the same
+  // policy (store.ts). Not in the guided demo, whose runs start from the same steps.
+  useEffect(() => {
+    if (scope === undefined || props.demo === true || !hasConsent(scope)) return;
+    let live = true;
+    void (async () => {
+      const held = await forgeInvoke('gate.getPolicy', { scope });
+      if (!live || !consentHolds(scope, held)) return;
+      const value: PolicyValue = { schemaId: held.schemaId, budgetBits: held.budgetBits, overrides: held.labelOverrides };
+      await engine.setPolicy(value.schemaId, value.overrides);
+      if (!live) return;
+      setPolicy(value);
+      setRestored(value);
+      setAccepted(true);
+    })().catch(() => undefined); // not restored: the button is there, as before
+    return () => { live = false; };
+  }, [scope, engine, props.demo]);
 
   // With the owner's standing consent (the policy was accepted), release-decided probes are answered as they arrive.
   useEffect(() => {
@@ -114,6 +133,8 @@ export function PortalApp(props: PortalProps) {
     });
     setPolicy(value);
     setAccepted(true);
+    // N5: remember the policy as the gate now holds it (it merges label changes), so a reload does not ask again.
+    void forgeInvoke('gate.getPolicy', { scope }).then((held) => { rememberConsent(scope, held); }, () => undefined);
   }
 
   const onDrop = (e: DragEvent<HTMLDivElement>): void => {
@@ -191,11 +212,18 @@ export function PortalApp(props: PortalProps) {
       </Card>
 
       <Card title={t('tx.portal.policy.title')} id="policy">
-        <PolicyForm saveLabel={t('tx.portal.accept')} onSave={accept} onChange={setPolicy} />
+        <PolicyForm
+          key={restored === undefined ? 'new' : 'held'}
+          {...(restored === undefined ? {} : { initial: restored })}
+          saveLabel={t('tx.portal.accept')}
+          onSave={accept}
+          onChange={setPolicy}
+        />
         <label className="vl-row">
           <input type="checkbox" checked={auto} onChange={(e) => { setAuto(e.target.checked); }} />
           <span>{t('tx.portal.policy.auto')}</span>
         </label>
+        {auto && !accepted ? <Muted>{t('tx.portal.policy.press')}</Muted> : null}
       </Card>
 
       {ticket.data === undefined ? null : (
@@ -210,6 +238,7 @@ export function PortalApp(props: PortalProps) {
             <InboxRow
               key={item.probe.id}
               item={item}
+              bound={partner}
               engine={engine}
               scope={scope}
               ready={file !== undefined}
@@ -232,8 +261,16 @@ export function PortalApp(props: PortalProps) {
   );
 }
 
+/** Live check 3, N4: on a question refused because the request answers another partner, which partner that is. */
+export function boundLine(item: InboxItem, bound: string | undefined): string | undefined {
+  if (item.decision.kind !== 'refuse' || item.decision.rule !== 'wrong-partner' || bound === undefined) return undefined;
+  return t('tx.portal.bound', { partner: partnerName(bound) });
+}
+
 function InboxRow(props: {
   item: InboxItem;
+  /** The partner the request answers (`boundPartner`). */
+  bound: string | undefined;
   engine: Engine;
   scope: string | undefined;
   ready: boolean;
@@ -248,6 +285,7 @@ function InboxRow(props: {
   const textId = useId(); // names the question for the two buttons: "Decline" alone does not say which row
   const record = engine.statusOf(item.probe.id);
   const refused = item.decision.kind === 'refuse';
+  const bound = boundLine(item, props.bound);
   const status: ProbeStatus = record?.status ?? inboxStatus(item);
   const derived = deriveAuto(item.probe.text, props.overrides);
   const answer =
@@ -275,7 +313,10 @@ function InboxRow(props: {
       </div>
       <p className="vl-probe"><code className="vl-mono" id={textId}>{item.probe.text}</code></p>
       {item.decision.kind === 'refuse' ? (
-        <RefusalNote rule={item.decision.rule} detail={item.decision.detail} />
+        <div>
+          <RefusalNote rule={item.decision.rule} detail={item.decision.detail} />
+          {bound === undefined ? null : <Muted>{bound}</Muted>}
+        </div>
       ) : (
         <div className="vl-row">
           <CostLozenge bits={item.decision.costBits} />

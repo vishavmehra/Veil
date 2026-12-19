@@ -7,7 +7,7 @@ import type { Invoke } from '../../static/shared/bridge';
 import { sentStatus } from '../../static/shared/asker-view';
 import { HOSTILE_EMAIL } from '../../static/shared/demo';
 import { loadCrossings } from '../../static/shared/received-bounds';
-import { ask, call, makeSite, pair, PUBLIC_PROBE, type Site } from './harness';
+import { ask, call, connect, makeSite, pair, PUBLIC_PROBE, SCOPE, SECRET_PROBE, type Site } from './harness';
 
 /** The asking site's own `Invoke`, as the browser's bridge would reach it. */
 const invokeOn = (site: Site): Invoke => ((name: never, request: never) => call(site, name, request)) as unknown as Invoke;
@@ -54,5 +54,29 @@ describe('the asking site, while a question is undecided or declined', () => {
     expect(await call(owner, 'gate.recordAnswer', { probeId: id, withhold: true })).toEqual({ ok: true });
     const timeline = await loadCrossings(invokeOn(asker), ownerOrg);
     expect(sentStatus({ id, text: PUBLIC_PROBE }, timeline)).toEqual({ kind: 'withheld' });
+  });
+});
+
+describe('the asking site, after the customer refuses for a reason the text does not show (live check 3, N3)', () => {
+  it('a ticket bound to another partner: the panel shows it as refused, at no cost, not as withheld', async () => {
+    const owner = makeSite('owner');
+    const first = makeSite('first');
+    const second = makeSite('second');
+    const { orgA: ownerOrg, orgB: firstOrg } = await pair(owner, first);
+    const { orgB: secondOrg } = await pair(owner, second);
+    connect(owner, first, second);
+    await ask(first, ownerOrg, PUBLIC_PROBE); // the ticket is bound to the first partner (SEC-02)
+    const id = await ask(second, ownerOrg, SECRET_PROBE);
+
+    const inbox = await call(owner, 'probe.inbox', { scope: SCOPE });
+    expect(inbox.find((i) => i.probe.id === id)?.decision).toMatchObject({ kind: 'refuse', rule: 'wrong-partner' });
+    expect((await call(owner, 'ledger.get', { partner: secondOrg, scope: SCOPE })).spentBits).toBe(0);
+
+    const timeline = await loadCrossings(invokeOn(second), ownerOrg);
+    expect(timeline.filter((c) => c.kind === 'refusal' && c.ref === id)).toEqual([
+      expect.objectContaining({ costBits: 0, role: 'asker' }),
+    ]);
+    expect(sentStatus({ id, text: SECRET_PROBE }, timeline)).toEqual({ kind: 'refused' });
+    expect(firstOrg).not.toBe(secondOrg);
   });
 });

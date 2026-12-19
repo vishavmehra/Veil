@@ -1,7 +1,7 @@
 // Plain formatting for screens: sizes, hashes, costs, answers, refusals. No state, no I/O.
 import { MAX_BUCKETS, REFUSAL_EXPLAIN_CHARS } from '@veil/core';
 import type { AgentProviderName, AgentStandby, AnswerValue, OutputShape, RefusalRule, Schema } from '@veil/core';
-import { t } from './copy';
+import { t, tPage } from './copy';
 import type { CopyId } from './copy';
 
 export function formatBytes(n: number): string {
@@ -24,6 +24,25 @@ export function partnerName(id: string | undefined, known: readonly { id: string
   if (id === undefined || id === '') return t('tx.insp.partner.fallback');
   const name = known.find((p) => p.id === id)?.name.trim() ?? '';
   return name === '' ? partnerLabel(id) : name;
+}
+
+/**
+ * A partner where identity matters (the Inspector header, a picker, an export): its name with the short id beside it, so a
+ * label that only this site's administrator typed is never the only thing a reader sees. With no name it is the short id alone.
+ */
+export function partnerWithId(id: string | undefined, known: readonly { id: string; name: string }[] = []): string {
+  const name = partnerName(id, known);
+  return id === undefined || id === '' || name === partnerLabel(id) ? name : tPage('tx.partner.withId', { name, id: partnerLabel(id) });
+}
+
+/**
+ * A partner as a picker lists it: its name, and the short id beside it only when another partner in the list has the same
+ * name. Names are labels an administrator typed and nothing makes them unique, so two options must never read the same.
+ */
+export function partnerOptionText(id: string, known: readonly { id: string; name: string }[]): string {
+  const name = partnerName(id, known);
+  const clash = known.some((p) => p.id !== id && partnerName(p.id, known).toLowerCase() === name.toLowerCase());
+  return clash ? partnerWithId(id, known) : name;
 }
 
 export function formatCost(bits: number): string {

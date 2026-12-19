@@ -159,9 +159,12 @@ export const BoundaryCrossing = (props: { play: boolean }) => (
   </div>
 );
 
-/** A refusal: the rule's fixed words, then the core's data-independent detail. */
-export function RefusalNote(props: { rule: RefusalRule; detail: string }) {
-  const text = refusalText(props.rule, props.detail);
+/**
+ * A refusal: the rule's fixed words, then the core's data-independent detail. With no rule (the asker's site was told
+ * only that its question was refused, D-58), that it was refused and cost nothing (live check 3, N3).
+ */
+export function RefusalNote(props: { rule: RefusalRule | undefined; detail: string }) {
+  const text = props.rule === undefined ? { headline: t('tx.panel.refused.unnamed'), detail: '' } : refusalText(props.rule, props.detail);
   return (
     <div className="vl-refusal">
       <Lozenge appearance="danger">{t('tx.status.refused')}</Lozenge> <span>{text.headline}</span>

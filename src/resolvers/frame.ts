@@ -14,7 +14,7 @@
 import type { ResolverName, ResolverRequest } from '@veil/core';
 import type { CallContext, Deps } from '../deps';
 import { isId } from '../state/keys';
-import { loadProbe } from '../state/records';
+import { loadOutProbe, loadProbe } from '../state/records';
 
 const RELATIONSHIP = 'relationship';
 
@@ -65,6 +65,12 @@ export async function assertFrameScope<N extends ResolverName>(
   const probeId = body['probeId'];
   if (name === 'gate.recordAnswer' && isId(probeId)) {
     const rec = await loadProbe(deps, probeId);
+    if (rec !== undefined && rec.scope !== own) refuse();
+  }
+  // The Inspector drawer's lookup names a question by its id too (live check 3, N1): a received one or a sent one.
+  const ref = body['ref'];
+  if (name === 'inspector.entry' && isId(ref)) {
+    const rec = (await loadProbe(deps, ref)) ?? (await loadOutProbe(deps, ref));
     if (rec !== undefined && rec.scope !== own) refuse();
   }
 }

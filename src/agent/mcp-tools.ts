@@ -46,8 +46,13 @@ import { loadPack, schemaIdOf } from './pack';
 
 /** The declared inputs, untrusted: whatever the outside client sent. Every tool validates what it reads. */
 export type McpPayload = Readonly<Record<string, unknown>>;
-/** The second argument of a Forge action function. Only the invoking user is read. */
+/**
+ * The second argument of a Forge action function. Only the invoking user is read. Forge's function-arguments schema puts it in
+ * `principal.accountId`: seen live 2026-12-19 from an outside MCP client, when reading only the top-level `accountId` that the
+ * rovo-action page describes refused every call. Both are set by the platform, never by the caller's inputs.
+ */
 export interface McpContext {
+  principal?: { accountId?: unknown } | null;
   accountId?: unknown;
 }
 
@@ -79,7 +84,7 @@ async function guarded<T extends object>(deps: Deps, tool: string, run: () => Pr
 
 /** A tool that reads or writes this site's records needs a signed-in user on the call (never an input; docs: read it from `context`). */
 function callerOf(context: McpContext | undefined): CallContext {
-  const id = context?.accountId;
+  const id = context?.principal?.accountId ?? context?.accountId;
   if (typeof id !== 'string' || id === '') return bad('this tool needs a signed-in user');
   return { accountId: id }; // no `extension`: a tool call has no panel, so there is no frame to bind a ticket to
 }

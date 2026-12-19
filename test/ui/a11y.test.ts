@@ -7,6 +7,7 @@ import packJson from '../../packs/demo.pack.json';
 import {
   answerAnnouncement,
   draftAnnouncement,
+  draftHeadline,
   freshIds,
   inboxAnnouncement,
   nextTabIndex,
@@ -132,6 +133,24 @@ describe('inboxAnnouncement', () => {
     expect(said).toContain(t('tx.status.refused'));
     expect(said).toContain(COPY['rf.sealed-dependency']);
     expect(said).not.toContain('authorization');
+  });
+});
+
+describe('draftHeadline', () => {
+  it('says released only when the gate would release the question', () => {
+    expect(draftHeadline(derive(COUNT_5XX, 'har/1'))).toBe('tx.panel.draft.ok');
+  });
+
+  it('says refused for a question that types but depends on a Sealed field (live check 2026-12-19)', () => {
+    const draft = deriveAuto(HOSTILE_EMAIL);
+    // The case the panel got wrong: the question types, and the gate still refuses it.
+    expect(draft.ok).toBe(true);
+    if (draft.ok) expect(draft.decision.kind).toBe('refuse');
+    expect(draftHeadline(draft)).toBe('tx.panel.draft.refused');
+  });
+
+  it('says refused for a question that does not type', () => {
+    expect(draftHeadline(deriveAuto('this is not a question'))).toBe('tx.panel.draft.refused');
   });
 });
 

@@ -147,6 +147,17 @@ describe('veil-send-probe: the same path as the issue panel', () => {
     expect(await spent(owner, askerOrg)).toBe(0);
   });
 
+  // Live 2026-12-19: an outside MCP client's call arrived with the user only in `context.principal.accountId` (the Forge
+  // function-arguments schema), so every tool that needs a user refused. The principal is set by the platform, never an input.
+  it('reads the signed-in user from context.principal, as Forge sends it', async () => {
+    const { asker } = await twoSites();
+    expect(await mcpSendProbe(asker.deps, { scope: SCOPE, text: PUBLIC_PROBE }, { principal: { accountId: 'acc-1' } })).toMatchObject({ ok: true });
+    expect(await mcpListAnswers(asker.deps, { scope: SCOPE }, { principal: { accountId: 'acc-1' } })).toMatchObject({ ok: true });
+    for (const context of [{ principal: {} }, { principal: { accountId: '' } }, { principal: null }]) {
+      expect(await mcpListAnswers(asker.deps, { scope: SCOPE }, context as never)).toEqual({ ok: false, error: 'mcp: this tool needs a signed-in user' });
+    }
+  });
+
   it('refuses a bad scope, partner or text before anything is sent', async () => {
     const { asker, owner } = await twoSites();
     const bad = async (payload: Record<string, unknown>): Promise<unknown> => mcpSendProbe(asker.deps, payload, USER);

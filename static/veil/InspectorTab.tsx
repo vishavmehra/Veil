@@ -5,7 +5,7 @@ import type { Crossing, TranscriptEntry } from '@veil/core';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { forgeInvoke, ticketScope } from '../shared/bridge';
 import { t } from '../shared/copy';
-import { partnerName } from '../shared/format';
+import { partnerWithId } from '../shared/format';
 import { usePoll } from '../shared/hooks';
 import { isIssueKey } from '../shared/scope';
 import { BudgetMeter, Button, Card, Empty, ErrorNote, Field, Titled } from '../shared/ui';
@@ -27,7 +27,7 @@ export function InspectorTab() {
   // From the partner list, not read once from the browser's memory: a fresh browser has none until the list has loaded.
   const { partners } = usePartners();
   const partner = chosen ?? partners[0]?.id;
-  const partnerText = partnerName(partner, partners);
+  const partnerText = partnerWithId(partner, partners); // the id stays beside a name: a label is not the identity (I-7)
   const [ticket, setTicket] = useState('');
   // Only a whole key narrows anything: a key half typed ("DEMO-") is not yet a ticket, and the backend would refuse it.
   const scope = isIssueKey(ticket.trim()) ? ticketScope(ticket.trim()) : undefined;
@@ -107,6 +107,7 @@ export function InspectorTab() {
           <InspectorDrawer
             crossing={selected}
             entry={entryFor(entries.data ?? [], selected.ref)}
+            partner={partner}
             cost={shownCost(selected, rows)}
             onClose={() => {
               setSelected(undefined);

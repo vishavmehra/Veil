@@ -154,6 +154,42 @@ export async function step(take, label, fn) {
   }
 }
 
+/**
+ * Scrolls so the first match sits at the middle ("center") or near the top ("start") of the window, with mouse-wheel
+ * steps over the element: Forge frames size themselves to their content, so the page around them is what scrolls, and
+ * a wheel reaches it from inside a cross-origin frame where scrollIntoView may not. False if the element is absent.
+ */
+export async function center(page, make, block = "center", timeout = 8000) {
+  const loc = await find(page, make, timeout);
+  if (!loc) return false;
+  for (let i = 0; i < 3; i += 1) {
+    const box = await loc.boundingBox();
+    if (!box) return false;
+    const want = block === "start" ? 110 : Math.max(110, 540 - box.height / 2);
+    const dy = Math.round(box.y - want);
+    if (Math.abs(dy) < 40) break;
+    await page.mouse.move(Math.min(1880, Math.max(40, box.x + 20)), Math.min(1040, Math.max(80, box.y + Math.min(box.height, 300) / 2)));
+    for (let k = 0; k < 6; k += 1) { await page.mouse.wheel(0, dy / 6); await sleep(70); }
+    await sleep(500);
+  }
+  return true;
+}
+
+/**
+ * Chooses a partner in the first partner picker on the page: the option whose id starts with `prefix` (a short site
+ * id such as "facadb16"). Pickers start on their first entry, which after the guided demo is the loopback "Demo supplier".
+ */
+export async function choosePartner(page, prefix, timeout = 30000) {
+  // Since partner names (2026-12-19) an option shows the partner's name, so the option's value (the full id) is matched.
+  const sel = await find(page, (fr) => fr.locator(`select:has(option[value^="${prefix}"])`), timeout);
+  if (!sel) return false;
+  const opts = await sel.locator("option").evaluateAll((os) => os.map((o) => ({ value: o.value, label: o.textContent ?? "" })));
+  const hit = opts.filter((o) => o.value.startsWith(prefix));
+  if (hit.length !== 1) return false;
+  await sel.selectOption(hit[0].value);
+  return true;
+}
+
 /** Clicks the first control whose accessible name or text matches, in any frame. */
 export async function click(page, name, timeout = 20000) {
   const loc = (await find(page, byRole("button", name), timeout)) ?? (await find(page, byRole("tab", name), 2000)) ?? (await find(page, byRole("link", name), 2000)) ?? (await find(page, byText(name), 2000));
@@ -224,6 +260,8 @@ export async function runTake(name, pages, body) {
   } catch (e) {
     console.error(`[${name}] stopped: ${e instanceof Error ? e.message.split("\n")[0] : e}`);
     process.exitCode = 1;
+    // Evidence for the bug report: what each window showed when the take stopped.
+    for (const [p, page] of Object.entries(take.page)) await page.screenshot({ path: path.join(take.dir, `stopped-${p}.png`) }).catch(() => {});
   } finally {
     await closeTake(take);
   }

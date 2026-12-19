@@ -31,10 +31,11 @@ export const askerSpent = (ledgerSpent: number, received: number): number => Mat
 // --- what became of a question that was not answered -------------------------------------------------------------------
 
 /**
- * `waiting`: no notice yet. `refused`: the customer's gate refused it, for `rule`. `withheld`: a notice came and the
- * text itself is fine, so the owner declined or the answer could not be made; no answer was sent (D-30).
+ * `waiting`: no notice yet. `refused`: the customer's gate refused it, for `rule` when this site can name it (a refusal
+ * charges nothing, I-2). `withheld`: the gate allowed it and no answer was sent: the owner declined or the answer could
+ * not be made, and the charge stands (D-30).
  */
-export type SentStatus = { kind: 'waiting' } | { kind: 'refused'; rule: RefusalRule } | { kind: 'withheld' };
+export type SentStatus = { kind: 'waiting' } | { kind: 'refused'; rule?: RefusalRule } | { kind: 'withheld' };
 
 /** A rule this screen has words for. A notice carries a rule name from another site, so it is checked, not trusted. */
 const hasWords = (rule: string): rule is RefusalRule => Object.hasOwn(COPY, `rf.${rule}`);
@@ -49,16 +50,25 @@ function ruleOfText(text: string): RefusalRule | undefined {
 /**
  * What the asker's own site knows about a question it sent and has no answer to. The customer's refusal reaches this
  * site as a `refusal` crossing whose `ref` is the question's id (flow.md: "refusal envelope"), so the panel reads the
- * timeline rather than guessing from silence. The crossing names the rule when this site recorded it; when it did not,
- * the rule is the one the question's own text earns, since a refusal depends on text and schema alone (I-2).
+ * timeline rather than guessing from silence. A withheld notice is marked `withheld`; the notice this site records says
+ * which it was (`role: 'asker'`, D-230), so a refusal for a rule the text does not show (another partner's ticket, the
+ * budget) reads as refused, not withheld (live check 3, N3). No rule travels with the notice (D-58): it is the one a row
+ * names (the owner's own, over loopback), else the one the question's own text earns, since a refusal depends on text and
+ * schema alone (I-2). A nameless row with no role predates D-230 and reads as before.
  */
 export function sentStatus(probe: { id: string; text: string }, crossings: readonly Crossing[]): SentStatus {
   const notices = crossings.filter((c) => c.kind === 'refusal' && c.ref === probe.id);
   if (notices.length === 0) return { kind: 'waiting' };
+  if (notices.some((c) => c.withheld === true)) return { kind: 'withheld' };
   const named = notices.map((c) => c.rule).find((r): r is RefusalRule => r !== undefined && hasWords(r));
   const rule = named ?? ruleOfText(probe.text);
-  return rule === undefined ? { kind: 'withheld' } : { kind: 'refused', rule };
+  if (rule !== undefined) return { kind: 'refused', rule };
+  return notices.some((c) => c.role === 'asker') ? { kind: 'refused' } : { kind: 'withheld' };
 }
+
+/** The words for a refusal: the rule's own, or, when this site cannot name it, that it was refused and cost nothing. */
+export const refusedHeadline = (rule: RefusalRule | undefined): string =>
+  rule === undefined ? t('tx.panel.refused.unnamed') : refusalText(rule, '').headline;
 
 /**
  * What a loop that waits on one sent question should do next (B-17): `waiting` keeps waiting; anything else is a reason to
@@ -89,9 +99,22 @@ export function announceSettled(
     const status = sentStatus(probe, crossings);
     if (status.kind === 'waiting') continue;
     ids.push(probe.id);
-    lines.push(status.kind === 'refused' ? `${t('tx.status.refused')}. ${refusalText(status.rule, '').headline}` : t('tx.status.withheld'));
+    lines.push(status.kind === 'refused' ? `${t('tx.status.refused')}. ${refusedHeadline(status.rule)}` : t('tx.status.withheld'));
   }
   return ids.length === 0 ? undefined : { text: lines.join(' '), ids };
+}
+
+/**
+ * The ids `announceSettled` treats as already said when the timeline is first read on this screen: questions settled
+ * before the screen opened. One asked on this screen (`askedHere`) is never among them, so its outcome replaces "Checking
+ * the question" even when the notice arrived before that first read (live check 3, N3).
+ */
+export function alreadySettled(
+  waiting: readonly { id: string; text: string }[],
+  crossings: readonly Crossing[],
+  askedHere: ReadonlySet<string>,
+): Set<string> {
+  return new Set(waiting.filter((p) => !askedHere.has(p.id) && sentStatus(p, crossings).kind !== 'waiting').map((p) => p.id));
 }
 
 // --- a cheaper form the data owner asked for (least-disclosure request, owner approval 2026-12-18) --------------------------

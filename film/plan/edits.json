@@ -1,0 +1,18 @@
+{
+ "note": "Per-clip edits for the live captures. capture/cut.mjs applies `cuts` (source seconds of the take's webm) and `clipCuts` (seconds from the clip's start; a split shot drops the same instant from both windows), keyed by shot id. Remotion applies `in`, `rate` and `crop` = [left, top, width], fractions of the 1920x1080 frame, keyed by slot. Every crop leaves out the Jira sidebar. Day 1, 2026-12-19. Take 1 (support, SUPP-4): S02 starts 2.5 s in, once the file is read and the panel has scrolled, and its crop starts below the drop zone, so the portal sidebar (with the account name) and the drop zone help text naming other ticket systems stay out of frame (round 8); S04 starts after Northwind's scroll and runs uncut from Harbor's 'Answer sent' to 'Exactly 0' arriving at Northwind; S05 is slowed to 0.9 so it ends before the next shot's scroll, and its crop starts below Jira's sticky header (the diagnosis title sits under it in this take); S06 and S07 drop typing and waits, and their crops leave out the English box above the question (it still held an earlier session's text) (chips 'Typing trimmed', 'Waits shortened'). Take 2 (date, SUPP-3): S10 keeps each proving step on screen (reading the plan, finding the step, at least a second of 'Building the check on this device', sending) and drops 26.7 s of waiting inside them (chip 'Proving sped up'); S11 drops the 1.9 s page load between the Schedule tab and the Jira comment. Take G (graph, SUPP-5 / NWF-7, 2026-12-19 10:20 UTC): S19A is the admin page, cropped to the page body without the admin side bar. Take M (MCP): S18K is the consent page, cropped to its right-hand panel (name, callback, site, permissions), leaving out the illustration, which carries third-party logos.",
+ "S02": { "in": 2.5, "crop": [0.487, 0.352, 0.4] },
+ "S03": { "crop": [0.177, 0.278, 0.519] },
+ "S04L": { "in": 4.85, "crop": [0.5375, 0.42, 0.3] },
+ "S04R": { "in": 4.85, "crop": [0.1958, 0.65, 0.35] },
+ "S05": { "rate": 0.9, "crop": [0.1958, 0.15, 0.47] },
+ "S06": { "clipCuts": [[5.9, 8.4], [10.9, 17.1], [19.9, 23], [24.6, 40]], "crop": [0.1719, 0.463, 0.5] },
+ "S07": { "clipCuts": [[1.5, 4.2], [6.8, 21.6], [23.6, 25], [26.6, 33.4], [37.9, 50]] },
+ "S07L": { "crop": [0.5375, 0.4074, 0.3] },
+ "S07R": { "crop": [0.1958, 0.4815, 0.4] },
+ "S10": { "cuts": [[143.6, 161.9], [162.8, 171.2]], "crop": [0.156, 0.18, 0.55] },
+ "S11": { "cuts": [[181.15, 183.05]], "crop": [0.156, 0.42, 0.55] },
+ "S09": { "in": 1.0, "crop": [0.156, 0.26, 0.55] },
+ "S11G": { "in": 1.0, "crop": [0.1745, 0.48, 0.52] },
+ "S19A": { "crop": [0.18, 0.13, 0.62] },
+ "S18K": { "crop": [0.44, 0.08, 0.36] }
+}

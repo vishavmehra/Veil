@@ -8,9 +8,11 @@ import type {
   Crossing,
   PinnedLeafRejection,
   ProofRejection,
+  RowEntry,
   TranscriptEntry,
 } from '@veil/core';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { forgeInvoke } from '../shared/bridge';
 import { COPY, t } from '../shared/copy';
 import type { CopyId } from '../shared/copy';
 import { deriveAuto } from '../shared/derive';
@@ -21,18 +23,43 @@ import { rowText } from './TimelineTable';
 
 const TEXT_KINDS: ReadonlySet<Crossing['kind']> = new Set(['probe', 'answer', 'refusal']);
 
+/** What the row's own lookup has given so far (live check 3, N1). */
+export interface Lookup { row?: RowEntry; error?: string; loading: boolean }
+
+/**
+ * Live check 3, N1: a question row's text, looked up by the row's id when the ticket's transcript is not loaded (Ticket key
+ * blank) or does not exist (the asking side keeps none). Once per opened row; the answer is a bounded value, never data.
+ */
+function useRowEntry(partner: string | undefined, ref: string, wanted: boolean): Lookup {
+  const [got, setGot] = useState<{ ref: string; row?: RowEntry; error?: string } | undefined>(undefined);
+  const ask = wanted && partner !== undefined;
+  useEffect(() => {
+    if (!ask) return;
+    let live = true;
+    forgeInvoke('inspector.entry', { partner, ref }).then(
+      (row) => { if (live) setGot({ ref, row }); },
+      (e: unknown) => { if (live) setGot({ ref, error: e instanceof Error ? e.message : String(e) }); },
+    );
+    return () => { live = false; };
+  }, [ask, partner, ref]);
+  const mine = got?.ref === ref ? got : undefined;
+  return { ...mine, loading: ask && mine === undefined };
+}
+
 export function InspectorDrawer(props: {
   crossing: Crossing;
   entry: TranscriptEntry | undefined;
+  /** The partner the Inspector shows; with it a row whose entry is not loaded is looked up by its id (live check 3, N1). */
+  partner?: string | undefined;
   /** The cost the row shows (`shownCost`); the stored one when not given. */
   cost?: number;
   onClose: () => void;
 }) {
-  const { crossing, entry } = props;
+  const { crossing } = props;
   const cost = props.cost ?? crossing.costBits;
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { closeRef.current?.focus(); }, [crossing.n]);
-  const derived = entry === undefined ? undefined : deriveAuto(entry.probeText);
+  const lookup = useRowEntry(props.partner, crossing.ref, props.entry === undefined && TEXT_KINDS.has(crossing.kind));
 
   return (
     <aside
@@ -53,41 +80,80 @@ export function InspectorDrawer(props: {
         {crossing.rejectedCompletion === undefined ? null : <RejectedCompletionNote code={crossing.rejectedCompletion} />}
         {crossing.rejectedClosure === undefined ? null : <RejectedClosureNote code={crossing.rejectedClosure} />}
         {crossing.requested === undefined ? null : <RequestedFormNote requested={crossing.requested} />}
-        {entry === undefined ? (
-          TEXT_KINDS.has(crossing.kind) ? <Muted>{t('tx.insp.drawer.notfound')}</Muted> : null
-        ) : (
-          <div>
-            <Heading look="sub">{t('tx.insp.drawer.probe')}</Heading>
-            <p><code className="vl-mono">{entry.probeText}</code></p>
-            <Heading look="sub">{t('tx.insp.drawer.derivation')}</Heading>
-            {/* The gate's own decision first: a refusal it made (budget, partner, policy) is not one the text alone shows here.
-                The cost is the row's, never a re-pricing here with the shipped schema (live-check bug 5). */}
-            {entry.decision.kind === 'refuse' ? (
-              <RefusalNote rule={entry.decision.rule} detail={entry.decision.detail} />
-            ) : derived === undefined ? null : derived.ok ? (
-              <p>
-                {t('tx.insp.drawer.uses', {
-                  label: t(`tx.label.${derived.typed.resultLabel}`),
-                  shape: describeShape(derived.typed.shape),
-                  cost: formatCost(cost),
-                })}
-              </p>
-            ) : (
-              <RefusalNote rule={derived.rule} detail={derived.detail} />
-            )}
-            {entry.answer === undefined ? (
-              <Muted>{t('tx.insp.drawer.noanswer')}</Muted>
-            ) : (
-              <div>
-                <Heading look="sub">{t('tx.insp.drawer.answer')}</Heading>
-                <p><strong>{entryAnswerText(entry)}</strong></p>
-                <Muted>{t('tx.insp.drawer.reveals')}</Muted>
-              </div>
-            )}
-          </div>
-        )}
+        <QuestionPart kind={crossing.kind} entry={props.entry} lookup={lookup} cost={cost} />
       </Nest>
     </aside>
+  );
+}
+
+/**
+ * The question part of the drawer: the transcript entry (the data owner's side), or the question this site sent and the
+ * answer it received (the asking side), with the ticket when it came from the row's own lookup (live check 3, N1).
+ */
+export function QuestionPart(props: { kind: Crossing['kind']; entry: TranscriptEntry | undefined; lookup: Lookup; cost: number }) {
+  const { row } = props.lookup;
+  const entry = props.entry ?? row?.entry;
+  const body = entry !== undefined ? <EntryView entry={entry} cost={props.cost} />
+    : row?.sent !== undefined ? <SentView sent={row.sent} />
+    : !TEXT_KINDS.has(props.kind) ? null
+    : props.lookup.error !== undefined ? <ErrorNote message={props.lookup.error} />
+    : <Muted>{t(props.lookup.loading ? 'tx.common.loading' : 'tx.insp.drawer.notfound')}</Muted>;
+  return (
+    <>
+      {row?.ticket === undefined ? null : <p>{t('tx.insp.drawer.ticket', { key: row.ticket })}</p>}
+      {body}
+    </>
+  );
+}
+
+function AnswerPart(props: { probeText: string; answer: TranscriptEntry['answer'] }) {
+  return props.answer === undefined ? (
+    <Muted>{t('tx.insp.drawer.noanswer')}</Muted>
+  ) : (
+    <div>
+      <Heading look="sub">{t('tx.insp.drawer.answer')}</Heading>
+      <p><strong>{entryAnswerText({ probeText: props.probeText, answer: props.answer })}</strong></p>
+      <Muted>{t('tx.insp.drawer.reveals')}</Muted>
+    </div>
+  );
+}
+
+/** The asking side's own question and the answer it received (live check 3, N1). It holds no gate decision of the owner's. */
+function SentView(props: { sent: NonNullable<RowEntry['sent']> }) {
+  return (
+    <div>
+      <Heading look="sub">{t('tx.insp.drawer.sent')}</Heading>
+      <p><code className="vl-mono">{props.sent.probeText}</code></p>
+      <AnswerPart probeText={props.sent.probeText} answer={props.sent.answer} />
+    </div>
+  );
+}
+
+function EntryView(props: { entry: TranscriptEntry; cost: number }) {
+  const { entry, cost } = props;
+  const derived = deriveAuto(entry.probeText);
+  return (
+    <div>
+      <Heading look="sub">{t('tx.insp.drawer.probe')}</Heading>
+      <p><code className="vl-mono">{entry.probeText}</code></p>
+      <Heading look="sub">{t('tx.insp.drawer.derivation')}</Heading>
+      {/* The gate's own decision first: a refusal it made (budget, partner, policy) is not one the text alone shows here.
+          The cost is the row's, never a re-pricing here with the shipped schema (live-check bug 5). */}
+      {entry.decision.kind === 'refuse' ? (
+        <RefusalNote rule={entry.decision.rule} detail={entry.decision.detail} />
+      ) : derived.ok ? (
+        <p>
+          {t('tx.insp.drawer.uses', {
+            label: t(`tx.label.${derived.typed.resultLabel}`),
+            shape: describeShape(derived.typed.shape),
+            cost: formatCost(cost),
+          })}
+        </p>
+      ) : (
+        <RefusalNote rule={derived.rule} detail={derived.detail} />
+      )}
+      <AnswerPart probeText={entry.probeText} answer={entry.answer} />
+    </div>
   );
 }
 

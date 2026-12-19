@@ -436,7 +436,7 @@ export const COPY = {
   'tx.pair.theirs': 'Partner',
   'tx.pair.confirm': 'The fingerprints match',
   'tx.pair.state.pending': 'Waiting for both sides to confirm',
-  'tx.pair.state.suspended': 'Paused',
+  'tx.pair.state.suspended': 'Removed', // live check 3, N4: `suspended` is only ever set by `partner.remove`
   'tx.pair.list': 'Partners of this site',
   'tx.pair.budget': 'Budget for this partner, all tickets together',
   'tx.pair.none': 'No partner yet.',
@@ -1036,6 +1036,20 @@ export const COPY = {
   // Inspector fixes after the live check (2026-12-18, live-check bug 6): the asking side's own question rows.
   'tx.insp.row.probe.sent': 'Question sent',
   'tx.insp.row.answer.received': 'Answer received',
+  // Live check 3 (2026-12-19), task fix-live3, N3: the vendor's panel for a question the customer refused when the rule is not
+  // known on this site (D-58; another partner's ticket, the budget). It read "Withheld ... Its cost still counts."; a refusal
+  // charges nothing (I-2).
+  'tx.panel.refused.unnamed': "The customer's side refused this question. A refused question costs nothing.",
+  // Task fix-live3, N1: the Inspector drawer finds a row's question with no ticket filter, and on the asking side.
+  'tx.insp.drawer.ticket': 'Ticket {key}',
+  'tx.insp.drawer.sent': 'Question, exactly as this site sent it',
+  // Task fix-live3, N5: the customer's policy card before consent is given (it is remembered per request in this browser).
+  'tx.portal.policy.press': 'Automatic answers start when you press "Allow questions under this policy".',
+  // Task fix-live3, N4: removing a partner (Partners tab), its Inspector row, and the customer's refused-question hint.
+  'tx.pair.remove': 'Remove partner',
+  'tx.pair.remove.confirm': 'Press again to remove it for good. It can then send nothing, and another partner can ask about its tickets.',
+  'tx.insp.row.removed': 'Partner removed by this site',
+  'tx.portal.bound': 'This request answers {partner} only. A Veil administrator can remove that partner under Partners.',
 } as const satisfies Record<string, string>;
 
 export type CopyId = keyof typeof COPY;
@@ -1084,6 +1098,30 @@ function fill(text: string, vars?: CopyVars): string {
 /** Look up a string and fill its {placeholders}. */
 export function t(id: CopyId, vars?: CopyVars): string {
   return fill(COPY[id], vars);
+}
+
+/**
+ * Strings that only the Veil page draws. They are kept out of `COPY` because `COPY` is one object, so every string in it ships
+ * in the issue panel's first download, and the panel is at its budget (scripts/check-bundles.mjs, D-243). Read with `tPage`.
+ * The panel never imports `tPage`, so it leaves this object out at build time. Reviewed like every other string: the copy
+ * tests read it too. New Veil-page-only wording goes here, not in `COPY`, until the panel's budget is re-measured.
+ */
+export const PAGE_COPY = {
+  // 2026-12-19 (owner approved, 14:00 IST): a display name for a paired site. It is a label on this site only, not an identity (I-7).
+  'tx.pair.name.label': 'Display name',
+  'tx.pair.name.save': 'Save name',
+  'tx.pair.name.hint': 'Shown on this site only. Veil does not check it; the fingerprint is what identifies a partner.',
+  'tx.pair.name.saved': 'Name saved. Other screens on this site use it now.',
+  'tx.pair.name.cleared': 'Name cleared.',
+  // A name with the short id beside it, where a reader needs the identity and not only the label (pickers, Inspector, export).
+  'tx.partner.withId': '{name} ({id})',
+} as const satisfies Record<string, string>;
+
+export type PageCopyId = keyof typeof PAGE_COPY;
+
+/** Look up a Veil-page string and fill its {placeholders}. */
+export function tPage(id: PageCopyId, vars?: CopyVars): string {
+  return fill(PAGE_COPY[id], vars);
 }
 
 /**

@@ -28,6 +28,7 @@ export * from './gate/labels';
 export * from './gate/presets';
 export * from './gate/schema';
 export * from './gate/ticks';
+export * from './identity/partner-name';
 export * from './identity/statement';
 export * from './licence/policy';
 export * from './ledger/ledger';

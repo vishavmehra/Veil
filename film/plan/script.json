@@ -1,6 +1,6 @@
 {
  "voice": "en-US-AndrewMultilingualNeural",
- "note": "Narration for the Veil film. Every claim is checked against docs/design-doc.md §9.5, §9.6, §11.4, §12.5, §22 and the wording in static/shared/copy.ts (gs.*, tx.bound.*). Lines with `if` are spoken only when that live slot was captured (plan/live.json). Lines with `unless` (one flag or a list) are spoken only when that slot (every slot listed) was NOT captured: each conditional beat has an honest fallback line of about the same length, so the cut holds 4:50 to 4:59 either way (timeline `pair`). scripts/claims.mjs fails on banned wording.",
+ "note": "Narration for the Veil film. Every claim is checked against docs/design-doc.md §9.5, §9.6, §11.4, §12.5, §22 and the wording in static/shared/copy.ts (gs.*, tx.bound.*). Lines with `if` are spoken only when that live slot was captured (plan/live.json). Lines with `unless` are spoken only when that slot (every slot listed) was NOT captured: each conditional beat has an honest fallback line of about the same length, so the cut holds 4:50 to 4:59 either way (timeline `pair`). scripts/claims.mjs fails on banned wording.",
  "lines": [
   {
    "id": "N01",
@@ -50,8 +50,8 @@
   {
    "id": "N09",
    "shot": "S03",
-   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks questions, with no language model at all.",
-   "rate": "-12%"
+   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks checklist questions. No language model wrote them.",
+   "rate": "-6%"
   },
   {
    "id": "N10",
@@ -99,48 +99,33 @@
    "text": "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file."
   },
   {
-   "id": "N16R",
-   "shot": "S08",
-   "text": "Priya can also ask from Rovo. The agent picks the next question, and Harbor's gate still decides.",
-   "if": "S08",
-   "rate": "-4%"
-  },
-  {
-   "id": "N16RF",
-   "shot": "R1",
-   "text": "The same agent is also declared as a Rovo agent, with two actions, behind the same gate.",
-   "unless": "S08",
-   "rate": "-3%"
-  },
-  {
-   "id": "N16A",
-   "shot": "AG",
-   "text": "The same agent is also declared for Rovo, with two actions, and as four MCP tools for outside AI agents.",
-   "unless": [
-    "S08",
-    "S18"
-   ]
-  },
-  {
-   "id": "N16A2",
-   "shot": "AG",
-   "text": "Each one is thin: it calls the same code as the issue panel, so every question still meets Harbor's gate.",
-   "unless": [
-    "S08",
-    "S18"
-   ]
-  },
-  {
    "id": "N16M",
    "shot": "S18",
-   "text": "Outside AI agents get the same gate: four tools on Atlassian's MCP server, to check, send and read typed answers.",
-   "if": "S18",
-   "rate": "+7%"
+   "text": "Outside AI agents reach the same gate through Atlassian's MCP endpoint.",
+   "if": "S18"
+  },
+  {
+   "id": "N16T",
+   "shot": "MT",
+   "text": "It checks two questions: the email one would be refused; the error count is free.",
+   "if": "S18"
+  },
+  {
+   "id": "N16H",
+   "shot": "MT",
+   "text": "Its first send names no partner, and is refused. The second names Harbor, and is answered.",
+   "if": "S18"
   },
   {
    "id": "N16MF",
    "shot": "M1",
    "text": "And four MCP tools let outside AI agents ask the same typed questions, behind the same gate.",
+   "unless": "S18"
+  },
+  {
+   "id": "N16A2",
+   "shot": "M1",
+   "text": "Each one is thin: it calls the same code as the issue panel, so every question still meets Harbor's gate.",
    "unless": "S18"
   },
   {
@@ -166,7 +151,7 @@
   {
    "id": "N21G",
    "shot": "S19",
-   "text": "With Teamwork Graph connected, the date is written there too, named for Daniel's request.",
+   "text": "Harbor has since connected Teamwork Graph, so each new verified date is also written there.",
    "if": "S19"
   },
   {
@@ -227,7 +212,7 @@
    "shot": "S14D",
    "text": "Open any row, and it is the record itself: the exact question, the field it used, its cost, and what crossed.",
    "unless": "S15",
-   "rate": "-3%"
+   "rate": "-6%"
   },
   {
    "id": "N30",

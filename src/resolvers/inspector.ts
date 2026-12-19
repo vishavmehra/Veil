@@ -8,11 +8,12 @@ import {
   type OrgId,
   type ResolverRequest,
   type ResolverResponse,
+  type TranscriptEntry,
 } from '@veil/core';
 import { sha256Hex } from '@veil/crypto';
 import type { Deps } from '../deps';
-import { isOrg, isScope, K } from '../state/keys';
-import { loadCrossings, loadTranscript } from '../state/records';
+import { isId, isOrg, isScope, K } from '../state/keys';
+import { loadAnswer, loadCrossings, loadOutProbe, loadProbe, loadTranscript } from '../state/records';
 
 /**
  * Which rows belong to one ticket (live-check bug 11). The refs of this partner's ledger entries on it hold every question
@@ -50,6 +51,14 @@ export async function inspectorTimeline(
   return { items, next: more && last !== undefined ? String(last.n + 1) : null };
 }
 
+/** A ticket's transcript chain. Refuses a chain that does not verify (AT-09). */
+async function verifiedTranscript(deps: Deps, scope: string): Promise<TranscriptEntry[]> {
+  const chain = await loadTranscript(deps, scope);
+  const check = verifyChain(chain, sha256Hex);
+  if (!check.ok) throw new Error(`inspector: the transcript does not verify at entry ${check.at}`);
+  return chain;
+}
+
 /** `inspector.export`: the transcript chain of a ticket. Refuses to export a chain that does not verify (AT-09). */
 export async function inspectorExport(
   deps: Deps,
@@ -58,8 +67,31 @@ export async function inspectorExport(
   if (!isOrg(req.partner) || !isScope(req.scope) || req.scope === 'relationship') {
     throw new Error('inspector: bad partner or scope');
   }
-  const chain = await loadTranscript(deps, req.scope);
-  const check = verifyChain(chain, sha256Hex);
-  if (!check.ok) throw new Error(`inspector: the transcript does not verify at entry ${check.at}`);
-  return chain;
+  return verifiedTranscript(deps, req.scope);
+}
+
+const keyOf = (scope: string): string => scope.slice('ticket:'.length);
+
+/**
+ * `inspector.entry` (live check 3, N1): one question row's question, by the row's id, whatever the Ticket key filter says.
+ * The data owner's record names the ticket, whose transcript holds the question as received, the gate's decision and the
+ * answer that left (the entry with the answer, when there are two). The asker's record holds its own question as sent; its
+ * answer is the typed value it received. A record of another partner gives nothing. Reads: one or two records, plus the
+ * ticket's transcript on the owner's side.
+ */
+export async function inspectorEntry(
+  deps: Deps,
+  req: ResolverRequest<'inspector.entry'>,
+): Promise<ResolverResponse<'inspector.entry'>> {
+  if (!isOrg(req.partner) || !isId(req.ref)) throw new Error('inspector: bad partner or row');
+  const rec = await loadProbe(deps, req.ref);
+  if (rec !== undefined && rec.partner === req.partner) {
+    const mine = (await verifiedTranscript(deps, rec.scope)).filter((e) => e.probeId === req.ref);
+    const entry = mine.find((e) => e.answer !== undefined) ?? mine[0];
+    return { ticket: keyOf(rec.scope), ...(entry === undefined ? {} : { entry }) };
+  }
+  const out = await loadOutProbe(deps, req.ref);
+  if (out === undefined || out.to !== req.partner) return {};
+  const answer = out.status === 'answered' ? (await loadAnswer(deps, req.ref))?.value : undefined;
+  return { ticket: keyOf(out.scope), sent: { probeText: out.probe.text, ...(answer === undefined ? {} : { answer }) } };
 }

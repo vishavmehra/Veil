@@ -86,8 +86,11 @@
    "label": {
     "site": "veil-partner.atlassian.net",
     "who": "Northwind · vendor",
-    "where": "Jira · issue panel · Diagnose"
-   }
+    "where": "Jira · issue panel · Diagnose · Harbor's site shows here as facadb16…"
+   },
+   "chips": [
+    "This partner, 4 of 64 used: spent on other tickets before this take"
+   ]
   },
   {
    "id": "I2",
@@ -109,17 +112,15 @@
     {
      "site": "veil-dev.atlassian.net",
      "who": "Harbor Bank",
-     "where": "questions arrive"
+     "where": "questions arrive · Northwind shows here as b1b729d5…"
     },
     {
      "site": "veil-partner.atlassian.net",
      "who": "Northwind",
-     "where": "answers arrive"
+     "where": "answers arrive as buckets: 0, 1 to 4, 5 or more"
     }
    ],
-   "chips": [
-    "Waits shortened"
-   ]
+   "chips": []
   },
   {
    "id": "S05",
@@ -131,7 +132,7 @@
    "label": {
     "site": "veil-partner.atlassian.net",
     "who": "Northwind · vendor",
-    "where": "Jira · issue panel · diagnosis"
+    "where": "Jira · issue panel · the likely cause, from three answers"
    }
   },
   {
@@ -152,6 +153,10 @@
      "if": "TWO_SITES"
     },
     {
+     "text": "Waits shortened",
+     "if": "TWO_SITES"
+    },
+    {
      "text": "Demo controls",
      "unless": "TWO_SITES"
     }
@@ -169,17 +174,21 @@
     {
      "site": "veil-dev.atlassian.net",
      "who": "Harbor Bank",
-     "where": "budget meter"
+     "where": "the question and its cost · b1b729d5… is Northwind"
     },
     {
      "site": "veil-partner.atlassian.net",
      "who": "Northwind",
-     "where": "Priya asks about a Secret value"
+     "where": "Priya asks about a Secret value · the draft box holds an earlier question"
     }
    ],
    "chips": [
     {
      "text": "Typing trimmed",
+     "if": "TWO_SITES"
+    },
+    {
+     "text": "Waits shortened",
      "if": "TWO_SITES"
     },
     {
@@ -205,128 +214,79 @@
    "music": "main"
   },
   {
-   "id": "S08",
+   "id": "S18",
    "kind": "live",
-   "slot": "S08",
-   "if": "S08",
-   "pre": 0.3,
-   "post": 1.6,
+   "slot": "S18K",
+   "if": "S18",
+   "pre": 0.2,
+   "post": 0.2,
    "music": "main",
    "label": {
     "site": "veil-partner.atlassian.net",
-    "who": "Northwind · vendor",
-    "where": "Rovo chat · Veil diagnosis agent"
-   },
-   "pair": "R1",
-   "chips": [
-    "Reply trimmed"
-   ]
-  },
-  {
-   "id": "R1",
-   "kind": "motion",
-   "comp": "Card",
-   "unless": "S08",
-   "pair": "S08",
-   "pre": 0.3,
-   "post": 0.8,
-   "music": "main",
-   "card": {
-    "kicker": "rovo:agent · Veil diagnosis agent",
-    "title": "The same agent, in Rovo",
-    "rows": [
-     {
-      "k": "veil-next-probe",
-      "v": "the next typed question, or a diagnosis",
-      "w": "pick"
-     },
-     {
-      "k": "veil-ask-probe",
-      "v": "sends it; Harbor's gate decides",
-      "w": "ask"
-     },
-     {
-      "k": "prompt",
-      "v": "“Never ask for file contents.”",
-      "w": "running"
-     }
-    ],
-    "note": "Declared in the app · not shown running in this film"
-   },
-   "if": "S18"
-  },
-  {
-   "id": "AG",
-   "kind": "motion",
-   "comp": "Card",
-   "unless": [
-    "S08",
-    "S18"
-   ],
-   "pair": [
-    "S08",
-    "S18"
-   ],
-   "pre": 0.3,
-   "post": 0.8,
-   "music": "main",
-   "card": {
-    "kicker": "rovo:agent · rovo:mcp · Veil diagnosis agent · Veil partner query",
-    "title": "Agents, through Rovo and MCP",
-    "rows": [
-     {
-      "k": "veil-next-probe",
-      "v": "the next typed question, or a diagnosis",
-      "w": "Rovo"
-     },
-     {
-      "k": "veil-ask-probe",
-      "v": "sends it; Harbor's gate decides",
-      "w": "actions"
-     },
-     {
-      "k": "four MCP tools",
-      "v": "check a probe · send a probe · list answers · verified dates",
-      "w": "MCP"
-     }
-    ],
-    "code": {
-     "text": "const { probeId } = await callResolver(deps, 'probe.send', { partner, text, schemaId, scope }, caller);",
-     "caption": "src/agent/mcp-tools.ts · the resolver table the issue panel calls",
-     "w": "thin"
-    },
-    "note": "Declared in the app · not shown running in this film"
+    "who": "Northwind · a scripted MCP client, standing in for an AI agent",
+    "where": "Atlassian's MCP endpoint · the client asks to sign in"
    }
   },
   {
-   "id": "S18",
-   "kind": "live",
-   "slot": "S18",
+   "id": "MT",
+   "kind": "motion",
+   "comp": "Card",
    "if": "S18",
-   "pair": "M1",
-   "pre": 0.3,
-   "post": 0.6,
+   "pre": 0.2,
+   "post": 0.3,
    "music": "main",
-   "label": {
-    "site": "veil-partner.atlassian.net",
-    "who": "Northwind · an outside AI agent",
-    "where": "Atlassian MCP server · Veil partner query tools"
-   },
-   "chips": [
-    "Client window cropped"
-   ]
+   "card": {
+    "kicker": "MCP · a scripted client, no model · 2026-12-19, 11:09 and 11:14 UTC",
+    "title": "Checked, sent, answered",
+    "rows": [
+     {
+      "k": "check-probe",
+      "v": "the email question: would be refused, it depends on a Sealed field",
+      "w": "email"
+     },
+     {
+      "k": "check-probe",
+      "v": "the count of server errors: released, Public, 0 bits",
+      "w": "free"
+     },
+     {
+      "k": "send-probe",
+      "v": "no partner named: refused, “name one partner” (the site lists two ids)",
+      "w": "partner"
+     },
+     {
+      "k": "send-probe",
+      "v": "partner Harbor, request SUPP-4: sent",
+      "w": "second"
+     },
+     {
+      "k": "list-answers",
+      "v": "the typed answer 0, at 0 bits, from Harbor's browser",
+      "w": "Harbor"
+     }
+    ],
+    "code": {
+     "text": "{\"ok\":false,\"error\":\"mcp: name one partner: b1b729d5…, facadb16…\"}",
+     "caption": "capture/mcp/transcript-take4.json · send-probe, 11:09:01 UTC · ids shortened",
+     "w": "partner"
+    },
+    "note": "From the client's transcripts · no tokens recorded"
+   }
   },
   {
    "id": "M1",
    "kind": "motion",
    "comp": "Card",
    "unless": "S18",
-   "pair": "S18",
+   "pair": [
+    "S18",
+    "MT"
+   ],
    "pre": 0.3,
    "post": 0.8,
    "music": "main",
    "card": {
-    "kicker": "rovo:mcp · Veil partner query · four tools",
+    "kicker": "MCP · Veil partner query · four tools",
     "title": "The same gate, for outside AI agents",
     "rows": [
      {
@@ -350,9 +310,13 @@
       "w": "verified"
      }
     ],
-    "note": "Declared in the app · an admin turns on exposure · not shown running in this film"
-   },
-   "if": "S08"
+    "note": "Declared in the app · an admin turns on exposure · not shown running in this film",
+    "code": {
+     "text": "const { probeId } = await callResolver(deps, 'probe.send', { partner, text, schemaId, scope }, caller);",
+     "caption": "src/agent/mcp-tools.ts · the resolver table the issue panel calls",
+     "w": "thin"
+    }
+   }
   },
   {
    "id": "act2",
@@ -372,8 +336,14 @@
    "label": {
     "site": "veil-dev.atlassian.net",
     "who": "Harbor Bank · customer",
-    "where": "Veil · ask for a verified date"
-   }
+    "where": "Veil · ask for a verified date · Northwind shows here as b1b729d5…"
+   },
+   "chips": [
+    {
+     "text": "Filmed before the support act · ticket SUPP-3",
+     "if": "TWO_SITES"
+    }
+   ]
   },
   {
    "id": "S10",
@@ -388,7 +358,11 @@
     "where": "Veil · prepare and send, in this browser"
    },
    "chips": [
-    "Proving sped up"
+    "Proving sped up",
+    {
+     "text": "Filmed before the support act · ticket SUPP-3",
+     "if": "TWO_SITES"
+    }
    ]
   },
   {
@@ -411,22 +385,31 @@
     "site": "veil-dev.atlassian.net",
     "who": "Harbor Bank · customer",
     "where": "the verified date, then its Jira comment on the request"
-   }
+   },
+   "chips": [
+    {
+     "text": "Filmed before the support act · ticket SUPP-3",
+     "if": "TWO_SITES"
+    }
+   ]
   },
   {
    "id": "S19",
    "kind": "live",
-   "slot": "S19",
+   "slot": "S19A",
    "if": "S19",
    "pair": "G1",
    "pre": 0.3,
-   "post": 1,
+   "post": 0.5,
    "music": "resolve",
    "label": {
-    "site": "veil-dev.atlassian.net",
-    "who": "Harbor Bank · customer",
-    "where": "Teamwork Graph · the verified date as an object"
-   }
+    "site": "admin.atlassian.com · veil-dev",
+    "who": "Harbor Bank · site admin",
+    "where": "Connected apps › Veil › Connections"
+   },
+   "chips": [
+    "App log, 10:21 UTC: graph.published for a later date (SUPP-5) · object not opened"
+   ]
   },
   {
    "id": "G1",

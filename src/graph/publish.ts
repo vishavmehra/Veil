@@ -54,7 +54,7 @@ export async function publishVerifiedBound(deps: Deps, b: VerifiedBound): Promis
     // The message names counts and field keys only (`graphPortFrom`); the object and the connection id are not in it.
     deps.log('graph.publish_failed', {
       partner: b.partner.id,
-      why: e instanceof Error ? e.message.slice(0, 300) : 'error',
+      why: e instanceof Error ? e.message.slice(0, 700) : 'error',
     });
   }
 }

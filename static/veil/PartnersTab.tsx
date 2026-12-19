@@ -11,6 +11,7 @@ import { usePoll } from '../shared/hooks';
 import { loadPartnerList, partnerRows, rowName } from '../shared/site-reads';
 import { rememberPartner } from '../shared/store';
 import { BudgetMeter, Button, Card, ErrorNote, Field, Fingerprint, Muted, Titled } from '../shared/ui';
+import { PartnerNameForm } from './PartnerNameForm';
 import { TrackRecord } from './TrackRecord';
 
 const STATE_TEXT: Record<Partner['state'] | 'unknown', CopyId | undefined> = {
@@ -36,6 +37,7 @@ export function PartnersTab() {
   const [joined, setJoined] = useState<Partner | undefined>(undefined);
   const [error, setError] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
+  const [removing, setRemoving] = useState<string | undefined>(undefined); // live check 3, N4: the second press removes
 
   // `domain` is the one the work was about, so a failed domain check can name it. Any other error is shown as it came.
   async function run(work: () => Promise<void>, domain = ''): Promise<void> {
@@ -157,13 +159,14 @@ export function PartnersTab() {
                   {stateText === undefined ? null : <span className="vl-muted">{t(stateText)}</span>}
                 </div>
                 <Fingerprint label={t('tx.pair.theirs')} value={p.fingerprint} />
+                <PartnerNameForm partner={p.id} name={p.name} onSaved={list.reload} />
                 {verified === undefined ? null : <Muted>{checkedLine(verified)}</Muted>}
                 {p.state === 'active' ? (
                   <div>
                     <BudgetMeter title={t('tx.pair.budget')} spent={p.budget.spentBits} budget={p.budget.budgetBits} />
                     <TrackRecord partner={p.id} />
                   </div>
-                ) : (
+                ) : p.state === 'pending' ? (
                   <div>
                     {lookup ? (
                       <div>
@@ -189,6 +192,27 @@ export function PartnersTab() {
                       }}
                     >
                       {byDomain ? t('tx.pair.domain.confirm') : t('tx.pair.confirm')}
+                    </Button>
+                  </div>
+                ) : null}
+                {p.state === 'suspended' || p.fingerprint === list.data?.fingerprint ? null : (
+                  <div>
+                    {removing === p.id ? <Muted>{t('tx.pair.remove.confirm')}</Muted> : null}
+                    <Button
+                      isDisabled={busy}
+                      aria-describedby={`vl-partner-${p.id}`}
+                      onClick={() => {
+                        if (removing !== p.id) {
+                          setRemoving(p.id);
+                          return;
+                        }
+                        void run(async () => {
+                          remember(await forgeInvoke('partner.remove', { partner: p.id }));
+                          setRemoving(undefined);
+                        });
+                      }}
+                    >
+                      {t('tx.pair.remove')}
                     </Button>
                   </div>
                 )}

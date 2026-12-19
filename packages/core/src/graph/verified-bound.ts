@@ -69,12 +69,13 @@ export interface GraphDocument {
    */
   associations: { lastUpdatedAt: string; set: [{ associationType: 'issueIdOrKeys'; values: [string] }] };
   /**
-   * `type.category` is left out on purpose: the document page writes it in lowercase (`"document"`) and the SDK's
-   * `DocumentCategory` type in uppercase (`'DOCUMENT'`), and it is optional in both. `mimeType` is optional, documented
-   * and says what the content is.
+   * `type.category` is required in practice although both the docs and the SDK mark it optional: on 2026-12-19 a live
+   * `setObjects` without it failed with "Instantiation of [...AtlassianDocumentType] value failed for JSON property
+   * category" (B-104). The value is the SDK's `DocumentCategory` spelling, which the package's own tests also use.
+   * `mimeType` is documented and says what the content is.
    */
   'atlassian:document': {
-    type: { mimeType: 'text/plain' };
+    type: { category: 'DOCUMENT'; mimeType: 'text/plain' };
     content: { mimeType: 'text/plain'; text: string };
   };
 }
@@ -119,7 +120,7 @@ export function verifiedBoundObject(f: VerifiedBoundFacts): GraphObjectResult {
         set: [{ associationType: 'issueIdOrKeys', values: [f.issueKey] }],
       },
       'atlassian:document': {
-        type: { mimeType: 'text/plain' },
+        type: { category: 'DOCUMENT', mimeType: 'text/plain' },
         content: { mimeType: 'text/plain', text: f.text },
       },
     },

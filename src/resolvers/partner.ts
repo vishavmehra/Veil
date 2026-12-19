@@ -4,8 +4,11 @@
 import {
   PAIRING_CODE_CHARS,
   PAIRING_CODE_TTL_MS,
+  PARTNER_NAME_MAX_CHARS,
+  cleanPartnerName,
   type OrgId,
   type Partner,
+  type PartnerSummary,
   type ResolverRequest,
   type ResolverResponse,
 } from '@veil/core';
@@ -131,7 +134,7 @@ export async function partnerJoin(
     throw new Error('pairing: already paired with this site');
   const partner: Partner = {
     id,
-    name: '',
+    name: existing?.name ?? '', // a name an administrator gave this pending partner survives a second join
     inboundUrl: req.inboundUrl,
     signKey,
     sealKey,
@@ -179,6 +182,61 @@ export async function partnerConfirm(
   return active;
 }
 
+/**
+ * `partner.remove` (live check 3, N4): this site's administrator removes a partner for good. A reinstalled partner site
+ * comes back with a new identity, and the tickets bound to the old one refused every question from the new pairing
+ * (SEC-02) with no way out. The partner becomes `suspended`: its envelopes are refused, nothing is sent to it, and it cannot
+ * be confirmed again. Its ticket bindings are deleted, so the next partner whose question verifies claims the ticket
+ * through the gate's own rule; the gate, the charges and the ledger are untouched, and its rows and spent bits stay. One
+ * Inspector row records it under that partner (I-3), local and free. Only this site's own bindings change: an asking site
+ * cannot rebind a data owner's ticket. Removing again changes nothing.
+ * ponytail: the bindings are found by listing every `bind:` key; an index per partner if a site ever has thousands.
+ */
+export async function partnerRemove(
+  deps: Deps,
+  req: ResolverRequest<'partner.remove'>,
+): Promise<ResolverResponse<'partner.remove'>> {
+  await requireAdmin(deps);
+  if (!isOrg(req.partner)) throw new Error('pairing: bad partner');
+  const partner = await getPartner(deps, req.partner);
+  if (partner === undefined) throw new Error('pairing: unknown partner');
+  if (partner.inboundUrl === LOOPBACK_URL) throw new Error("pairing: the guided demo's partner cannot be removed");
+  if (partner.state === 'suspended') return partner;
+  const removed: Partner = { ...partner, state: 'suspended' };
+  await putPartner(deps, removed);
+  const bound = (await deps.store.list<{ partner?: unknown }>(K.ticketPartnerPrefix)).filter((r) => r.value.partner === partner.id);
+  for (const r of bound) await deps.store.delete(r.key);
+  await recordCrossing(deps, partner.id, { kind: 'removed', ref: String(bound.length), costBits: 0 });
+  return removed;
+}
+
+const nameRefusal = (reason: 'too-long' | 'bad-characters'): string =>
+  reason === 'too-long'
+    ? `partner: the name can be at most ${PARTNER_NAME_MAX_CHARS} characters`
+    : 'partner: the name can have letters, numbers, spaces and punctuation only';
+
+/**
+ * `partner.setName` (owner approval 2026-12-19 14:00 IST, D-243): this site's administrator gives a paired site a display
+ * name, so screens say "Northwind" and not "b1b729d5…". Trimmed; an empty name clears it. It is a label on this site only
+ * (I-7): nobody checks it, the fingerprint is what identifies a partner, and it is not in anything signed. It is not a
+ * crossing either (I-3): nothing is sent to the partner, no ledger entry is written, no Inspector row. It changes only
+ * this site's own record of the partner, in any state. Same read-then-write of the whole record as `partner.confirm`.
+ */
+export async function partnerSetName(
+  deps: Deps,
+  req: ResolverRequest<'partner.setName'>,
+): Promise<ResolverResponse<'partner.setName'>> {
+  await requireAdmin(deps);
+  if (!isOrg(req.partner)) throw new Error('pairing: bad partner');
+  const cleaned = typeof req.name === 'string' ? cleanPartnerName(req.name) : ({ ok: false, reason: 'bad-characters' } as const);
+  if (!cleaned.ok) throw new Error(nameRefusal(cleaned.reason));
+  const partner = await getPartner(deps, req.partner);
+  if (partner === undefined) throw new Error('pairing: unknown partner');
+  const named: Partner = { ...partner, name: cleaned.name };
+  await putPartner(deps, named);
+  return summaryOf(deps, named);
+}
+
 // --- inbound pairing messages (called by the web trigger after envelope acceptance) ----------------------------------
 
 const keysOf = (
@@ -220,7 +278,7 @@ export async function handlePair(
   if (existing !== undefined && existing.state !== 'pending') return false;
   await putPartner(deps, {
     id: from,
-    name: '',
+    name: existing?.name ?? '', // as in `partner.join`: a given name survives a second pairing message
     ...keys,
     lastSeqIn: seq,
     lastSeqOut: existing?.lastSeqOut ?? 0,
@@ -271,6 +329,18 @@ export async function handleConfirm(
 
 // --- partner.list (owner approval 2026-12-17) ---------------------------------------------------------------------------
 
+/** One row of `partner.list`: the facts a person needs to compare and to budget, and no key, address or counter. */
+async function summaryOf(deps: Deps, p: Partner): Promise<PartnerSummary> {
+  const account = await loadAccount(deps, p.id, RELATIONSHIP);
+  return {
+    id: p.id,
+    name: p.name,
+    fingerprint: fingerprintOf(p.signKey, p.sealKey),
+    state: p.state,
+    budget: { budgetBits: account.budgetBits, spentBits: account.spentBits },
+  };
+}
+
 /**
  * `partner.list`: every partner this site knows, with the facts a person needs to compare and to budget. No key, no
  * address and no counter leaves: the keys are what the fingerprint is made from, and the fingerprint is all anyone
@@ -279,18 +349,7 @@ export async function handleConfirm(
 export async function partnerList(deps: Deps): Promise<ResolverResponse<'partner.list'>> {
   const me = await siteIdentity(deps);
   const known = await listPartners(deps);
-  const partners = await Promise.all(
-    known.map(async (p) => {
-      const account = await loadAccount(deps, p.id, RELATIONSHIP);
-      return {
-        id: p.id,
-        name: p.name,
-        fingerprint: fingerprintOf(p.signKey, p.sealKey),
-        state: p.state,
-        budget: { budgetBits: account.budgetBits, spentBits: account.spentBits },
-      };
-    }),
-  );
+  const partners = await Promise.all(known.map((p) => summaryOf(deps, p)));
   // P1 slip propagation: the bounds this site sent, for the supplier's own Schedule tab. Beside the rows (D-47).
   const sentBounds = (
     await Promise.all(

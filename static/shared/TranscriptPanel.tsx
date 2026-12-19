@@ -20,7 +20,7 @@ function verdictText(v: Verification): string {
   return t('tx.insp.verify.ok', { n: v.entries });
 }
 
-export function entryAnswerText(entry: TranscriptEntry): string {
+export function entryAnswerText(entry: Pick<TranscriptEntry, 'probeText' | 'answer'>): string {
   if (entry.answer === undefined) return '';
   const d = deriveAuto(entry.probeText);
   return d.ok ? formatAnswer(d.typed.shape, entry.answer, d.schema.dictionaries) : JSON.stringify(entry.answer);

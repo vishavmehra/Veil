@@ -177,9 +177,9 @@ export const Model: React.FC<P> = ({ shot }) => {
         <span style={{ ...code(22, C.mute), opacity: prog(f, 20, 12) }}>{"type GatedHistory = readonly GatedAnswer[]"}</span>
       </div>
       <div style={{ position: "absolute", left: 200, top: 860, width: 1520 }}>
-        <Fine o={prog(f, never + 6, 12)}>{FLAGS.S08 || FLAGS.S18
-          ? "The Diagnose panel in this film uses no model. Through Rovo or MCP, Veil's tools return questions and typed answers, never file content."
-          : "When an outside model is used, ticket text and answers are sent to it. In this film no model is in use."}</Fine>
+        <Fine o={prog(f, never + 6, 12)}>{FLAGS.S18
+          ? "In this film no model answered a step. Through MCP, Veil's tools return verdicts and typed answers, never file content."
+          : "When an outside model is used, ticket text and answers are sent to it. In this film no model answered a step."}</Fine>
       </div>
     </AbsoluteFill>
   );
@@ -315,7 +315,7 @@ export const Card: React.FC<P> = ({ shot }) => {
       <div style={{ position: "absolute", left: 200, top: 220, opacity: prog(f, 2, 14) }}><Serif size={88}>{fill(c.title)}</Serif></div>
       <div style={{ position: "absolute", left: 200, top: 400, width: 1520, display: "flex", flexDirection: "column" }}>
         {c.rows.map((r, i) => (
-          <div key={r.k} style={{ display: "flex", gap: 40, alignItems: "baseline", padding: "18px 0", borderTop: `1px solid ${C.rule}`, opacity: 0.14 + 0.86 * prog(f, at[i] - 3, 10) }}>
+          <div key={i} style={{ display: "flex", gap: 40, alignItems: "baseline", padding: "18px 0", borderTop: `1px solid ${C.rule}`, opacity: 0.14 + 0.86 * prog(f, at[i] - 3, 10) }}>
             <div style={{ width: 380, flexShrink: 0 }}><span style={code(24, C.paper)}>{fill(r.k)}</span></div>
             <Sans size={32} color={C.paper}>{fill(r.v)}</Sans>
           </div>

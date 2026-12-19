@@ -4,7 +4,7 @@
 // Without --slip: S09, S10, S11 (and S11G, the comment held longer). With --slip (the day after the slip task was added and the daily check has run): S13L, S13R.
 import fs from "node:fs";
 import path from "node:path";
-import { click, FILM, find, front, hold, mark, runTake, step, still, tx, typeInto, url, waitText } from "./lib.mjs";
+import { center, choosePartner, click, FILM, find, front, hold, mark, runTake, step, still, tx, typeInto, url, waitText } from "./lib.mjs";
 
 const URLS = JSON.parse(fs.readFileSync(path.join(FILM, "plan", "shots.json"), "utf8")).urls;
 // The steps the film says aloud (N20, N22): the take waits for exactly these, so a different step stops it for a look.
@@ -18,12 +18,16 @@ await runTake(slip ? "slip" : "date", ["dev", "partner"], async (take, T) => {
     // then proves again on its own Schedule tab (the split shot S13: S13L Northwind, S13R Harbor).
     await dev.goto(url(URLS.devVeilPage, T), { waitUntil: "domcontentloaded" });
     await step(take, "Harbor Schedule tab", () => click(dev, tx("tx.nav.schedule"), 60000));
+    await step(take, "Harbor picks Northwind", () => choosePartner(dev, T.northwindOnDev));
+    await center(dev, (fr) => fr.locator('section[aria-labelledby="sch-received-h"]'), "start");
     await partner.goto(url(URLS.partnerSlipIssue, T), { waitUntil: "domcontentloaded" });
     await step(take, "slip issue", () => waitText(partner, T.slipSummary, 60000));
     mark(take, "S13", "start", "the blocking task in Jira");
     await hold(take, 4.5);
     await partner.goto(url(URLS.partnerVeilPage, T), { waitUntil: "domcontentloaded" });
     await step(take, "Northwind Schedule tab", () => click(partner, tx("tx.nav.schedule"), 60000));
+    await step(take, "Northwind picks Harbor", () => choosePartner(partner, T.harborOnPartner));
+    await center(partner, (fr) => fr.locator('section[aria-labelledby="sch-send-h"]'), "start");
     await step(take, "refresh due", () => waitText(partner, tx("tx.bound.supplier.pending"), 30000));
     await hold(take, 2);
     await step(take, "Prepare and send", () => click(partner, tx("tx.bound.start")));
@@ -38,7 +42,12 @@ await runTake(slip ? "slip" : "date", ["dev", "partner"], async (take, T) => {
   await partner.goto(url(URLS.partnerVeilPage, T), { waitUntil: "domcontentloaded" });
   await dev.goto(url(URLS.devVeilPage, T), { waitUntil: "domcontentloaded" });
   await step(take, "Harbor Schedule tab", () => click(dev, tx("tx.nav.schedule"), 60000));
+  // The picker starts on its first entry (a removed partner or the guided demo's loopback): choose Northwind, unfilmed.
+  await step(take, "Harbor picks Northwind", () => choosePartner(dev, T.northwindOnDev));
+  await hold(take, 1);
   mark(take, "S09", "start");
+  await hold(take, 1);
+  await step(take, "issue key", () => typeInto(dev, tx("tx.bound.issue"), T.requestKey, take));
   await step(take, "milestone", () => typeInto(dev, tx("tx.bound.milestone"), T.milestone, take));
   await step(take, "ask for a verified date", () => click(dev, tx("tx.bound.request")));
   await step(take, "request sent", () => waitText(dev, tx("tx.bound.requested"), 30000));
@@ -47,15 +56,27 @@ await runTake(slip ? "slip" : "date", ["dev", "partner"], async (take, T) => {
 
   await front(take, "partner");
   await step(take, "Northwind Schedule tab", () => click(partner, tx("tx.nav.schedule"), 60000));
+  await step(take, "Northwind picks Harbor", () => choosePartner(partner, T.harborOnPartner));
+  await center(partner, (fr) => fr.locator('section[aria-labelledby="sch-send-h"]'), "start");
   mark(take, "S10", "start");
+  await hold(take, 1);
+  // The supplier card's own milestone box (the "Ask for a date" card above has one with the same label).
+  await step(take, "supplier milestone", async () => {
+    const box = await find(partner, (fr) => fr.locator('section[aria-labelledby="sch-send-h"] input[type=text]'), 10000);
+    if (!box) return false;
+    if ((await box.inputValue()) === "") await box.pressSequentially(T.milestone, { delay: 40 });
+    return true;
+  });
   await step(take, "Prepare and send", () => click(partner, tx("tx.bound.start")));
   await step(take, "sent", () => waitText(partner, tx("tx.bound.sent.value", { b: FACTS.boundBefore }), 240000));
+  console.log(`[date] T_send (Sent: within ${FACTS.boundBefore} working days. on screen): ${new Date().toISOString()}`);
   await hold(take, 2);
   mark(take, "S10", "end");
 
   mark(take, "S11", "start");
   await front(take, "dev");
   await step(take, "verified at Harbor", () => waitText(dev, tx("tx.bound.verified", { b: FACTS.boundBefore }), 120000));
+  await center(dev, (fr) => fr.getByText(tx("tx.bound.verified", { b: FACTS.boundBefore })));
   await hold(take, 3.5);
   await still(take, "dev", "P03");
   await dev.goto(`https://${T.devSite}/browse/${encodeURIComponent(T.requestKey)}`, { waitUntil: "domcontentloaded" });

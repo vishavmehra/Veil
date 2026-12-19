@@ -1,18 +1,19 @@
-// Honesty check for the film (invariant I-7). Fails when narration, timeline text, the shot list or any motion-graphic
-// source uses a banned claim, or when a line names a feature whose live slot is conditional without that condition.
+// Honesty check for the film (invariant I-7). Fails when narration (script.json and the rendered audio/vo-lines.json),
+// timeline text (captions, labels, chips, cards), the shot list or any motion-graphic source uses a banned claim, or when a
+// line names a feature whose live slot is conditional without that condition. "Rovo", in any case, is banned outright:
+// it is not available on our sites, so the film neither names it nor says it is missing (owner, 2026-12-19).
 //   node scripts/claims.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const BANNED = [/zero[- ]leakage/i, /tamper[- ]?proof/i, /proves? delivery/i, /\bguaranteed\b/i, /\b(never|can ?not|can't|can never|could never|will never|won't)\s+(be\s+)?leak(s|ed)?\b/i, /\btrustless\b/i,
-  /\bblockchain\b/i, /100\s?% safe/i, /\bunhackable\b/i, /\bbullet-?proof\b/i, /\bfully secure\b/i, /\bproduction[- ]ready\b/i];
+  /rovo/i, /\bblockchain\b/i, /100\s?% safe/i, /\bunhackable\b/i, /\bbullet-?proof\b/i, /\bfully secure\b/i, /\bproduction[- ]ready\b/i];
 // A word that may be said only when a live slot proves it (plan/live.json flag), or in a fallback line that is spoken only
 // when that slot was NOT captured ("unless": flag) and says plainly that it is not shown: in the line itself, or on the
 // fallback shot the line is spoken over (a card's `note` or a live shot's chips, on screen for the whole shot).
 const NOT_SHOWN = /\bnot shown\b/i;
 const NEEDS = [
-  { re: /\bRovo\b/, flag: "S08" },
   { re: /\bMCP\b/, flag: "S18" },
   { re: /\bTeamwork Graph\b/i, flag: "S19" },
   { re: /\bConfluence\b/, flag: "S17" },
@@ -54,6 +55,8 @@ const walk = (v, where) => {
 };
 walk(JSON.parse(fs.readFileSync("plan/timeline.json", "utf8")), "timeline");
 walk(JSON.parse(fs.readFileSync("plan/shots.json", "utf8")), "shots");
+// The narration as rendered: a line removed from script.json can linger in vo-lines.json.
+walk(JSON.parse(fs.readFileSync("audio/vo-lines.json", "utf8")).lines.map((l) => ({ id: l.id, text: l.text })), "vo-lines");
 const src = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? src(path.join(dir, e.name)) : /\.(tsx?|mjs)$/.test(e.name) ? [path.join(dir, e.name)] : []));
 for (const file of src("src")) {
   const text = fs.readFileSync(file, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");

@@ -166,3 +166,50 @@ describe('what waking costs', () => {
     expect(loads).toEqual([0]);
   });
 });
+
+// Live check 3 (2026-12-19), N2: a touch less than POLL_WAKE_AFTER_MS after the last load was dropped, and the backoff timer
+// (up to 60 s) kept running: one AT-10 run took 66 s. The touch now brings the next load to the moment the guard ends.
+describe('a touch soon after a load is kept for when the guard ends (live check 3, N2)', () => {
+  it('a touch 3 s after a load brings the next load to 10 s after it, and restarts the backoff', async () => {
+    const { loads, stop } = poll();
+    await at(185_000); // last load at 182 s, the next not before 242 s
+    input();
+    await at(182_000 + POLL_WAKE_AFTER_MS - 1);
+    expect(loads.at(-1)).toBe(182_000);
+    await at(182_000 + POLL_WAKE_AFTER_MS);
+    expect(loads.at(-1)).toBe(182_000 + POLL_WAKE_AFTER_MS);
+    await at(182_000 + POLL_WAKE_AFTER_MS + 4000);
+    expect(loads.at(-1)).toBe(182_000 + POLL_WAKE_AFTER_MS + 4000); // 2 s interval doubled once, not 60 s
+    stop();
+  });
+
+  it('a touch while a load is under way is kept too', async () => {
+    const loads: number[] = [];
+    const slow = (): Promise<string> => {
+      loads.push(Date.now() - T0);
+      return new Promise((resolve) => { setTimeout(() => { resolve('same'); }, 1500); });
+    };
+    const stop = startPoll(() => slow, 2000, { data: () => undefined, error: () => undefined });
+    await at(100_000);
+    const seen = loads.length;
+    for (let t = 100_000; loads.length === seen; t += 100) await at(t); // until the next load begins
+    const last = loads.at(-1) ?? 0;
+    input(); // that load is still running
+    await at(last + POLL_WAKE_AFTER_MS - 1);
+    expect(loads.at(-1)).toBe(last);
+    await at(last + POLL_WAKE_AFTER_MS);
+    expect(loads.at(-1)).toBe(last + POLL_WAKE_AFTER_MS);
+    stop();
+  });
+
+  it('a touch never brings a load sooner than the guard, and nobody touching changes nothing', async () => {
+    const { loads, stop } = poll();
+    await at(14_500); // loads at 0, 2, 6 and 14 s
+    input();
+    await at(14_000 + POLL_WAKE_AFTER_MS - 1);
+    expect(loads).toEqual([0, 2000, 6000, 14_000]);
+    await at(30_000);
+    expect(loads).toEqual([0, 2000, 6000, 14_000, 14_000 + POLL_WAKE_AFTER_MS, 28_000]);
+    stop();
+  });
+});

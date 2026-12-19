@@ -17,6 +17,12 @@
 // documented resolvers: `agent.claim`. Its request holds the person's sentence and a schema id, nothing else.
 // One name was added on 2026-12-18 for the least-disclosure request (design-doc §8.2, probe-language §9; owner approved
 // 2026-12-18): `probe.askCheaper`. Its request holds a probe id and a ticket scope, nothing else.
+// One name was added on 2026-12-19 by task fix-live3 (live check 3, N1; owner approval for new resolvers, 2026-12-18):
+// `inspector.entry`, the Inspector drawer's question looked up by the row's own id. Its request holds a partner id and a row id.
+// One more on 2026-12-19 by task fix-live3 (live check 3, N4): `partner.remove`, the data owner's administrator removes a
+// partner for good and releases the tickets bound to it. Its request holds a partner id.
+// One more on 2026-12-19 (owner approval, 14:00 IST, "do it"): `partner.setName`, an administrator gives a paired site a display
+// name. A label on this site only (I-7); nothing crosses and nothing signed carries it. Its request holds a partner id and the text.
 //
 // Rule (§4.1): no request type carries file bytes, a `RecordRow` or an opaque value. Requests hold ids, probe
 // text, bounded answer values, hashes and numbers only. The contract test that checks this imports `ResolverTable`.
@@ -68,7 +74,10 @@ export interface Crossing {
     | 'completion-rejected' | 'closure-rejected'
     // 'cheaper-request': least-disclosure request (owner approval 2026-12-18). The data owner asked the asker to send a
     // cheaper form of the question `ref` names; sent by the owner, received by the asker. 0 bits on both sides.
-    | 'cheaper-request';
+    | 'cheaper-request'
+    // 'removed' (live check 3, N4): this site's administrator removed the partner (`partner.remove`); `ref` is how many of
+    // this site's tickets it released. Local to this site: nothing is sent, nothing is charged.
+    | 'removed';
   ref: string; // probeId, proofId, head size, or for a disclosure the position of the event
   costBits: number; // 0 for refusals and public probes
   rule?: RefusalRule; // set when kind is 'refusal'
@@ -215,6 +224,18 @@ export type AgentProviderName = 'none' | 'claude' | 'nebius' | 'meta' | 'rovo';
  */
 export type AgentStandby = Exclude<AgentProviderName, 'none'>;
 
+/**
+ * `inspector.entry` (live check 3, N1): what this site holds about one question row, found by the row's own id, so the
+ * Inspector's drawer needs no ticket filter. The data owner's side: the ticket and its transcript entry for the question
+ * (the one with the answer, when one left). The asking side, which keeps no transcript: the ticket, its own question as it
+ * sent it, and the answer it received. Empty for an id that is neither, or that belongs to another partner.
+ */
+export interface RowEntry {
+  ticket?: string; // the issue key
+  entry?: TranscriptEntry;
+  sent?: { probeText: string; answer?: AnswerValue };
+}
+
 /** Fields with no content, for resolvers that take nothing. */
 type Empty = Record<string, never>;
 
@@ -247,6 +268,8 @@ export interface ResolverTable {
   'schedule.commit': { req: { snapshotId: string }; res: { head: Head; inclusion: InclusionProof } };
   'schedule.refresh': { req: { snapshotId: string; unchanged: true }; res: Ok };
   'inspector.export': { req: { partner: OrgId; scope: string }; res: TranscriptEntry[] };
+  // `ref` is the row's own id: a question's id (live check 3, N1).
+  'inspector.entry': { req: { partner: OrgId; ref: string }; res: RowEntry };
   // Design-doc §14.2 and §15. The same chain, signed by this site's key, with the closing record when the exchange is closed.
   'inspector.exportSigned': { req: { partner: OrgId; scope: string }; res: SignedTranscript };
   // Data owner: records where the chain ends in this site's witness log and tells the asker. Closing again changes nothing
@@ -304,6 +327,10 @@ export interface ResolverTable {
   'partner.join': { req: { code: string; inboundUrl: string }; res: Partner };
   'partner.confirm': { req: { partner: OrgId; domain?: string }; res: Partner };
   'partner.list': { req: Empty; res: PartnerList };
+  // Live check 3, N4: an administrator removes a partner for good (state `suspended`) and releases its ticket bindings.
+  'partner.remove': { req: { partner: OrgId }; res: Partner };
+  // 2026-12-19: a display name for a paired site, set by an administrator. '' clears it. Returns the row `partner.list` now shows.
+  'partner.setName': { req: { partner: OrgId; name: string }; res: PartnerSummary };
   // `scope` (live-check bug 11): a ticket's scope; only that ticket's rows, filtered before paging.
   'inspector.timeline': { req: { partner: OrgId; cursor: string | null; scope?: string }; res: CrossingPage };
   // DOC-GAP: the shape of a diagnosis is not defined yet (design-doc §A8: every sentence cites answers).
@@ -347,6 +374,7 @@ const NAME_TABLE: Record<ResolverName, true> = {
   'schedule.commit': true,
   'schedule.refresh': true,
   'inspector.export': true,
+  'inspector.entry': true,
   'inspector.exportSigned': true,
   'inspector.close': true,
   'schedule.exportDate': true,
@@ -361,6 +389,8 @@ const NAME_TABLE: Record<ResolverName, true> = {
   'partner.join': true,
   'partner.confirm': true,
   'partner.list': true,
+  'partner.remove': true,
+  'partner.setName': true,
   'inspector.timeline': true,
   'agent.next': true,
   'agent.claim': true,

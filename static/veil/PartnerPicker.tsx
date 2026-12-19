@@ -1,37 +1,13 @@
-// Choose one of the partners this site has paired with, or add one by id. The list is what `partner.list` returns; the
-// browser also remembers it (static/shared/store.ts) so a screen has something to show before the backend answers and
-// when it cannot.
-import { useEffect, useState } from 'react';
-import { forgeInvoke } from '../shared/bridge';
+// Choose one of the partners this site has paired with, or add one by id. The list comes from `usePartners`
+// (static/shared/partners.ts): what `partner.list` returns, and the browser's remembered copy until it answers.
+import { useState } from 'react';
 import { t } from '../shared/copy';
-import { partnerName } from '../shared/format';
-import { loadPartnerList, partnersFrom } from '../shared/site-reads';
-import { knownPartners, rememberPartner, rememberPartnerId } from '../shared/store';
-import type { KnownPartner } from '../shared/store';
+import { partnerOptionText } from '../shared/format';
+import { usePartners } from '../shared/partners';
+import { rememberPartnerId } from '../shared/store';
 import { Button, Field } from '../shared/ui';
 
-export function usePartners(): { partners: KnownPartner[]; refresh: () => void } {
-  const [partners, setPartners] = useState<KnownPartner[]>(() => knownPartners());
-  useEffect(() => {
-    let alive = true;
-    loadPartnerList(forgeInvoke).then(
-      (list) => {
-        // The backend's list is the record. It is shown as it came, so a frame that cannot keep `localStorage` still lists
-        // its partners; remembering it is only so the next screen has something to show before the backend answers.
-        const merged = partnersFrom(list, knownPartners());
-        for (const p of merged) rememberPartner(p);
-        if (alive) setPartners(merged);
-      },
-      () => {
-        /* outside Forge or the backend is unreachable: the remembered list stands, and the id field still works */
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return { partners, refresh: () => { setPartners(knownPartners()); } };
-}
+export { usePartners };
 
 export function PartnerPicker(props: { value: string | undefined; onChange: (id: string | undefined) => void }) {
   const { partners, refresh } = usePartners();
@@ -46,7 +22,7 @@ export function PartnerPicker(props: { value: string | undefined; onChange: (id:
         <Field label={t('tx.insp.partner')}>
           <select value={current ?? ''} onChange={(e) => { props.onChange(e.target.value); }}>
             {partners.map((p) => (
-              <option key={p.id} value={p.id}>{partnerName(p.id, partners)}</option>
+              <option key={p.id} value={p.id}>{partnerOptionText(p.id, partners)}</option>
             ))}
           </select>
         </Field>

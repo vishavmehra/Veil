@@ -4,7 +4,7 @@
  "rate": "+3%",
  "pitch": "-2Hz",
  "sampleRate": 48000,
- "totalSeconds": 319.15,
+ "totalSeconds": 308.74,
  "lines": [
   {
    "id": "N01",
@@ -876,149 +876,149 @@
   {
    "id": "N09",
    "shot": "S03",
-   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks questions, with no language model at all.",
-   "seconds": 9.63,
-   "wpm": 174,
+   "text": "At Northwind, Priya never gets the file, so it never sits in her support desk. She gets an agent that asks checklist questions. No language model wrote them.",
+   "seconds": 9.78,
+   "wpm": 172,
    "words": [
     {
      "text": "At",
-     "start": 0.004,
-     "end": 0.103
+     "start": 0.006,
+     "end": 0.099
     },
     {
      "text": "Northwind",
-     "start": 0.103,
-     "end": 0.785
+     "start": 0.099,
+     "end": 0.724
     },
     {
      "text": "Priya",
-     "start": 1.083,
-     "end": 1.424
+     "start": 1.004,
+     "end": 1.363
     },
     {
      "text": "never",
-     "start": 1.424,
-     "end": 1.737
+     "start": 1.363,
+     "end": 1.682
     },
     {
      "text": "gets",
-     "start": 1.737,
-     "end": 1.921
+     "start": 1.682,
+     "end": 1.868
     },
     {
      "text": "the",
-     "start": 1.921,
-     "end": 2.006
+     "start": 1.881,
+     "end": 1.974
     },
     {
      "text": "file",
-     "start": 2.006,
-     "end": 2.475
+     "start": 1.974,
+     "end": 2.453
     },
     {
      "text": "so",
-     "start": 2.93,
-     "end": 3.086
+     "start": 2.759,
+     "end": 2.932
     },
     {
      "text": "it",
-     "start": 3.086,
-     "end": 3.157
+     "start": 2.932,
+     "end": 3.025
     },
     {
      "text": "never",
-     "start": 3.157,
-     "end": 3.541
+     "start": 3.025,
+     "end": 3.357
     },
     {
      "text": "sits",
-     "start": 3.541,
-     "end": 3.81
+     "start": 3.357,
+     "end": 3.637
     },
     {
      "text": "in",
-     "start": 3.825,
-     "end": 3.881
+     "start": 3.637,
+     "end": 3.69
     },
     {
      "text": "her",
-     "start": 3.896,
-     "end": 4.038
+     "start": 3.703,
+     "end": 3.81
     },
     {
      "text": "support",
-     "start": 4.038,
-     "end": 4.521
+     "start": 3.81,
+     "end": 4.235
     },
     {
      "text": "desk",
-     "start": 4.521,
-     "end": 5.075
+     "start": 4.235,
+     "end": 4.74
     },
     {
      "text": "She",
-     "start": 5.383,
-     "end": 5.525
+     "start": 5.046,
+     "end": 5.152
     },
     {
      "text": "gets",
-     "start": 5.525,
-     "end": 5.682
+     "start": 5.152,
+     "end": 5.299
     },
     {
      "text": "an",
-     "start": 5.682,
-     "end": 5.852
+     "start": 5.299,
+     "end": 5.432
     },
     {
      "text": "agent",
-     "start": 5.866,
-     "end": 6.321
+     "start": 5.445,
+     "end": 5.897
     },
     {
      "text": "that",
-     "start": 6.321,
-     "end": 6.491
+     "start": 5.897,
+     "end": 6.203
     },
     {
      "text": "asks",
-     "start": 6.506,
-     "end": 6.861
+     "start": 6.216,
+     "end": 6.615
+    },
+    {
+     "text": "checklist",
+     "start": 6.628,
+     "end": 7.12
     },
     {
      "text": "questions",
-     "start": 6.861,
-     "end": 7.741
+     "start": 7.12,
+     "end": 7.838
     },
     {
-     "text": "with",
-     "start": 7.997,
-     "end": 8.153
-    },
-    {
-     "text": "no",
-     "start": 8.168,
-     "end": 8.423
+     "text": "No",
+     "start": 8.251,
+     "end": 8.384
     },
     {
      "text": "language",
-     "start": 8.437,
-     "end": 8.878
+     "start": 8.384,
+     "end": 8.743
     },
     {
      "text": "model",
-     "start": 8.878,
-     "end": 9.204
+     "start": 8.743,
+     "end": 9.182
     },
     {
-     "text": "at",
-     "start": 9.204,
-     "end": 9.261
+     "text": "wrote",
+     "start": 9.195,
+     "end": 9.434
     },
     {
-     "text": "all",
-     "start": 9.261,
-     "end": 9.56
+     "text": "them",
+     "start": 9.434,
+     "end": 9.687
     }
    ]
   },
@@ -1975,299 +1975,333 @@
    ]
   },
   {
-   "id": "N16R",
-   "shot": "S08",
-   "text": "Priya can also ask from Rovo. The agent picks the next question, and Harbor's gate still decides.",
-   "seconds": 5.97,
-   "wpm": 171,
+   "id": "N16M",
+   "shot": "S18",
+   "text": "Outside AI agents reach the same gate through Atlassian's MCP endpoint.",
+   "seconds": 5.15,
+   "wpm": 128,
    "words": [
     {
-     "text": "Priya",
-     "start": 0.004,
-     "end": 0.186
-    },
-    {
-     "text": "can",
-     "start": 0.186,
-     "end": 0.291
-    },
-    {
-     "text": "also",
-     "start": 0.291,
-     "end": 0.629
-    },
-    {
-     "text": "ask",
-     "start": 0.629,
-     "end": 0.929
-    },
-    {
-     "text": "from",
-     "start": 0.942,
-     "end": 1.124
-    },
-    {
-     "text": "Rovo",
-     "start": 1.137,
-     "end": 1.593
-    },
-    {
-     "text": "The",
-     "start": 2.009,
-     "end": 2.061
-    },
-    {
-     "text": "agent",
-     "start": 2.074,
-     "end": 2.543
-    },
-    {
-     "text": "picks",
-     "start": 2.543,
-     "end": 2.869
-    },
-    {
-     "text": "the",
-     "start": 2.882,
-     "end": 2.96
-    },
-    {
-     "text": "next",
-     "start": 2.96,
-     "end": 3.22
-    },
-    {
-     "text": "question",
-     "start": 3.22,
-     "end": 3.702
-    },
-    {
-     "text": "and",
-     "start": 4.132,
-     "end": 4.197
-    },
-    {
-     "text": "Harbor's",
-     "start": 4.197,
-     "end": 4.588
-    },
-    {
-     "text": "gate",
-     "start": 4.588,
-     "end": 4.861
-    },
-    {
-     "text": "still",
-     "start": 4.874,
-     "end": 5.173
-    },
-    {
-     "text": "decides",
-     "start": 5.173,
-     "end": 5.916
-    }
-   ]
-  },
-  {
-   "id": "N16RF",
-   "shot": "R1",
-   "text": "The same agent is also declared as a Rovo agent, with two actions, behind the same gate.",
-   "seconds": 5.73,
-   "wpm": 178,
-   "words": [
-    {
-     "text": "The",
-     "start": 0,
-     "end": 0.068
-    },
-    {
-     "text": "same",
-     "start": 0.08,
-     "end": 0.351
-    },
-    {
-     "text": "agent",
-     "start": 0.351,
-     "end": 0.776
-    },
-    {
-     "text": "is",
-     "start": 0.905,
-     "end": 1.008
-    },
-    {
-     "text": "also",
-     "start": 1.021,
-     "end": 1.369
-    },
-    {
-     "text": "declared",
-     "start": 1.369,
-     "end": 1.91
-    },
-    {
-     "text": "as",
-     "start": 1.923,
-     "end": 2.065
-    },
-    {
-     "text": "a",
-     "start": 2.065,
-     "end": 2.091
-    },
-    {
-     "text": "Rovo",
-     "start": 2.104,
-     "end": 2.671
-    },
-    {
-     "text": "agent",
-     "start": 2.671,
-     "end": 3.07
-    },
-    {
-     "text": "with",
-     "start": 3.315,
-     "end": 3.482
-    },
-    {
-     "text": "two",
-     "start": 3.482,
-     "end": 3.792
-    },
-    {
-     "text": "actions",
-     "start": 3.792,
-     "end": 4.449
-    },
-    {
-     "text": "behind",
-     "start": 4.642,
-     "end": 4.99
-    },
-    {
-     "text": "the",
-     "start": 4.99,
-     "end": 5.042
-    },
-    {
-     "text": "same",
-     "start": 5.055,
-     "end": 5.39
-    },
-    {
-     "text": "gate",
-     "start": 5.39,
-     "end": 5.776
-    }
-   ]
-  },
-  {
-   "id": "N16A",
-   "shot": "AG",
-   "text": "The same agent is also declared for Rovo, with two actions, and as four MCP tools for outside AI agents.",
-   "seconds": 7.05,
-   "wpm": 170,
-   "words": [
-    {
-     "text": "The",
-     "start": 0.007,
-     "end": 0.08
-    },
-    {
-     "text": "same",
-     "start": 0.08,
-     "end": 0.347
-    },
-    {
-     "text": "agent",
-     "start": 0.347,
-     "end": 0.687
-    },
-    {
-     "text": "is",
-     "start": 0.699,
-     "end": 0.796
-    },
-    {
-     "text": "also",
-     "start": 0.808,
-     "end": 1.148
-    },
-    {
-     "text": "declared",
-     "start": 1.16,
-     "end": 1.621
-    },
-    {
-     "text": "for",
-     "start": 1.621,
-     "end": 1.815
-    },
-    {
-     "text": "Rovo",
-     "start": 1.815,
-     "end": 2.313
-    },
-    {
-     "text": "with",
-     "start": 2.592,
-     "end": 2.75
-    },
-    {
-     "text": "two",
-     "start": 2.75,
-     "end": 2.992
-    },
-    {
-     "text": "actions",
-     "start": 3.005,
-     "end": 3.611
-    },
-    {
-     "text": "and",
-     "start": 3.988,
-     "end": 4.109
-    },
-    {
-     "text": "as",
-     "start": 4.121,
-     "end": 4.255
-    },
-    {
-     "text": "four",
-     "start": 4.267,
-     "end": 4.619
-    },
-    {
-     "text": "MCP",
-     "start": 4.619,
-     "end": 5.128
-    },
-    {
-     "text": "tools",
-     "start": 5.128,
-     "end": 5.42
-    },
-    {
-     "text": "for",
-     "start": 5.42,
-     "end": 5.553
-    },
-    {
-     "text": "outside",
-     "start": 5.565,
-     "end": 6.099
+     "text": "Outside",
+     "start": 0.017,
+     "end": 0.515
     },
     {
      "text": "AI",
-     "start": 6.099,
-     "end": 6.451
+     "start": 0.587,
+     "end": 1.097
     },
     {
      "text": "agents",
-     "start": 6.451,
-     "end": 6.997
+     "start": 1.134,
+     "end": 1.619
+    },
+    {
+     "text": "reach",
+     "start": 1.631,
+     "end": 1.886
+    },
+    {
+     "text": "the",
+     "start": 1.886,
+     "end": 1.995
+    },
+    {
+     "text": "same",
+     "start": 2.007,
+     "end": 2.359
+    },
+    {
+     "text": "gate",
+     "start": 2.359,
+     "end": 2.699
+    },
+    {
+     "text": "through",
+     "start": 2.905,
+     "end": 3.16
+    },
+    {
+     "text": "Atlassian's",
+     "start": 3.172,
+     "end": 4.022
+    },
+    {
+     "text": "MCP",
+     "start": 4.034,
+     "end": 4.544
+    },
+    {
+     "text": "endpoint",
+     "start": 4.544,
+     "end": 5.078
+    }
+   ]
+  },
+  {
+   "id": "N16T",
+   "shot": "MT",
+   "text": "It checks two questions: the email one would be refused; the error count is free.",
+   "seconds": 5.04,
+   "wpm": 179,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.017,
+     "end": 0.066
+    },
+    {
+     "text": "checks",
+     "start": 0.066,
+     "end": 0.308
+    },
+    {
+     "text": "two",
+     "start": 0.32,
+     "end": 0.563
+    },
+    {
+     "text": "questions",
+     "start": 0.563,
+     "end": 1.267
+    },
+    {
+     "text": "the",
+     "start": 1.619,
+     "end": 1.704
+    },
+    {
+     "text": "email",
+     "start": 1.716,
+     "end": 2.153
+    },
+    {
+     "text": "one",
+     "start": 2.153,
+     "end": 2.444
+    },
+    {
+     "text": "would",
+     "start": 2.444,
+     "end": 2.578
+    },
+    {
+     "text": "be",
+     "start": 2.578,
+     "end": 2.687
+    },
+    {
+     "text": "refused",
+     "start": 2.699,
+     "end": 3.391
+    },
+    {
+     "text": "the",
+     "start": 3.743,
+     "end": 3.828
+    },
+    {
+     "text": "error",
+     "start": 3.828,
+     "end": 4.107
+    },
+    {
+     "text": "count",
+     "start": 4.107,
+     "end": 4.435
+    },
+    {
+     "text": "is",
+     "start": 4.447,
+     "end": 4.532
+    },
+    {
+     "text": "free",
+     "start": 4.532,
+     "end": 4.981
+    }
+   ]
+  },
+  {
+   "id": "N16H",
+   "shot": "MT",
+   "text": "Its first send names no partner, and is refused. The second names Harbor, and is answered.",
+   "seconds": 5.25,
+   "wpm": 183,
+   "words": [
+    {
+     "text": "Its",
+     "start": 0.007,
+     "end": 0.092
+    },
+    {
+     "text": "first",
+     "start": 0.092,
+     "end": 0.323
+    },
+    {
+     "text": "send",
+     "start": 0.335,
+     "end": 0.517
+    },
+    {
+     "text": "names",
+     "start": 0.517,
+     "end": 0.759
+    },
+    {
+     "text": "no",
+     "start": 0.76,
+     "end": 1.002
+    },
+    {
+     "text": "partner",
+     "start": 1.002,
+     "end": 1.476
+    },
+    {
+     "text": "and",
+     "start": 1.888,
+     "end": 1.949
+    },
+    {
+     "text": "is",
+     "start": 1.961,
+     "end": 2.07
+    },
+    {
+     "text": "refused",
+     "start": 2.07,
+     "end": 2.738
+    },
+    {
+     "text": "The",
+     "start": 3.126,
+     "end": 3.175
+    },
+    {
+     "text": "second",
+     "start": 3.187,
+     "end": 3.478
+    },
+    {
+     "text": "names",
+     "start": 3.49,
+     "end": 3.696
+    },
+    {
+     "text": "Harbor",
+     "start": 3.696,
+     "end": 4.109
+    },
+    {
+     "text": "and",
+     "start": 4.485,
+     "end": 4.558
+    },
+    {
+     "text": "is",
+     "start": 4.558,
+     "end": 4.667
+    },
+    {
+     "text": "answered",
+     "start": 4.679,
+     "end": 5.177
+    }
+   ]
+  },
+  {
+   "id": "N16MF",
+   "shot": "M1",
+   "text": "And four MCP tools let outside AI agents ask the same typed questions, behind the same gate.",
+   "seconds": 6.29,
+   "wpm": 162,
+   "words": [
+    {
+     "text": "And",
+     "start": 0.007,
+     "end": 0.116
+    },
+    {
+     "text": "four",
+     "start": 0.116,
+     "end": 0.347
+    },
+    {
+     "text": "MCP",
+     "start": 0.347,
+     "end": 0.869
+    },
+    {
+     "text": "tools",
+     "start": 0.881,
+     "end": 1.33
+    },
+    {
+     "text": "let",
+     "start": 1.415,
+     "end": 1.621
+    },
+    {
+     "text": "outside",
+     "start": 1.621,
+     "end": 2.204
+    },
+    {
+     "text": "AI",
+     "start": 2.216,
+     "end": 2.665
+    },
+    {
+     "text": "agents",
+     "start": 2.738,
+     "end": 3.247
+    },
+    {
+     "text": "ask",
+     "start": 3.369,
+     "end": 3.624
+    },
+    {
+     "text": "the",
+     "start": 3.624,
+     "end": 3.696
+    },
+    {
+     "text": "same",
+     "start": 3.709,
+     "end": 4.121
+    },
+    {
+     "text": "typed",
+     "start": 4.133,
+     "end": 4.4
+    },
+    {
+     "text": "questions",
+     "start": 4.4,
+     "end": 5.043
+    },
+    {
+     "text": "behind",
+     "start": 5.226,
+     "end": 5.517
+    },
+    {
+     "text": "the",
+     "start": 5.517,
+     "end": 5.565
+    },
+    {
+     "text": "same",
+     "start": 5.577,
+     "end": 5.857
+    },
+    {
+     "text": "gate",
+     "start": 5.857,
+     "end": 6.245
     }
    ]
   },
@@ -2377,209 +2411,6 @@
      "text": "gate",
      "start": 6.25,
      "end": 6.602
-    }
-   ]
-  },
-  {
-   "id": "N16M",
-   "shot": "S18",
-   "text": "Outside AI agents get the same gate: four tools on Atlassian's MCP server, to check, send and read typed answers.",
-   "seconds": 7.5,
-   "wpm": 160,
-   "words": [
-    {
-     "text": "Outside",
-     "start": 0.013,
-     "end": 0.492
-    },
-    {
-     "text": "AI",
-     "start": 0.504,
-     "end": 0.948
-    },
-    {
-     "text": "agents",
-     "start": 0.948,
-     "end": 1.322
-    },
-    {
-     "text": "get",
-     "start": 1.322,
-     "end": 1.462
-    },
-    {
-     "text": "the",
-     "start": 1.462,
-     "end": 1.532
-    },
-    {
-     "text": "same",
-     "start": 1.532,
-     "end": 1.883
-    },
-    {
-     "text": "gate",
-     "start": 1.894,
-     "end": 2.221
-    },
-    {
-     "text": "four",
-     "start": 2.465,
-     "end": 2.676
-    },
-    {
-     "text": "tools",
-     "start": 2.676,
-     "end": 2.991
-    },
-    {
-     "text": "on",
-     "start": 3.003,
-     "end": 3.073
-    },
-    {
-     "text": "Atlassian's",
-     "start": 3.073,
-     "end": 3.762
-    },
-    {
-     "text": "MCP",
-     "start": 3.774,
-     "end": 4.288
-    },
-    {
-     "text": "server",
-     "start": 4.288,
-     "end": 4.79
-    },
-    {
-     "text": "to",
-     "start": 5.035,
-     "end": 5.117
-    },
-    {
-     "text": "check",
-     "start": 5.117,
-     "end": 5.468
-    },
-    {
-     "text": "send",
-     "start": 5.701,
-     "end": 6.098
-    },
-    {
-     "text": "and",
-     "start": 6.18,
-     "end": 6.332
-    },
-    {
-     "text": "read",
-     "start": 6.344,
-     "end": 6.577
-    },
-    {
-     "text": "typed",
-     "start": 6.577,
-     "end": 6.881
-    },
-    {
-     "text": "answers",
-     "start": 6.893,
-     "end": 7.442
-    }
-   ]
-  },
-  {
-   "id": "N16MF",
-   "shot": "M1",
-   "text": "And four MCP tools let outside AI agents ask the same typed questions, behind the same gate.",
-   "seconds": 6.29,
-   "wpm": 162,
-   "words": [
-    {
-     "text": "And",
-     "start": 0.007,
-     "end": 0.116
-    },
-    {
-     "text": "four",
-     "start": 0.116,
-     "end": 0.347
-    },
-    {
-     "text": "MCP",
-     "start": 0.347,
-     "end": 0.869
-    },
-    {
-     "text": "tools",
-     "start": 0.881,
-     "end": 1.33
-    },
-    {
-     "text": "let",
-     "start": 1.415,
-     "end": 1.621
-    },
-    {
-     "text": "outside",
-     "start": 1.621,
-     "end": 2.204
-    },
-    {
-     "text": "AI",
-     "start": 2.216,
-     "end": 2.665
-    },
-    {
-     "text": "agents",
-     "start": 2.738,
-     "end": 3.247
-    },
-    {
-     "text": "ask",
-     "start": 3.369,
-     "end": 3.624
-    },
-    {
-     "text": "the",
-     "start": 3.624,
-     "end": 3.696
-    },
-    {
-     "text": "same",
-     "start": 3.709,
-     "end": 4.121
-    },
-    {
-     "text": "typed",
-     "start": 4.133,
-     "end": 4.4
-    },
-    {
-     "text": "questions",
-     "start": 4.4,
-     "end": 5.043
-    },
-    {
-     "text": "behind",
-     "start": 5.226,
-     "end": 5.517
-    },
-    {
-     "text": "the",
-     "start": 5.517,
-     "end": 5.565
-    },
-    {
-     "text": "same",
-     "start": 5.577,
-     "end": 5.857
-    },
-    {
-     "text": "gate",
-     "start": 5.857,
-     "end": 6.245
     }
    ]
   },
@@ -3177,79 +3008,84 @@
   {
    "id": "N21G",
    "shot": "S19",
-   "text": "With Teamwork Graph connected, the date is written there too, named for Daniel's request.",
-   "seconds": 5.32,
-   "wpm": 158,
+   "text": "Harbor has since connected Teamwork Graph, so each new verified date is also written there.",
+   "seconds": 5.57,
+   "wpm": 162,
    "words": [
     {
-     "text": "With",
+     "text": "Harbor",
      "start": 0.017,
-     "end": 0.151
+     "end": 0.26
     },
     {
-     "text": "Teamwork",
-     "start": 0.151,
-     "end": 0.612
+     "text": "has",
+     "start": 0.26,
+     "end": 0.454
     },
     {
-     "text": "Graph",
-     "start": 0.612,
-     "end": 0.964
+     "text": "since",
+     "start": 0.454,
+     "end": 0.636
     },
     {
      "text": "connected",
-     "start": 0.964,
-     "end": 1.461
+     "start": 0.648,
+     "end": 1.194
     },
     {
-     "text": "the",
-     "start": 1.825,
-     "end": 1.935
+     "text": "Teamwork",
+     "start": 1.194,
+     "end": 1.668
+    },
+    {
+     "text": "Graph",
+     "start": 1.668,
+     "end": 2.153
+    },
+    {
+     "text": "so",
+     "start": 2.529,
+     "end": 2.76
+    },
+    {
+     "text": "each",
+     "start": 2.869,
+     "end": 3.075
+    },
+    {
+     "text": "new",
+     "start": 3.075,
+     "end": 3.282
+    },
+    {
+     "text": "verified",
+     "start": 3.294,
+     "end": 3.901
     },
     {
      "text": "date",
-     "start": 1.935,
-     "end": 2.25
+     "start": 3.901,
+     "end": 4.192
     },
     {
      "text": "is",
-     "start": 2.384,
-     "end": 2.59
+     "start": 4.41,
+     "end": 4.532
+    },
+    {
+     "text": "also",
+     "start": 4.544,
+     "end": 4.896
     },
     {
      "text": "written",
-     "start": 2.59,
-     "end": 2.905
+     "start": 4.908,
+     "end": 5.163
     },
     {
      "text": "there",
-     "start": 2.905,
-     "end": 3.1
-    },
-    {
-     "text": "too",
-     "start": 3.1,
-     "end": 3.476
-    },
-    {
-     "text": "named",
-     "start": 3.943,
-     "end": 4.161
-    },
-    {
-     "text": "for",
-     "start": 4.161,
-     "end": 4.27
-    },
-    {
-     "text": "Daniel's",
-     "start": 4.282,
-     "end": 4.671
-    },
-    {
-     "text": "request",
-     "start": 4.671,
-     "end": 5.253
+     "start": 5.175,
+     "end": 5.527
     }
    ]
   },

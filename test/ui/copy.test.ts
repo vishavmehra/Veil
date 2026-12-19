@@ -1,11 +1,11 @@
 // Copy guards (I-7, design-doc §22 rule 4, glossary §11, Pillar 6): no overclaim and no jargon in any string,
 // the approved statements are intact, and the page that lists them has all of them in the approved order.
 import { describe, expect, it } from 'vitest';
-import { COPY, GUARANTEE_IDS, LIMIT_IDS, t, VERIFIER_COPY } from '../../static/shared/copy';
+import { COPY, GUARANTEE_IDS, LIMIT_IDS, PAGE_COPY, t, VERIFIER_COPY } from '../../static/shared/copy';
 import type { AnyCopyId } from '../../static/shared/copy';
 
-// Every shipped string: the app's and the open verifier page's (kept apart only so the app bundles leave the latter out).
-const entries = Object.entries({ ...COPY, ...VERIFIER_COPY }) as [AnyCopyId, string][];
+// Every shipped string: the app's, the Veil page's own (PAGE_COPY) and the open verifier page's (kept apart so the panel and the other bundles leave them out).
+const entries = Object.entries({ ...COPY, ...PAGE_COPY, ...VERIFIER_COPY }) as [AnyCopyId, string][];
 
 const BANNED_CLAIMS = ['zero leakage', 'proves delivery', 'tamper-proof', 'never leaks', 'cannot leak', 'trustless', 'blockchain', '100% safe'];
 // Wording that rounds a claim up (I-7, design-doc §22 rule 4, glossary §11, content.md §6.2). Applies to every string,

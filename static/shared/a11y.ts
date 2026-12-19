@@ -3,8 +3,9 @@
 // Everything spoken comes from words the screen already shows (an answer's own form, a rule's fixed headline, a cost);
 // nothing here reads a file or adds a claim (I-1, I-7).
 import type { AnswerItem, Crossing, InboxItem } from '@veil/core';
-import { answerLine, sentStatus } from './asker-view';
+import { answerLine, refusedHeadline, sentStatus } from './asker-view';
 import { t } from './copy';
+import type { CopyId } from './copy';
 import type { Derivation } from './derive';
 import { formatCost, partnerLabel, refusalText } from './format';
 
@@ -50,7 +51,7 @@ export function noticeAnnouncement(probe: { id: string; text: string }, notice: 
   if (notice.kind === 'cheaper-request' && notice.ref === probe.id) return t('tx.ask.panel.title'); // least-disclosure request
   if (notice.kind !== 'refusal' || notice.ref !== probe.id) return undefined;
   const status = sentStatus(probe, [notice]);
-  if (status.kind === 'refused') return `${t('tx.status.refused')}. ${refusalText(status.rule, '').headline}`;
+  if (status.kind === 'refused') return `${t('tx.status.refused')}. ${refusedHeadline(status.rule)}`;
   return status.kind === 'withheld' ? t('tx.status.withheld') : undefined;
 }
 
@@ -60,6 +61,13 @@ export function inboxAnnouncement(item: InboxItem): string {
   if (item.decision.kind === 'refuse') return `${who} ${t('tx.status.refused')}. ${refusalText(item.decision.rule, '').headline}`;
   return `${who} ${formatCost(item.decision.costBits)}.`;
 }
+
+/**
+ * The draft's headline: released only when the gate would release it. A question can type and still be refused (a Sealed
+ * dependency), so typing alone is not enough. Live check 2026-12-19: the panel said "would be released" over a refusal.
+ */
+export const draftHeadline = (draft: Derivation): CopyId =>
+  draft.ok && draft.decision.kind === 'release' ? 'tx.panel.draft.ok' : 'tx.panel.draft.refused';
 
 /** How the gate would rule on the question being written, in one sentence, for a pause in typing. Empty for no draft. */
 export function draftAnnouncement(draft: Derivation | undefined): string {

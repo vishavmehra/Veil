@@ -3,16 +3,16 @@
 import { AGENT_MAX_PROBES, PACK_SCHEMA_IDS, SCHEMAS, TICK_MS } from '@veil/core';
 import type { AgentProviderName, AgentStandby } from '@veil/core';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { answerAnnouncement, draftAnnouncement, noticeAnnouncement } from '../shared/a11y';
-import { answerLine, askerSpent, outcomeOf, receivedLine, requestedForm, sentStatus } from '../shared/asker-view';
+import { answerAnnouncement, draftAnnouncement, draftHeadline, noticeAnnouncement } from '../shared/a11y';
+import { alreadySettled, announceSettled, answerLine, askerSpent, outcomeOf, receivedLine, requestedForm, sentStatus } from '../shared/asker-view';
 import { forgeInvoke, RELATIONSHIP_SCOPE, ticketScope } from '../shared/bridge';
 import { t } from '../shared/copy';
 import { derive, deriveAuto } from '../shared/derive';
 import { describeShape, modelLine, partnerName } from '../shared/format';
 import { useAnnouncer, useDebounced, useOnFresh, usePoll, useTicketKey } from '../shared/hooks';
 import { loadCrossings } from '../shared/received-bounds';
-import { knownPartners, rememberPartnerId, rememberSent, sentProbes } from '../shared/store';
-import type { KnownPartner } from '../shared/store';
+import { usePartners } from '../shared/partners';
+import { askablePartners, rememberPartnerId, rememberSent, sentProbes } from '../shared/store';
 import { BudgetMeter, Button, Card, CostLozenge, Empty, ErrorNote, Field, LabelLozenge, LiveRegion, Loading, Muted, Page, RefusalNote, StatusLozenge } from '../shared/ui';
 import { DemoTools, DiagnosisBlock, EnglishBox, LessBox, prefetchReadBack, ReadBackLine, RequestedForm, TwinBox } from './lazy-parts';
 
@@ -30,7 +30,8 @@ export function PanelApp(props: PanelProps) {
   const { key, setKey, loading } = useTicketKey(props.ticketKey);
   const scope = key === undefined ? undefined : ticketScope(key);
 
-  const [partners, setPartners] = useState<KnownPartner[]>(() => knownPartners());
+  const { partners: all, refresh: refreshPartners } = usePartners();
+  const partners = askablePartners(all);
   const [chosen, setChosen] = useState<string | undefined>(undefined);
   const partner = props.partner ?? chosen ?? partners[0]?.id;
   const [manual, setManual] = useState('');
@@ -90,18 +91,31 @@ export function PanelApp(props: PanelProps) {
   useOnFresh(answers.data, (a) => a.probeId, (fresh) => { say(fresh.map(answerAnnouncement).join(' ')); });
   useOnFresh(crossings.data, (c) => String(c.n), (fresh) => {
     const lines = fresh.flatMap((c) => {
-      const probe = sent.find((p) => p.id === c.ref);
+      const probe = c.kind === 'refusal' ? undefined : sent.find((p) => p.id === c.ref); // refusals: the effect below
       const line = probe === undefined ? undefined : noticeAnnouncement(probe, c);
       return line === undefined ? [] : [line];
     });
     if (lines.length > 0) say(lines.join(' '));
   });
+  // A question that turns refused or withheld is said once, by its status. One asked on this screen is said even when its
+  // notice came before the first read, so "Checking the question" does not stay in the live region (live check 3, N3).
+  const asked = useRef(new Set<string>());
+  const told = useRef<Set<string> | undefined>(undefined);
+  useEffect(() => {
+    if (crossings.data === undefined) return;
+    told.current ??= alreadySettled(waiting, crossings.data, asked.current);
+    const said = announceSettled(waiting, crossings.data, told.current);
+    if (said === undefined) return;
+    for (const id of said.ids) told.current.add(id);
+    say(said.text);
+  }, [crossings.data]);
   // How the gate would rule on the draft, said once typing pauses; a region that spoke every keystroke would be unusable.
   const draftSpoken = useDebounced(draftAnnouncement(draft), 800);
 
   async function send(questionText: string, questionSchemaId: string): Promise<string | undefined> {
     if (partner === undefined || scope === undefined) return undefined;
     const { probeId } = await forgeInvoke('probe.send', { partner, text: questionText, schemaId: questionSchemaId, scope });
+    asked.current.add(probeId);
     rememberSent(scope, { id: probeId, text: questionText, schemaId: questionSchemaId });
     setSent(sentProbes(scope));
     answers.reload();
@@ -186,7 +200,7 @@ export function PanelApp(props: PanelProps) {
     const id = manual.trim();
     if (id === '') return;
     rememberPartnerId(id);
-    setPartners(knownPartners());
+    refreshPartners();
     setChosen(id);
     setManual('');
   }
@@ -279,7 +293,7 @@ export function PanelApp(props: PanelProps) {
             <Muted>{t('tx.panel.draft.empty')}</Muted>
           ) : draft.ok ? (
             <div>
-              <p>{t('tx.panel.draft.ok')}</p>
+              <p>{t(draftHeadline(draft))}</p>
               <div className="vl-row">
                 <span>{t('tx.panel.draft.label')}</span> <LabelLozenge label={draft.typed.resultLabel} />
                 <span>{t('tx.panel.draft.cost')}</span> <CostLozenge bits={draft.decision.kind === 'release' ? draft.decision.costBits : 0} />

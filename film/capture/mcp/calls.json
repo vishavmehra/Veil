@@ -1,0 +1,31 @@
+[
+ {
+  "match": "check-probe",
+  "arguments": {
+   "text": "from requests where query(\"email\") == \"ana@harbor.example\" return exists() as bool"
+  }
+ },
+ {
+  "match": "check-probe",
+  "arguments": {
+   "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]"
+  }
+ },
+ {
+  "match": "send-probe",
+  "arguments": {
+   "partner": "facadb16175bc4f82f9d0f0caaeae1dd",
+   "scope": "SUPP-4",
+   "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]"
+  }
+ },
+ {
+  "match": "list-answers",
+  "arguments": {
+   "scope": "SUPP-4"
+  },
+  "until": "answered",
+  "every": 5,
+  "tries": 48
+ }
+]

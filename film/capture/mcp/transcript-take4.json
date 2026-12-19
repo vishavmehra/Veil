@@ -1,0 +1,364 @@
+[
+  {
+    "at": "2026-12-19T11:08:34.165Z",
+    "step": "dcr",
+    "status": 201,
+    "client_id_present": true,
+    "error": null,
+    "error_description": null
+  },
+  {
+    "at": "2026-12-19T11:08:51.691Z",
+    "step": "token",
+    "status": 200,
+    "token_type": "Bearer",
+    "scope": "email offline_access read:account read:all:twg read:comment:confluence read:component:compass read:confluence-user read:event:compass read:hierarchical-content:confluence read:jira-work read:me read:metric:compass read:page:confluence read:scorecard:compass read:space:confluence search:confluence write:all:twg write:comment:confluence write:component:compass write:jira-work write:page:confluence write:scorecard:compass",
+    "expires_in": 28800,
+    "error": null,
+    "error_description": null
+  },
+  {
+    "at": "2026-12-19T11:08:51.900Z",
+    "step": "rpc",
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "veil-mcp-check",
+        "version": "1.0.0"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "integrations-service",
+          "version": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:08:52.110Z",
+    "step": "rpc",
+    "method": "notifications/initialized",
+    "params": {},
+    "status": 202,
+    "response": "Accepted"
+  },
+  {
+    "at": "2026-12-19T11:08:53.042Z",
+    "step": "rpc",
+    "method": "tools/list",
+    "params": {},
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "name": "veil-mcp-check-probe",
+            "description": "Checks whether a typed probe would be released by the data owner's gate, and its cost in bits. Reads nothing from any file. Use it before sending a probe.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "schema": {
+                  "type": "string",
+                  "title": "Schema",
+                  "description": "Schema id. Defaults to the standard request-log schema, har/1."
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Probe",
+                  "description": "The probe text."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Check a probe",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-send-probe",
+            "description": "Sends one typed probe to a paired partner. The partner's gate decides whether it is answered and what it costs against your budget with them. Returns a probe id; list the answers to see the outcome.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "scope",
+                "text"
+              ],
+              "properties": {
+                "partner": {
+                  "type": "string",
+                  "title": "Partner",
+                  "description": "The partner's id (32 hex characters). Optional when exactly one partner is paired."
+                },
+                "schema": {
+                  "type": "string",
+                  "title": "Schema",
+                  "description": "Schema id. Defaults to har/1."
+                },
+                "scope": {
+                  "type": "string",
+                  "title": "Ticket",
+                  "description": "The partner's ticket key, such as ACME-12."
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Probe",
+                  "description": "The probe text. Check it first with the check tool."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Send a probe",
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-list-answers",
+            "description": "Lists the answers that came back for one ticket, and the probes sent with no answer (waiting, refused, withheld or expired). Answers are typed values such as yes or no, never file content.",
+            "inputSchema": {
+              "type": "object",
+              "required": [
+                "scope"
+              ],
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "title": "Ticket",
+                  "description": "The partner's ticket key, such as ACME-12."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "List answers",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "veil-mcp-verified-dates",
+            "description": "Lists the verified dates this site holds from partners, as a number of working days per milestone. A verified date is not a delivery guarantee.",
+            "inputSchema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "partner": {
+                  "type": "string",
+                  "title": "Partner",
+                  "description": "The partner's id (32 hex characters). Omit to list every partner."
+                }
+              },
+              "additionalProperties": false
+            },
+            "annotations": {
+              "title": "Verified dates",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:08:56.517Z",
+    "step": "rpc",
+    "method": "tools/call",
+    "params": {
+      "name": "veil-mcp-check-probe",
+      "arguments": {
+        "text": "from requests where query(\"email\") == \"ana@harbor.example\" return exists() as bool"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"schema\":\"har/1\",\"note\":\"Checked against the standard rules for questions. The data owner's gate decides for real, with its own labels and the budget it has left.\",\"verdict\":\"refuse\",\"rule\":\"sealed-dependency\",\"detail\":\"the result depends on a Sealed field\"}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "schema": "har/1",
+          "note": "Checked against the standard rules for questions. The data owner's gate decides for real, with its own labels and the budget it has left.",
+          "verdict": "refuse",
+          "rule": "sealed-dependency",
+          "detail": "the result depends on a Sealed field"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:08:57.482Z",
+    "step": "rpc",
+    "method": "tools/call",
+    "params": {
+      "name": "veil-mcp-check-probe",
+      "arguments": {
+        "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"schema\":\"har/1\",\"note\":\"Checked against the standard rules for questions. The data owner's gate decides for real, with its own labels and the budget it has left.\",\"verdict\":\"release\",\"costBits\":0,\"label\":\"public\"}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "schema": "har/1",
+          "note": "Checked against the standard rules for questions. The data owner's gate decides for real, with its own labels and the budget it has left.",
+          "verdict": "release",
+          "costBits": 0,
+          "label": "public"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:09:01.244Z",
+    "step": "rpc",
+    "method": "tools/call",
+    "params": {
+      "name": "veil-mcp-send-probe",
+      "arguments": {
+        "scope": "SUPP-4",
+        "text": "from requests where status >= 500 return count() in buckets [0, 1, 5]"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":false,\"error\":\"mcp: name one partner: b1b729d56a07bf0c29f7ef0d8697f1d2, facadb16175bc4f82f9d0f0caaeae1dd\"}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": false,
+          "error": "mcp: name one partner: b1b729d56a07bf0c29f7ef0d8697f1d2, facadb16175bc4f82f9d0f0caaeae1dd"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:09:04.903Z",
+    "step": "rpc",
+    "method": "tools/call",
+    "params": {
+      "name": "veil-mcp-list-answers",
+      "arguments": {
+        "scope": "SUPP-4"
+      }
+    },
+    "status": 200,
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"scope\":\"ticket:SUPP-4\",\"answers\":[{\"probeId\":\"01MA5VTNBK1V3WCDM5GCPETF1W\",\"probeText\":\"from requests where status >= 500 return count() in buckets [0, 1, 5]\",\"value\":0,\"costBits\":0},{\"probeId\":\"01MA5VV6K470K3WM16R8WCFTTM\",\"probeText\":\"from requests where status == 401 and after(kind == \\\"token_refresh\\\", within 2000ms) return count() in buckets [0, 1, 5]\",\"value\":2,\"costBits\":0},{\"probeId\":\"01MA5VVEKNT7B77PPGS6QH7VJ7\",\"probeText\":\"from requests where status == 401 and not after(kind == \\\"token_refresh\\\", within 60000ms) return count() in buckets [0, 1, 5]\",\"value\":0,\"costBits\":0},{\"probeId\":\"01MA5VWWA5161JKKT0TVSQZV84\",\"probeText\":\"from requests where kind == \\\"api\\\" return same(first.header(\\\"cookie\\\"), last.header(\\\"cookie\\\")) as bool\",\"value\":false,\"costBits\":1}],\"unanswered\":[{\"probeId\":\"01MA5VW768PWMD8GRCHRWVN1XP\",\"probeText\":\"from requests where query(\\\"email\\\") == \\\"ana@harbor.example\\\" return exists() as bool\",\"status\":\"refused\",\"rule\":\"sealed-dependency\"}],\"notes\":[\"The transcript shows what was asked and answered. It does not prove an answer is correct.\",\"When an outside model is used, ticket text and answers are sent to it.\"]}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "ok": true,
+          "scope": "ticket:SUPP-4",
+          "answers": [
+            {
+              "probeId": "01MA5VTNBK1V3WCDM5GCPETF1W",
+              "probeText": "from requests where status >= 500 return count() in buckets [0, 1, 5]",
+              "value": 0,
+              "costBits": 0
+            },
+            {
+              "probeId": "01MA5VV6K470K3WM16R8WCFTTM",
+              "probeText": "from requests where status == 401 and after(kind == \"token_refresh\", within 2000ms) return count() in buckets [0, 1, 5]",
+              "value": 2,
+              "costBits": 0
+            },
+            {
+              "probeId": "01MA5VVEKNT7B77PPGS6QH7VJ7",
+              "probeText": "from requests where status == 401 and not after(kind == \"token_refresh\", within 60000ms) return count() in buckets [0, 1, 5]",
+              "value": 0,
+              "costBits": 0
+            },
+            {
+              "probeId": "01MA5VWWA5161JKKT0TVSQZV84",
+              "probeText": "from requests where kind == \"api\" return same(first.header(\"cookie\"), last.header(\"cookie\")) as bool",
+              "value": false,
+              "costBits": 1
+            }
+          ],
+          "unanswered": [
+            {
+              "probeId": "01MA5VW768PWMD8GRCHRWVN1XP",
+              "probeText": "from requests where query(\"email\") == \"ana@harbor.example\" return exists() as bool",
+              "status": "refused",
+              "rule": "sealed-dependency"
+            }
+          ],
+          "notes": [
+            "The transcript shows what was asked and answered. It does not prove an answer is correct.",
+            "When an outside model is used, ticket text and answers are sent to it."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-19T11:09:05.346Z",
+    "step": "revoke-refresh-token",
+    "status": 200
+  },
+  {
+    "at": "2026-12-19T11:09:05.347Z",
+    "step": "done"
+  }
+]

@@ -23,6 +23,7 @@ export const KIND_TEXT: Record<Crossing['kind'], CopyId> = {
   'closure-rejected': 'tx.insp.row.closure.rejected',
   // Least-disclosure request (owner approval 2026-12-18): it crosses, so it sits right of the rule on both sites.
   'cheaper-request': 'tx.insp.row.cheaper',
+  removed: 'tx.insp.row.removed', // live check 3, N4: this site's own act; nothing crossed
 };
 
 /** The asking side's own question rows (`role: 'asker'`) say what this site did, not what the data owner did (live-check bug 6). */
@@ -48,7 +49,7 @@ export function shownCost(c: Crossing, rows: readonly Crossing[]): number {
 }
 
 /** Rows that stayed on this site: a question it refused, a message it gave up on, a date or notice its own check did not accept. */
-const LOCAL: ReadonlySet<Crossing['kind']> = new Set(['refusal', 'undelivered', 'proof-rejected', 'completion-rejected', 'closure-rejected']);
+const LOCAL: ReadonlySet<Crossing['kind']> = new Set(['refusal', 'undelivered', 'proof-rejected', 'completion-rejected', 'closure-rejected', 'removed']);
 
 export function TimelineTable(props: {
   rows: readonly Crossing[];

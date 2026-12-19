@@ -4,6 +4,9 @@
 // Extended to 29 on 2026-12-18 by `log.disclose` (send one event; owner approved 2026-12-18). Adding only; nothing removed or loosened.
 // Extended to 30 on 2026-12-18 by `agent.claim` (P1 item 11, the model route of English-to-claim; owner approved 2026-12-18). Adding only.
 // Extended to 31 on 2026-12-18 by `probe.askCheaper` (least-disclosure request, design-doc §8.2; owner approved 2026-12-18). Adding only.
+// Extended to 32 on 2026-12-19 by `inspector.entry` (live check 3, N1: one Inspector row's own text; owner approvals in force 2026-12-18). Adding only.
+// Extended to 33 on 2026-12-19 by `partner.remove` (live check 3, N4: an administrator removes a partner; same approvals). Adding only.
+// Extended to 34 on 2026-12-19 by `partner.setName` (an administrator gives a paired site a display name; owner approved 2026-12-19 14:00 IST). Adding only.
 // I-1 and D-40 (technical-doc §4.1, testing.md §3.8): no resolver request can carry file content. The browser calls the
 // backend only with ids, probe text, bounded answer values, hashes and numbers. The list of resolvers is the P0 table of
 // technical-doc §4.1 as amended by D-28 (label overrides), D-31 (the backend builds the commitment) and D-38 (the inbox
@@ -55,12 +58,18 @@ const DOCUMENTED = [
   'schedule.exportDate',
   // Least-disclosure request (owner approved 2026-12-18): the data owner asks for a cheaper form of a question by its id.
   'probe.askCheaper',
+  // Live check 3, N1 (2026-12-19): the drawer reads one row's question and answer by its id, with no ticket filter.
+  'inspector.entry',
+  // Live check 3, N4 (2026-12-19): the data owner's administrator removes a partner and releases its ticket bindings.
+  'partner.remove',
+  // 2026-12-19 14:00 IST (owner approved): an administrator gives a paired site a display name. A label on this site only.
+  'partner.setName',
 ] as const;
 
 describe('the resolver list (technical-doc §4.1)', () => {
-  it('is exactly the documented thirty-one, once each', () => {
+  it('is exactly the documented thirty-four, once each', () => {
     expect([...RESOLVER_NAMES].sort()).toEqual([...DOCUMENTED].sort());
-    expect(new Set(RESOLVER_NAMES).size).toBe(31);
+    expect(new Set(RESOLVER_NAMES).size).toBe(34);
   });
 
   it('is frozen, so it cannot grow at run time', () => {
@@ -77,7 +86,7 @@ describe('the resolver list (technical-doc §4.1)', () => {
 type Offenders = { [N in ResolverName]: Violates<ResolverRequest<N>> extends true ? N : never }[ResolverName];
 
 describe('no request type can carry file content: the types', () => {
-  it('has no offender among the thirty-one request types', () => {
+  it('has no offender among the thirty-four request types', () => {
     expectTypeOf<Offenders>().toBeNever();
   });
 

@@ -15,7 +15,7 @@ const mod = (k: string, what: string, o: number, dim = false) => (
 );
 
 // "One Forge app does all of it: panels in Jira Service Management and Jira, a web trigger between sites, scheduled checks,
-// and storage." The bonus modules (rovo:agent, rovo:mcp, graph:connector) are listed too; one not seen live is dimmed and says so.
+// and storage." The bonus modules (the MCP tools, graph:connector) are listed too; one not seen live is dimmed and says so.
 export const Forge: React.FC<P> = ({ shot }) => {
   const f = useCurrentFrame();
   const d = dur(shot);
@@ -33,7 +33,7 @@ export const Forge: React.FC<P> = ({ shot }) => {
   );
   return (
     <AbsoluteFill style={{ opacity: inOut(f, 0, d, 8) }}>
-      <div style={{ position: "absolute", left: 200, top: 112 }}><Mono size={18}>The same Forge app on both sites · Custom UI</Mono></div>
+      <div style={{ position: "absolute", left: 200, top: 112 }}><Mono size={18}>One Forge app, two installs: Harbor on development, Northwind on production · Custom UI</Mono></div>
       <Boundary draw={prog(f, 0, 16, EASE.inOut)} top={190} bottom={640} labels={false} />
       {site(200, "veil-dev.atlassian.net", "Harbor Bank", <>
         {mod("jiraServiceManagement:", "", prog(f, panels - 2, 10))}
@@ -46,15 +46,14 @@ export const Forge: React.FC<P> = ({ shot }) => {
         {mod("jira:issuePanel", "Diagnose", prog(f, panels + 4, 10))}
         {mod("trigger", "Jira issue events into the log", prog(f, trig - 10, 10))}
         {mod("scheduledTrigger", "hourly · the daily check", prog(f, trig - 2, 10))}
-        {mod("rovo:agent", live("S08", "+ two actions"), prog(f, trig + 4, 10), !FLAGS.S08)}
-        {mod("rovo:mcp", live("S18", "four tools"), prog(f, trig + 10, 10), !FLAGS.S18)}
+        {mod("MCP tools", live("S18", "four, for outside AI agents"), prog(f, trig + 6, 10), !FLAGS.S18)}
       </>)}
       <div style={{ position: "absolute", left: 610, top: 670, width: 700, textAlign: "center", opacity: prog(f, web - 2, 10) }}>
         <span style={{ fontFamily: F.mono, fontSize: 26, color: C.crossed, border: `1.5px solid ${C.crossed}`, padding: "10px 16px", borderRadius: 3, background: C.ink }}>webtrigger · signed, encrypted envelopes</span>
       </div>
       <div style={{ position: "absolute", left: 200, top: 760, width: 1520, display: "flex", flexDirection: "column", gap: 10, opacity: prog(f, store + 6, 12) }}>
         <Sans size={25} color={C.mute}>Egress declared at install: partner web triggers · freetsa.org (public timestamps) · model hosts, called only if a key is set · any host (the code uses it for one identity-file request).</Sans>
-        <Sans size={25} color={C.mute}>{FACT.tests} and {FACT.circuitTests}, run on {FACT.provingDate}.</Sans>
+        <Sans size={25} color={C.mute}>{FACT.tests} and {FACT.circuitTests}, all passing.</Sans>
       </div>
     </AbsoluteFill>
   );
@@ -70,7 +69,7 @@ export const Impact: React.FC<P> = ({ shot }) => {
     { k: "Who it's for", v: "Vendors selling to banks and hospitals, whose customers can't send logs", at: wordAt(shot, "vendors", 10) },
     { k: "Why it pays", v: "Tickets stuck on “we can't send that” move, without holding anyone's session tokens", at: wordAt(shot, "tickets", Math.round(d * 0.2)) },
     { k: "For the customer", v: "The security lead signs off from one page", at: wordAt(shot, "security", Math.round(d * 0.5)) },
-    { k: "Why now", v: "Support is moving to AI agents. The agent you watched found the cause without being handed the data.", at: wordAt(shot, "agents", Math.round(d * 0.7)) },
+    { k: "Why now", v: "Support is moving to AI agents. The checklist agent you watched found the cause without being handed the data.", at: wordAt(shot, "agents", Math.round(d * 0.7)) },
   ];
   return (
     <AbsoluteFill style={{ opacity: inOut(f, 0, d, 8) }}>
@@ -106,7 +105,7 @@ export const End: React.FC<P> = ({ shot }) => {
         <Serif size={60} italic>Answers cross. <span style={{ color: C.mute }}>Data doesn't.</span></Serif>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 690, textAlign: "center", opacity: prog(f, 26, 16) }}>
-        <Mono size={19}>Built on Forge · Jira · Jira Service Management{FLAGS.S08 ? " · Rovo" : ""}</Mono>
+        <Mono size={19}>Built on Forge · Jira · Jira Service Management{FLAGS.S19 ? " · Teamwork Graph" : ""}{FLAGS.S18 ? " · Atlassian MCP" : ""}</Mono>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 880, textAlign: "center", opacity: prog(f, 40, 16) }}>
         <Sans size={20} color={C.dim}>Harbor Bank and Northwind are fictional. The Atlassian sites and the app are real; the trace file was generated for the demo.</Sans>

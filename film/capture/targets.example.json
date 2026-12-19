@@ -9,5 +9,11 @@
  "slipIssueKey": "<the 'Database migration' issue key on veil-partner (seed-demo --slip prints it)>",
  "slipSummary": "Database migration",
  "harFile": "../demo/trace.sample.har",
- "verifierFile": "../static/veil/public/verifier/veil-verifier.html"
+ "verifierFile": "../static/veil/public/verifier/veil-verifier.html",
+ "harborOnPartner": "<short id veil-partner's partner picker shows for veil-dev, e.g. facadb16>",
+ "northwindOnDev": "<short id veil-dev's partner picker shows for veil-partner, e.g. b1b729d5>",
+ "graphRequestKey": "<a veil-dev request only for the Teamwork Graph take, e.g. SUPP-5>",
+ "graphMilestone": "<a Northwind issue other than the day-2 milestone, e.g. NWF-7>",
+ "orgId": "<organisation id from admin.atlassian.com/s/...>",
+ "connectedAppId": "<the id in Connected apps > Veil, from its URL>"
 }

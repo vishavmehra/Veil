@@ -50,6 +50,7 @@ export const K = {
   answer: (probeId: string): string => `answer:${probeId}`,
   policy: (scope: string): string => `policy:${scope}`,
   ticketPartner: (scope: string): string => `bind:${scope}`, // SEC-02: the one partner a ticket answers
+  ticketPartnerPrefix: 'bind:', // live check 3, N4: every ticket binding, to release a removed partner's
 
   // Partners, pairing, pins
   partner: (id: string): string => `partner:${id}`,

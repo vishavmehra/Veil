@@ -10,6 +10,7 @@ import type {
   PartnerList,
   PolicyView,
   ResolverName,
+  RowEntry,
   ResolverRequest,
   ResolverResponse,
   ResolverTable,
@@ -34,6 +35,7 @@ const EXPECTED: string[] = [
   'gate.recordAnswer',
   'gate.setPolicy',
   'inspector.close',
+  'inspector.entry',
   'inspector.export',
   'inspector.exportSigned',
   'inspector.timeline',
@@ -48,6 +50,8 @@ const EXPECTED: string[] = [
   'partner.invite',
   'partner.join',
   'partner.list',
+  'partner.remove',
+  'partner.setName',
   'probe.askCheaper',
   'probe.inbox',
   'probe.send',
@@ -60,7 +64,7 @@ const EXPECTED: string[] = [
 ];
 
 describe('RESOLVER_NAMES', () => {
-  it('lists exactly the twenty P0 resolvers of technical-doc §4.1, the two added on 2026-12-17 with owner approval, `log.processProof` (P2, 2026-12-18), the three of P1 single-event disclosure (D-65; `log.disclose` owner approved 2026-12-18) and the three added for signed export and closing, `agent.claim` (P1 item 11, 2026-12-18) and `probe.askCheaper` (least-disclosure request, owner approved 2026-12-18), once each', () => {
+  it('lists exactly the twenty P0 resolvers of technical-doc §4.1, the two added on 2026-12-17 with owner approval, `log.processProof` (P2, 2026-12-18), the three of P1 single-event disclosure (D-65; `log.disclose` owner approved 2026-12-18) and the three added for signed export and closing, `agent.claim` (P1 item 11, 2026-12-18), `probe.askCheaper` (least-disclosure request, owner approved 2026-12-18) `inspector.entry` (live check 3, N1, 2026-12-19) `partner.remove` (live check 3, N4, 2026-12-19) and `partner.setName` (display name, owner approved 2026-12-19 14:00 IST), once each', () => {
     expect([...RESOLVER_NAMES].sort()).toEqual(EXPECTED);
     expect(new Set(RESOLVER_NAMES).size).toBe(RESOLVER_NAMES.length);
   });
@@ -221,6 +225,14 @@ describe('request and response types', () => {
     }>();
     expectTypeOf<ResolverResponse<'inspector.timeline'>>().toEqualTypeOf<CrossingPage>();
     expectTypeOf<CrossingPage['items']>().toEqualTypeOf<Crossing[]>();
+    // Live check 3, N1: one row's text by its id. The owner gets the transcript entry; the asking site gets what it sent.
+    expectTypeOf<ResolverRequest<'inspector.entry'>>().toEqualTypeOf<{ partner: OrgId; ref: string }>();
+    expectTypeOf<ResolverResponse<'inspector.entry'>>().toEqualTypeOf<RowEntry>();
+    expectTypeOf<RowEntry>().toEqualTypeOf<{
+      ticket?: string;
+      entry?: TranscriptEntry;
+      sent?: { probeText: string; answer?: AnswerValue };
+    }>();
     expectTypeOf<ResolverResponse<'log.head'>>().toEqualTypeOf<Head>();
     // `{}` request: nothing can be passed.
     const none: ResolverRequest<'log.head'> = {};
@@ -237,6 +249,12 @@ describe('request and response types', () => {
     expectTypeOf<ResolverResponse<'partner.confirm'>>().toEqualTypeOf<Partner>();
     expectTypeOf<ResolverRequest<'partner.list'>>().toEqualTypeOf<Record<string, never>>();
     expectTypeOf<ResolverResponse<'partner.list'>>().toEqualTypeOf<PartnerList>();
+    // Live check 3, N4: an administrator removes a partner by its id; the reply is the partner record, now suspended.
+    expectTypeOf<ResolverRequest<'partner.remove'>>().toEqualTypeOf<{ partner: OrgId }>();
+    expectTypeOf<ResolverResponse<'partner.remove'>>().toEqualTypeOf<Partner>();
+    // 2026-12-19: an administrator gives a paired site a display name ('' clears it); the reply is the row `partner.list` shows now.
+    expectTypeOf<ResolverRequest<'partner.setName'>>().toEqualTypeOf<{ partner: OrgId; name: string }>();
+    expectTypeOf<ResolverResponse<'partner.setName'>>().toEqualTypeOf<PartnerList['partners'][number]>();
     // A partner row has no key, no address and no counter: only what people compare and what the budget shows.
     expectTypeOf<keyof PartnerList['partners'][number]>().toEqualTypeOf<
       'id' | 'name' | 'fingerprint' | 'state' | 'budget'

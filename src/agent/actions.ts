@@ -2,8 +2,8 @@
 // so a probe the agent asks goes through the normal gate on the other side (D-21). Neither action reads a file.
 import { isOrg, isScope } from '../state/keys';
 import type { Deps } from '../deps';
-import { probeSend } from '../resolvers/gate';
 import { agentNext } from '../resolvers/agent';
+import { mcpSendProbe, type McpContext } from './mcp-tools';
 import { schemaIdOfText } from './pack';
 
 /** VERIFY IN FORGE (U-09): a Rovo action function receives its declared inputs as the first argument. */
@@ -32,11 +32,20 @@ export async function nextProbeAction(
   return agentNext(deps, schema === undefined ? { scope: payload.scope } : { scope: payload.scope, schemaId: schema }, {}, 'never');
 }
 
-export async function askProbeAction(deps: Deps, payload: AskProbePayload): Promise<{ probeId: string }> {
+/**
+ * `veil-ask-probe`. Live check 3 (2026-12-19), security finding: it sent for any ticket key with no user and no limit. It now
+ * runs `veil-send-probe`'s own code: a signed-in user from `context`, one Jira read of the ticket as that user, and the same
+ * per-site MCP_SENDS_PER_HOUR places (shared with MCP sends), then `probe.send` through the resolver table.
+ * VERIFY IN FORGE (U-09): a Rovo action function gets `(payload, context)` with the invoking user's `accountId` in `context`
+ * (rovo-action docs read 2026-12-19). If it is not there, every ask is refused, which is the safe failure.
+ */
+export async function askProbeAction(deps: Deps, payload: AskProbePayload, context?: McpContext): Promise<{ probeId: string }> {
   const { partner, scope, text } = payload;
   if (!isOrg(partner) || !isScope(scope) || typeof text !== 'string') throw new Error('agent: bad inputs');
   // A question from `next-probe` is one of a pack's, and is sent as the schema that pack is written for. A model's draft is in no
   // pack, so its schema is the one the caller names (the same `schema` it gave `next-probe`).
   if (payload.schema !== undefined && typeof payload.schema !== 'string') throw new Error('agent: schema must be a schema id');
-  return probeSend(deps, { partner, scope, text, schemaId: payload.schema ?? schemaIdOfText(text) });
+  const r = await mcpSendProbe(deps, { partner, scope, text, schema: payload.schema ?? schemaIdOfText(text) }, context);
+  if (!r.ok) throw new Error(r.error);
+  return { probeId: r.probeId };
 }

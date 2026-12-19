@@ -38,7 +38,7 @@ describe('verifiedBoundObject', () => {
         set: [{ associationType: 'issueIdOrKeys', values: ['CUST-7'] }],
       },
       'atlassian:document': {
-        type: { mimeType: 'text/plain' },
+        type: { category: 'DOCUMENT', mimeType: 'text/plain' },
         content: {
           mimeType: 'text/plain',
           text: 'Veil: the supplier proved that a feasible plan reaches the milestone within 10 working days.',
@@ -120,7 +120,7 @@ describe('verifiedBoundObject', () => {
   });
 
   it('every string in the object is a constant or comes from the facts (I-1)', async () => {
-    const consts = new Set(['1.0', 'ATLASSIAN_WORKSPACE', 'issueIdOrKeys', 'text/plain']);
+    const consts = new Set(['1.0', 'ATLASSIAN_WORKSPACE', 'DOCUMENT', 'issueIdOrKeys', 'text/plain']);
     const leaves = (v: unknown): string[] =>
       typeof v === 'string'
         ? [v]

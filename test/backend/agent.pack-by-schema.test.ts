@@ -11,6 +11,8 @@ import { askProbeAction, nextProbeAction } from '../../src/agent/actions';
 import { DEFAULT_PACK_SCHEMA, hasPack, loadPack, packOf, schemaIdOf, schemaIdOfText } from '../../src/agent/pack';
 import { call, makeSite, pair, SCOPE } from './harness';
 
+const USER = { accountId: 'acc-1' };
+
 const BY_SCHEMA: Record<string, { json: { id: string; schema: string; symptom: string; probes: { id: string; text: string }[] } }> = {
   'har/1': { json: demoJson },
   'zendesk-tickets/1': { json: zendeskJson },
@@ -127,13 +129,15 @@ describe('the Rovo actions', () => {
     const owner = makeSite('owner');
     const vendor = makeSite('vendor');
     const { orgA } = await pair(owner, vendor);
+    // Live check 3: the action needs a signed-in user who may see the ticket (rovo-ask.guard.test.ts).
+    vendor.platform.jira.issues.set('ACME-12', { key: 'ACME-12', summary: 'ACME-12', resolved: false, remainingSeconds: null, blockedBy: [], blocks: [] });
     const zd = BY_SCHEMA['zendesk-tickets/1']?.json.probes[0]?.text ?? '';
-    await askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: zd });
+    await askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: zd }, USER);
     const draft = 'from lines where zd_status == "open" return count() in buckets [0, 1, 5]';
-    await askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: draft, schema: 'zendesk-tickets/1' });
+    await askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: draft, schema: 'zendesk-tickets/1' }, USER);
     const inbox = await call(owner, 'probe.inbox', { scope: SCOPE });
     expect(inbox.map((i) => i.probe.schemaId)).toEqual(['zendesk-tickets/1', 'zendesk-tickets/1']);
-    await expect(askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: draft, schema: 4 })).rejects.toThrow('schema must be a schema id');
+    await expect(askProbeAction(vendor.deps, { partner: orgA, scope: SCOPE, text: draft, schema: 4 }, USER)).rejects.toThrow('schema must be a schema id');
   });
 });
 

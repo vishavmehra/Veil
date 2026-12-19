@@ -75,6 +75,7 @@ export const MAX_ENVELOPE_BYTES = 65_536; // §6 P
 export const PAIRING_CODE_TTL_MS = 600_000; // §6 G
 export const PAIRING_CODE_CHARS = 12; // §6 G
 export const FINGERPRINT_CHARS = 16; // §6 G. Hex, shown in 4 groups.
+export const PARTNER_NAME_MAX_CHARS = 40; // §6 U. Longest display name an administrator may give a paired site (a label, never an identity).
 export const IDEMPOTENCY_TTL_MS = 604_800_000; // §6 P
 // §6 U. "30,000, doubling to 3,600,000": one named constant, so the object shape is the only addition.
 export const OUTBOX_RETRY_MS = { initial: 30_000, factor: 2, max: 3_600_000 } as const;
