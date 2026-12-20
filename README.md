@@ -10,7 +10,7 @@ Veil is an Atlassian Forge app for Jira and Jira Service Management. It lets a v
 
 <a href="https://developer.atlassian.com/console/install/cbd58da0-36f7-4464-80e6-728b8b903873?signature=AYABeJJRVelejkubSEE0Xo6Sro4AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBO%2BvPDQTUBEuTE5DGQZ3juwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDB8eeW5mied4lt81nwIBEIA7hgMUuPyeJxTyG6Vm5UiRdMxNGuTyD3o8hN7mq4WCKiloWhbvsL3RPFJUxTY8weBI3FLZe5FdUWltIQ8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHdfU3pUc0Bfsh3V8FiEl04AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTJ5YG3rAqTTxOs5QAgEQgDv7IPpUZZ3eeKOWjjOP3uIZj%2FwkSe%2Bs4sdHxI9%2Bxf8FODWB%2BgUsksUEQnOBTBfpShrJVZCjFNMS2WrtpQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc1yNr60Mi2byGtRSduDpgoAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy6SRD2J79Knij855MCARCAO1jNxt%2BzXOtQEM%2F1V5sMC2MX%2F1KE1ucfmocy4BMxN9gOsoZVETJn94HIRCF%2BMQOMzq%2FieJot%2BV4kvaD4AgAAAAAMAAAQAAAAAAAAAAAAAAAAAELsHwRY7aXGaTwDs%2B0Nz4P%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKjrEjDJK3hrdKmzmv%2FRM3W315mz5NFNygR2JS%2FgdOOSEBYfwrGT50PGzHO3%2BJbZGtOVRRIx0vM1r5Eb9daV3Py6wA%3D&product=jira"><img src="https://img.shields.io/badge/Install%20Veil-on%20your%20Atlassian%20site-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Install Veil on your Atlassian site"></a>
 
-[Watch the film (4:58)](https://github.com/vishavmehra/Veil/releases/tag/film-v1) · [Try it live](#try-it-live)
+[Watch the film on YouTube (4:58)](https://youtu.be/OCiZvsop6kM) · [Download it](https://github.com/vishavmehra/Veil/releases/tag/film-v1) · [Try it live](#try-it-live)
 
 Live on two real Atlassian sites: [veil-dev.atlassian.net](https://veil-dev.atlassian.net) (the customer, "Harbor Bank") and [veil-partner.atlassian.net](https://veil-partner.atlassian.net) (the vendor, "Northwind"). Both are private and need an invitation; see [the two live sites](#the-two-live-sites).
 
@@ -77,7 +77,7 @@ This is the production share link. It installs Veil into Jira on any Atlassian C
 
 ### The two live sites
 
-Veil runs on two real Atlassian Cloud sites. They are where [the film](https://github.com/vishavmehra/Veil/releases/tag/film-v1) was recorded and where every "Seen live" status in this README was seen.
+Veil runs on two real Atlassian Cloud sites. They are where [the film](https://youtu.be/OCiZvsop6kM) was recorded and where every "Seen live" status in this README was seen.
 
 | Site | In the story | What it does |
 | --- | --- | --- |
