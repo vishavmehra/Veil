@@ -49,7 +49,7 @@ export const SplitShot: React.FC<P> = ({ shot }) => {
   );
 };
 
-// S14: "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks." — a tally of what crossed, word by word.
+// S14: "Ranges. Yes or no. Fingerprints. Verified dates. No file, no tasks." — a tally of what crossed, word by word.
 export const Tally: React.FC<P> = ({ shot }) => {
   const f = useCurrentFrame();
   const lines = linesOf(shot.id).filter((l) => l.id.startsWith("N28"));
@@ -59,7 +59,7 @@ export const Tally: React.FC<P> = ({ shot }) => {
     { t: "Ranges", w: "Ranges", k: "crossed" as const },
     { t: "Yes or no", w: "Yes", k: "crossed" as const },
     { t: "Fingerprints", w: "Fingerprints", k: "crossed" as const },
-    { t: lines[0].text.includes("Two dates") ? "Two dates" : "A date", w: "dates", k: "crossed" as const },
+    { t: lines[0].text.includes("Verified dates") ? "Verified dates" : lines[0].text.includes("Two dates") ? "Two dates" : "A date", w: "dates", k: "crossed" as const },
     { t: "No file", w: "file", k: "refused" as const },
     { t: "No tasks", w: "tasks", k: "refused" as const },
   ];
@@ -68,7 +68,7 @@ export const Tally: React.FC<P> = ({ shot }) => {
   const o = inOut(f, at[0] - 6, end, 10);
   return (
     <div style={{ position: "absolute", right: 120, top: 560, width: 520, padding: "24px 28px", background: "rgba(12,14,17,0.92)", border: `1px solid ${C.rule}`, borderRadius: 6, opacity: o }}>
-      <Mono size={15}>What crossed on this ticket</Mono>
+      <Mono size={15}>What crossed with Northwind</Mono>
       <div style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 12 }}>
         {items.map((it, i) => <span key={it.t} style={{ opacity: prog(f, at[i] - 2, 8) }}><Pill kind={it.k} text={it.t} size={19} /></span>)}
       </div>

@@ -6,12 +6,12 @@ import { C } from "./theme";
 import { Captions, Grain } from "./kit";
 import { LINES, SHOT_LIST, type Shot } from "./plan";
 import { Act, Cast, ColdAsk, ColdCross, ColdLog, Title } from "./scenes/Open";
-import { Card, Gate, Labels, Ledger, Log, Model, Proof } from "./scenes/Inserts";
+import { Card, Gate, Labels, Ledger, Log, Proof } from "./scenes/Inserts";
 import { LiveShot, SplitShot } from "./scenes/Live";
 import { End, Forge, Impact } from "./scenes/Close";
 import "./fonts";
 
-const COMPS: Record<string, React.FC<{ shot: Shot }>> = { ColdAsk, ColdLog, ColdCross, Title, Cast, Labels, Gate, Ledger, Model, Proof, Log, Card, Forge, Impact, End };
+const COMPS: Record<string, React.FC<{ shot: Shot }>> = { ColdAsk, ColdLog, ColdCross, Title, Cast, Labels, Gate, Ledger, Proof, Log, Card, Forge, Impact, End };
 const MIX = "audio/mix/veil-mix.wav";
 
 const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {

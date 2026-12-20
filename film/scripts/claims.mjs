@@ -8,7 +8,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const BANNED = [/zero[- ]leakage/i, /tamper[- ]?proof/i, /proves? delivery/i, /\bguaranteed\b/i, /\b(never|can ?not|can't|can never|could never|will never|won't)\s+(be\s+)?leak(s|ed)?\b/i, /\btrustless\b/i,
-  /rovo/i, /\bblockchain\b/i, /100\s?% safe/i, /\bunhackable\b/i, /\bbullet-?proof\b/i, /\bfully secure\b/i, /\bproduction[- ]ready\b/i];
+  /rovo/i, /marketplace/i, /free ?tsa/i, /\b(claude|anthropic|nebius|llama)\b/i, /\bagent gate\b/i, /\bsynthetic twin\b/i, /\bwhat-if\b/i, /\bblockchain\b/i, /100\s?% safe/i, /\bunhackable\b/i, /\bbullet-?proof\b/i, /\bfully secure\b/i, /\bproduction[- ]ready\b/i];
 // A word that may be said only when a live slot proves it (plan/live.json flag), or in a fallback line that is spoken only
 // when that slot was NOT captured ("unless": flag) and says plainly that it is not shown: in the line itself, or on the
 // fallback shot the line is spoken over (a card's `note` or a live shot's chips, on screen for the whole shot).

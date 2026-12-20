@@ -10,7 +10,7 @@ Veil is an Atlassian Forge app for Jira and Jira Service Management. It lets a v
 
 <a href="https://developer.atlassian.com/console/install/cbd58da0-36f7-4464-80e6-728b8b903873?signature=AYABeJJRVelejkubSEE0Xo6Sro4AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBO%2BvPDQTUBEuTE5DGQZ3juwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDB8eeW5mied4lt81nwIBEIA7hgMUuPyeJxTyG6Vm5UiRdMxNGuTyD3o8hN7mq4WCKiloWhbvsL3RPFJUxTY8weBI3FLZe5FdUWltIQ8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHdfU3pUc0Bfsh3V8FiEl04AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMTJ5YG3rAqTTxOs5QAgEQgDv7IPpUZZ3eeKOWjjOP3uIZj%2FwkSe%2Bs4sdHxI9%2Bxf8FODWB%2BgUsksUEQnOBTBfpShrJVZCjFNMS2WrtpQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc1yNr60Mi2byGtRSduDpgoAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy6SRD2J79Knij855MCARCAO1jNxt%2BzXOtQEM%2F1V5sMC2MX%2F1KE1ucfmocy4BMxN9gOsoZVETJn94HIRCF%2BMQOMzq%2FieJot%2BV4kvaD4AgAAAAAMAAAQAAAAAAAAAAAAAAAAAELsHwRY7aXGaTwDs%2B0Nz4P%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKjrEjDJK3hrdKmzmv%2FRM3W315mz5NFNygR2JS%2FgdOOSEBYfwrGT50PGzHO3%2BJbZGtOVRRIx0vM1r5Eb9daV3Py6wA%3D&product=jira"><img src="https://img.shields.io/badge/Install%20Veil-on%20your%20Atlassian%20site-0052CC?style=for-the-badge&logo=atlassian&logoColor=white" alt="Install Veil on your Atlassian site"></a>
 
-[Try it live](#try-it-live)
+[Watch the film (4:58)](https://github.com/vishavmehra/Veil/releases/tag/film-v1) · [Try it live](#try-it-live)
 
 Live on two real Atlassian sites: [veil-dev.atlassian.net](https://veil-dev.atlassian.net) (the customer, "Harbor Bank") and [veil-partner.atlassian.net](https://veil-partner.atlassian.net) (the vendor, "Northwind"). Both are private and need an invitation; see [the two live sites](#the-two-live-sites).
 
@@ -77,7 +77,7 @@ This is the production share link. It installs Veil into Jira on any Atlassian C
 
 ### The two live sites
 
-Veil runs on two real Atlassian Cloud sites. They are where the film was recorded and where every "Seen live" status in this README was seen.
+Veil runs on two real Atlassian Cloud sites. They are where [the film](https://github.com/vishavmehra/Veil/releases/tag/film-v1) was recorded and where every "Seen live" status in this README was seen.
 
 | Site | In the story | What it does |
 | --- | --- | --- |
@@ -522,8 +522,6 @@ The next day a new task lands in Northwind's Jira: a database migration that blo
 
 <p align="center"><sub>Northwind's Inspector on <code>veil-partner</code> (production install), 2026-12-19. Rows 0 and 1: the two sites swapped signed history fingerprints when they paired. Row 3: a question on an older ticket, still bound to the partner's previous install, refused by Harbor at no cost.</sub></p>
 
-<!-- LEAD: no live screenshot of the slip itself ("Now within 21 working days (was 14)") exists yet; this chapter uses the screenshot of history fingerprints crossing. The film captures will add one. -->
-
 <a href=".github/readme/diagrams/07-witness-log.svg"><img src=".github/readme/diagrams/07-witness-log.svg" alt="A Poseidon Merkle tree of work-event leaves under a signed head, with cards on pinning, RFC 3161 anchoring and what the log cannot show." width="900"></a>
 
 <p align="center"><sub>Diagram 7. The witness log: an append-only Merkle tree of work events, with signed heads that partners pin.</sub></p>
@@ -548,6 +546,8 @@ The leaves form a **Merkle tree** hashed with **Poseidon**, a hash function that
 
 In the guided demo on 2026-12-18, after a blocking "Database migration" task was added and the daily check was started from its demo button, the date read "Now within 21 working days (was 14)".
 
+Between the two real sites on 2026-12-20, a "Database migration" task in Northwind's Jira blocked part of the plan for SUPP-3. Northwind's daily check found the date stale. Northwind pressed Prepare and send, and its page read "Sent: within 21 working days." Harbor's line changed from "SUPP-3: Within 14 working days" to "SUPP-3: Within 21 working days — verified".
+
 **More that the log makes possible.**
 
 - **Track record.** For each verified date, Harbor's site compares the date with its own linked ticket: resolved within the date, after it, overdue, still open, or unscored. It is a record of dates against Harbor's own tickets, not a measure of Northwind's honesty.
@@ -558,7 +558,7 @@ In the guided demo on 2026-12-18, after a blocking "Database migration" task was
 | Feature | Status |
 | --- | --- |
 | Witness log: an append-only Poseidon Merkle log of work events, signed heads, inclusion and consistency proofs | Seen live 2026-12-18, inside the verified-date run; heads exchanged at pairing seen 2026-12-19 |
-| Slip on the daily check: when the plan moves, the date is proved again | Seen live 2026-12-18, in the guided demo, with the check started from its demo button |
+| Slip on the daily check: when the plan moves, the date is proved again | Seen live 2026-12-18, in the guided demo, with the check started from its demo button; between the two real sites 2026-12-20 (SUPP-3, 14 to 21 working days) |
 | Track record of past dates against the customer's own tickets | Seen live 2026-12-17 ("Still open") |
 | Single-event disclosure: send one history event, checked in the browser | Seen live 2026-12-18 (one event, `veil-dev` to `veil-partner`, 3 bits) |
 
@@ -582,13 +582,18 @@ The rows come in a few kinds: a question received or sent, an answer sent or rec
 
 **What an auditor can conclude.** What was asked, what was answered, what it cost, what was refused, and that the record was not edited after it was signed. Not that an answer is correct, and not that the recorded tasks were true. An older, unsigned file shows only that its entries chain together.
 
-**Known gaps, seen on 2026-12-19.** On the data owner's side, the drawer shows the question and its answer when a ticket key is set in the filter. With no ticket key, and on the asker's side, it says "The question text for this row is not in the transcript for this ticket." The transcript check worked in the page on 2026-12-18; that a downloaded file arrived on disk was not confirmed.
+**Closing the exchange.** When the ticket is done, the data owner presses **Close this exchange**. On SUPP-4 on 2026-12-20, Harbor's page read "Closed at 12 entries. Northwind (b1b729d5…) is sent a notice and records the same ending in its own history."
+
+**The open verifier page.** The Veil page offers the verifier as one HTML file to download. It checks a transcript in the browser and makes no network requests. On 2026-12-20, Harbor exported the SUPP-4 transcript as a file and opened it in the verifier page from disk. The page read "The transcript is whole and signed: 12 entries, 11 released and 1 refused." and "The exchange is closed", and every check passed.
+
+**Known gaps, seen on 2026-12-19.** On the data owner's side, the drawer shows the question and its answer when a ticket key is set in the filter. With no ticket key, and on the asker's side, it says "The question text for this row is not in the transcript for this ticket." The transcript check worked in the page on 2026-12-18.
 
 | Feature | Status |
 | --- | --- |
 | Inspector on the Veil page, and "What this proves — and what it does not" | Seen live 2026-12-18 and 2026-12-19 |
 | Asker-side rows "Question sent" and "Answer received" with their real cost | Seen live 2026-12-19 |
 | Signed, chained transcript export, with its check in the page | Seen live 2026-12-18 ("Verified: chain intact (10 entries)") |
+| Closing an exchange, and checking the exported file in the open verifier page opened from disk | Seen live 2026-12-20 (SUPP-4, 12 entries) |
 
 ### 11. What this proves, and what it does not
 
@@ -675,6 +680,12 @@ A claim like "an answer marked no cost cannot be affected by Secret values" is o
 ## What has been seen on a live site
 
 Only what was seen, with the date. Two real sites: `veil-dev` (Harbor, the customer, who owns the data) and `veil-partner` (Northwind, the vendor).
+
+**2026-12-20**
+
+- **The slip between the two real sites.** On SUPP-3, Northwind's daily check found the date stale after a blocking task was added. Prepare and send read "Sent: within 21 working days." Harbor's line became "SUPP-3: Within 21 working days — verified".
+- **Sign-off on SUPP-4.** Harbor's Inspector, narrowed to Northwind and SUPP-4, showed the meter at 1 of 16 used. The drawer for the 401 question showed the exact question, "Public", a range from 3 ranges, "No cost" and the answer "5 or more". Close this exchange read "Closed at 12 entries."
+- **The open verifier page from disk.** The exported SUPP-4 transcript read "The transcript is whole and signed: 12 entries, 11 released and 1 refused." and "The exchange is closed", and every check passed.
 
 **2026-12-19 (later the same day, IST)**
 

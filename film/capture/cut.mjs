@@ -36,7 +36,9 @@ for (const take of takes) {
     const pg = a.at[page] !== undefined ? page : Object.keys(a.at)[0];
     const src = path.join(root, take, `${pg}.webm`);
     if (!fs.existsSync(src)) continue;
-    const t0 = Math.max(0, a.at[pg] - PAD), t1 = b.at[pg] + PAD;
+    // `from` / `to` (keyed by slot id, seconds of the webm) override the marks when the mark clock and the recording drift
+    // apart (take 3 on 2026-12-20: the limits page stayed up after S16's end mark, and S15's end mark is past the recording).
+    const t0 = edits[slot]?.from ?? Math.max(0, a.at[pg] - PAD), t1 = edits[slot]?.to ?? b.at[pg] + PAD;
     // `cuts` are source seconds of one webm; `clipCuts` are seconds from the clip's start, so a split shot drops the same
     // instant from both windows (their recordings start a fraction of a second apart).
     const drop = [...(edits[m]?.cuts ?? []), ...(edits[m]?.clipCuts ?? []).map(([x, y]) => [t0 + x, t0 + y])].sort((p, q) => p[0] - q[0]);

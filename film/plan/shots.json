@@ -175,12 +175,12 @@
    "url": "devPortalRequest, and the consent page the MCP client opens",
    "seconds": 17,
    "script": "capture/take-mcp.mjs --state <file> (the agent is capture/mcp/mcp-client.mjs with MCP_SCOPE=ALL; its calls are capture/mcp/calls.json)",
-   "title": "An outside AI agent signs in to Northwind's site through Atlassian's MCP endpoint, checks two questions, sends the free one, and reads the typed answer",
+   "title": "A scripted MCP client (no model) signs in to Northwind's site through Atlassian's MCP endpoint, lists the four tools and sends one question naming no partner; the reply names Harbor Bank and says what left the site, and Harbor's gate releases it",
    "steps": [
     "Harbor's portal request (SUPP-4) reads the trace file again; nothing is filmed until the agent signs in",
     "S18K: the consent page, Veil-partner chosen as the site, then Accept; the crop keeps the right-hand panel (name, callback, site, permissions), not the illustration",
     "The client lists the four tools, checks the email question (refused: Sealed field) and the server-error count (released, 0 bits), sends the count once to SUPP-4, then polls list-answers",
-    "S18: Harbor's portal while the question arrives and this browser answers it; the MT card shows the client's own transcript rows (capture/mcp/transcript.json, no tokens)"
+    "The MT card shows take 6 (2026-12-19, 18:29 to 18:47 UTC, production 2.7.0): rows from capture/mcp/transcript-take6.json (no tokens) and Harbor's development log line gate.decided release at 18:47:10 UTC. The consent page S18K is from take 5 (11:13 UTC), and its lower third says so"
    ],
    "mustShow": [
     "Veil-partner as the site on the consent page",
@@ -358,10 +358,10 @@
    "script": "capture/take-signoff.mjs",
    "title": "The Inspector at Harbor: what has crossed",
    "steps": [
-    "Veil page, Inspector tab; partner Northwind, which veil-dev lists as b1b729d5…",
+    "Veil page, Inspector tab; pick Northwind (the picker opens on the first partner in its list) and type the support ticket SUPP-4 in the ticket box (export and close need one ticket)",
     "Hold on the timeline 3 s; scroll once slowly",
-    "Mark S14D start; open the row of the 401 answer: the drawer shows the probe text, 'uses: status — Public', cost, answer; hold 4 s; mark S14D end; close",
-    "Click 'Close this exchange' [tx.insp.close]; hold on 'Closed at {n} entries. …' [tx.insp.close.done]"
+    "Mark S14D start; open the Details of the 401 question (row 22 in take 3; the table shows row kinds, not question text): the drawer shows the probe text, the label Public, the form, the cost and the answer; scroll once; mark S14D end; close",
+    "Click Show, then 'Close this exchange' [tx.insp.close]; hold on 'Closed at {n} entries. …' [tx.insp.close.done]"
    ],
    "mustShow": [
     "What has crossed [tx.insp.title]",
@@ -428,7 +428,7 @@
    "script": "capture/take-signoff.mjs",
    "title": "What this proves — and what it does not",
    "steps": [
-    "Veil page, limits tab",
+    "Veil page, limits tab, filmed first in take 3 (leaving the Inspector clears its partner and ticket, and S15 must run straight on from it)",
     "Scroll once, slowly, through both columns"
    ],
    "mustShow": [

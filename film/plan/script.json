@@ -94,11 +94,6 @@
    "rate": "-7%"
   },
   {
-   "id": "N16",
-   "shot": "I4",
-   "text": "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file."
-  },
-  {
    "id": "N16M",
    "shot": "S18",
    "text": "Outside AI agents reach the same gate through Atlassian's MCP endpoint.",
@@ -107,13 +102,19 @@
   {
    "id": "N16T",
    "shot": "MT",
-   "text": "It checks two questions: the email one would be refused; the error count is free.",
+   "text": "It lists Veil's four tools, then sends one question, and names no partner.",
    "if": "S18"
   },
   {
    "id": "N16H",
    "shot": "MT",
-   "text": "Its first send names no partner, and is refused. The second names Harbor, and is answered.",
+   "text": "The reply names Harbor Bank, its only partner company, and previews the verdict: released, at no cost.",
+   "if": "S18"
+  },
+  {
+   "id": "N16W",
+   "shot": "MT",
+   "text": "It also says what left the site: one sealed, signed message. No file and no record. Harbor's gate releases it.",
    "if": "S18"
   },
   {
@@ -131,7 +132,7 @@
   {
    "id": "N17",
    "shot": "S09",
-   "text": "Cause found. Now, when is the fix? Harbor wants a date backed by Northwind's plan, without seeing its backlog."
+   "text": "Likely cause found. Now, when is the fix? Harbor wants a date backed by Northwind's plan, without seeing its backlog."
   },
   {
    "id": "N19",
@@ -151,7 +152,7 @@
   {
    "id": "N21G",
    "shot": "S19",
-   "text": "Harbor has since connected Teamwork Graph, so each new verified date is also written there.",
+   "text": "Harbor has since connected Teamwork Graph, and a later verified date was written there and accepted.",
    "if": "S19"
   },
   {
@@ -177,22 +178,22 @@
   {
    "id": "N25",
    "shot": "I6",
-   "text": "Every step rests on an append-only log of work events, with signed fingerprints. A partner who has received one can detect a later rewrite."
+   "text": "Every step rests on an append-only log of work events, and each date carries a signed fingerprint of it."
   },
   {
    "id": "N26",
    "shot": "S14",
-   "text": "The ticket closes. Daniel opens the Inspector to sign it off."
+   "text": "Daniel opens the Inspector to close the exchange and sign it off."
   },
   {
    "id": "N27",
    "shot": "S14",
-   "text": "Everything that crossed to or from Northwind is on one page. If it isn't listed, it didn't cross."
+   "text": "Everything that crossed with Northwind is listed, ticket by ticket. If it isn't listed, it didn't cross."
   },
   {
    "id": "N28",
    "shot": "S14",
-   "text": "Ranges. Yes or no. Fingerprints. Two dates. No file, no tasks.",
+   "text": "Ranges. Yes or no. Fingerprints. Verified dates. No file, no tasks.",
    "if": "S13"
   },
   {
@@ -204,7 +205,7 @@
   {
    "id": "N29",
    "shot": "S15",
-   "text": "He forwards the signed transcript to his auditor, unedited, and one offline page checks that it is whole, signed and closed.",
+   "text": "He exports the signed transcript for his auditor, unedited, and one offline page checks that it is whole, signed and closed.",
    "if": "S15"
   },
   {
@@ -227,7 +228,7 @@
   {
    "id": "N31B",
    "shot": "impact",
-   "text": "And as support moves to AI agents, the agent you watched found the cause without ever being handed the data.",
+   "text": "And as support moves to AI agents, the agent you watched found the likely cause without ever being handed the data.",
    "rate": "-7%"
   },
   {

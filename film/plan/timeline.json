@@ -206,14 +206,6 @@
    "music": "main"
   },
   {
-   "id": "I4",
-   "kind": "insert",
-   "comp": "Model",
-   "pre": 0.2,
-   "post": 0.5,
-   "music": "main"
-  },
-  {
    "id": "S18",
    "kind": "live",
    "slot": "S18K",
@@ -224,7 +216,7 @@
    "label": {
     "site": "veil-partner.atlassian.net",
     "who": "Northwind · a scripted MCP client, standing in for an AI agent",
-    "where": "Atlassian's MCP endpoint · the client asks to sign in"
+    "where": "Atlassian's MCP endpoint · the client asks to sign in · this page is from the 11:13 UTC run"
    }
   },
   {
@@ -233,44 +225,44 @@
    "comp": "Card",
    "if": "S18",
    "pre": 0.2,
-   "post": 0.3,
+   "post": 1.2,
    "music": "main",
    "card": {
-    "kicker": "MCP · a scripted client, no model · 2026-12-19, 11:09 and 11:14 UTC",
-    "title": "Checked, sent, answered",
+    "kicker": "MCP · a scripted client, no model · 2026-12-19, 18:29 to 18:47 UTC",
+    "title": "Sent to Harbor Bank",
     "rows": [
      {
-      "k": "check-probe",
-      "v": "the email question: would be refused, it depends on a Sealed field",
-      "w": "email"
+      "k": "sign-in",
+      "v": "consent on veil-partner, 18:29 to 18:46 UTC (shortened here)",
+      "w": "lists"
      },
      {
-      "k": "check-probe",
-      "v": "the count of server errors: released, Public, 0 bits",
-      "w": "free"
-     },
-     {
-      "k": "send-probe",
-      "v": "no partner named: refused, “name one partner” (the site lists two ids)",
-      "w": "partner"
+      "k": "tools/list",
+      "v": "four: veil-mcp-check-probe, -send-probe, -list-answers, -verified-dates",
+      "w": "four"
      },
      {
       "k": "send-probe",
-      "v": "partner Harbor, request SUPP-4: sent",
-      "w": "second"
+      "v": "SUPP-4 · status >= 500, count() in buckets [0, 1, 5] · no partner named",
+      "w": "question"
      },
      {
-      "k": "list-answers",
-      "v": "the typed answer 0, at 0 bits, from Harbor's browser",
+      "k": "reply",
+      "v": "to: Harbor Bank · chosen: only-partner · preview: release, 0 bits, public",
       "w": "Harbor"
+     },
+     {
+      "k": "gate.decided",
+      "v": "release · Harbor's development log, 18:47:10 UTC",
+      "w": "gate"
      }
     ],
     "code": {
-     "text": "{\"ok\":false,\"error\":\"mcp: name one partner: b1b729d5…, facadb16…\"}",
-     "caption": "capture/mcp/transcript-take4.json · send-probe, 11:09:01 UTC · ids shortened",
-     "w": "partner"
+     "text": "What left this site: one message, sealed for the partner and signed,\nwith the question, its schema, the ticket key and an id. No file and no record.",
+     "caption": "capture/mcp/transcript-take6.json · the send-probe reply, 18:47:09 UTC, field \"crossed\"",
+     "w": "left"
     },
-    "note": "From the client's transcripts · no tokens recorded"
+    "note": "From the client's transcript and Harbor's log · no tokens recorded"
    }
   },
   {
@@ -408,7 +400,7 @@
     "where": "Connected apps › Veil › Connections"
    },
    "chips": [
-    "App log, 10:21 UTC: graph.published for a later date (SUPP-5) · object not opened"
+    "App log, 2026-12-19 10:21 UTC: graph.published (SUPP-5 date) · object not opened"
    ]
   },
   {
@@ -447,15 +439,15 @@
     {
      "site": "veil-dev.atlassian.net",
      "who": "Harbor Bank",
-     "where": "the new step arrives"
+     "where": "the new step arrives · panel times are IST"
     }
    ],
    "chips": [
     "Next day, after the daily check",
-    "Jira typing trimmed",
-    "Proving sped up"
+    "Waits cut"
    ],
-   "pair": "D1"
+   "pair": "D1",
+   "min": 10.8
   },
   {
    "id": "D1",
@@ -527,7 +519,10 @@
     "site": "veil-dev.atlassian.net",
     "who": "Harbor Bank · security lead",
     "where": "Veil · Inspector · what has crossed"
-   }
+   },
+   "chips": [
+    "Row 35 · transcript entry 11: the MCP client's question, 18:47:10 UTC"
+   ]
   },
   {
    "id": "S15",
@@ -538,9 +533,9 @@
    "post": 1,
    "music": "resolve",
    "label": {
-    "site": "veil-dev.atlassian.net",
+    "site": "veil-verifier.html · opened from disk",
     "who": "Harbor Bank",
-    "where": "signed transcript, checked in the one-file verifier"
+    "where": "the signed transcript, checked offline"
    },
    "chips": [
     "Signed with Harbor's own key",

@@ -2,10 +2,10 @@
 // line, labels as words with a colour, mono for anything that is real code or a real string. Every number comes from
 // plan/facts.json; every claim stays inside design-doc §9.5, §9.6, §11.4, §12.5 (see plan/judging.md, honesty gate).
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { C, EASE, F } from "../theme";
 import { Boundary, Chips, inOut, Mono, Pill, prog, Sans, Serif, Sfx } from "../kit";
-import { FACT, fill, FLAGS, linesOf, wordAt, type Shot } from "../plan";
+import { FACT, fill, linesOf, wordAt, type Shot } from "../plan";
 
 type P = { shot: Shot };
 const dur = (s: Shot) => s.to - s.from;
@@ -142,49 +142,6 @@ export const Ledger: React.FC<P> = ({ shot }) => {
   );
 };
 
-// I4 — "And any language model helping the agent receives only the ticket, the question list and typed answers. Never the file."
-export const Model: React.FC<P> = ({ shot }) => {
-  const f = useCurrentFrame();
-  const d = dur(shot);
-  const items = [
-    { t: "ticket text", at: wordAt(shot, "ticket", 30) },
-    { t: "question list", at: wordAt(shot, "list", 44) },
-    { t: "typed answers", at: wordAt(shot, "answers", 58) },
-  ];
-  const never = wordAt(shot, "never", Math.round(d * 0.8));
-  const bounce = prog(f, never - 10, 14, EASE.inOut);
-  return (
-    <AbsoluteFill style={{ opacity: inOut(f, 0, d, 8) }}>
-      <Boundary draw={prog(f, 0, 14, EASE.inOut)} top={210} bottom={800} />
-      <div style={{ position: "absolute", left: 300, top: 420, width: 420, border: `1px solid ${C.rule}`, background: C.ink2, borderRadius: 6, padding: 24 }}>
-        <Mono size={16}>trace.har · Harbor's browser</Mono>
-        {[0, 1, 2].map((i) => <div key={i} style={{ marginTop: 16, height: 6, width: 330 - i * 50, background: C.rule, borderRadius: 3 }} />)}
-      </div>
-      <div style={{ position: "absolute", left: interpolate(bounce, [0, 0.5, 1], [740, 900, 760]), top: 450, opacity: prog(f, never - 12, 6) * (1 - prog(f, never + 26, 10)) }}>
-        <Pill kind="refused" text="file content · never" size={18} />
-      </div>
-      <div style={{ position: "absolute", left: 1240, top: 300, width: 520, height: 420, border: `1px solid ${C.rule}`, borderRadius: 6, padding: 26 }}>
-        <Mono size={16}>Language model · optional</Mono>
-        <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 20 }}>
-          {items.map((it) => (
-            <div key={it.t} style={{ opacity: prog(f, it.at - 3, 10), transform: `translateX(${interpolate(prog(f, it.at - 3, 14), [0, 1], [-60, 0])}px)` }}>
-              <span style={{ fontFamily: F.mono, fontSize: 24, color: C.crossed, border: `1.5px solid ${C.crossed}`, padding: "8px 14px", borderRadius: 3 }}>{it.t}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div style={{ position: "absolute", left: 1240, top: 750, width: 560 }}>
-        <span style={{ ...code(22, C.mute), opacity: prog(f, 20, 12) }}>{"type GatedHistory = readonly GatedAnswer[]"}</span>
-      </div>
-      <div style={{ position: "absolute", left: 200, top: 860, width: 1520 }}>
-        <Fine o={prog(f, never + 6, 12)}>{FLAGS.S18
-          ? "In this film no model answered a step. Through MCP, Veil's tools return verdicts and typed answers, never file content."
-          : "When an outside model is used, ticket text and answers are sent to it. In this film no model answered a step."}</Fine>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 const STEP_WORD: Record<number, string> = { 3: "three", 5: "five", 7: "seven", 10: "ten", 14: "fourteen", 21: "twenty-one", 28: "twenty-eight" };
 
 // I5 — "Harbor's site verifies it, and learns a step on a fixed ladder, fourteen working days, and a signed fingerprint of
@@ -234,17 +191,17 @@ export const Proof: React.FC<P> = ({ shot }) => {
   );
 };
 
-// I6 — "Every step rests on an append-only log of work events, with signed fingerprints. A partner who has received one
-// can detect a later rewrite of that history."
+// I6 — "Every step rests on an append-only log of work events, and each date carries a signed fingerprint of it."
 const EVENTS = ["NWF-2 created", "estimate 3d", "blocks NWF-9", "NWF-5 done", "estimate 2d", "blocks NWF-2", "NWF-7 created", "plan for NWF-9"];
 export const Log: React.FC<P> = ({ shot }) => {
   const f = useCurrentFrame();
   const d = dur(shot);
   const stepW = wordAt(shot, "step", 12);
   const signed = wordAt(shot, "signed", Math.round(d * 0.4));
-  const partner = wordAt(shot, "partner", Math.round(d * 0.55));
-  const change = wordAt(shot, "rewrite", Math.round(d * 0.8));
-  const bad = prog(f, change - 4, 8) > 0.5;
+  const partner = wordAt(shot, "date", Math.round(d * 0.55));
+  const change = Math.round(d * 0.75);
+  // The film shows only what was seen live: no rewrite is staged here (owner rule, 2026-12-20).
+  const bad = false;
   const planLit = prog(f, stepW, 10) > 0.5;
   const leafW = 140, gapX = 12, x0 = 200, yLeaf = 600, rowH = 100, nodeH = 46;
   // Centre x of node i on level l (0 = leaves, 3 = root); the changed leaf is index 3, so its path is 3 -> 1 -> 0 -> root.
@@ -272,25 +229,18 @@ export const Log: React.FC<P> = ({ shot }) => {
   }
   return (
     <AbsoluteFill style={{ opacity: inOut(f, 0, d, 8) }}>
-      <div style={{ position: "absolute", left: 200, top: 150 }}><Mono size={18}>Northwind's witness log · append-only · Poseidon Merkle tree</Mono></div>
+      <div style={{ position: "absolute", left: 200, top: 150 }}><Mono size={18}>Northwind's witness log · diagram · append-only · Poseidon Merkle tree</Mono></div>
       <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>{edges}</svg>
       {nodes}
       <div style={{ position: "absolute", left: 1440, top: 290, width: 380, opacity: prog(f, signed - 3, 10) }}>
         <div style={{ border: `1.5px solid ${C.crossed}`, borderRadius: 4, padding: "16px 20px" }}>
-          <span style={code(20, C.crossed)}>head · size 8 · root</span>
+          <span style={code(20, C.crossed)}>head · size n · root</span>
           <div style={{ marginTop: 8 }}><Sans size={24}>signed with Northwind's Ed25519 key</Sans></div>
         </div>
-        <div style={{ marginTop: 16, opacity: prog(f, partner - 3, 10) }}><Sans size={24} color={C.mute}>pinned by Harbor when it arrived</Sans></div>
-        <div style={{ marginTop: 16, opacity: bad ? 1 : 0 }}><Pill kind="refused" text="later rewrite: detected" size={18} /></div>
+        <div style={{ marginTop: 16, opacity: prog(f, partner - 3, 10) }}><Sans size={24} color={C.mute}>received by Harbor with each date</Sans></div>
       </div>
-      {FLAGS.ANCHOR && (
-        <div style={{ position: "absolute", left: 200, top: 820, width: 1520, opacity: prog(f, signed + 30, 10), display: "flex", gap: 18, alignItems: "baseline" }}>
-          <Mono size={17} color={C.mute}>Public timestamp · RFC 3161 · FreeTSA</Mono>
-          <Sans size={24} color={C.mute}>this fingerprint existed by then, by the clock of the time-stamp service</Sans>
-        </div>
-      )}
       <div style={{ position: "absolute", left: 200, top: 700, width: 1520 }}>
-        <Fine o={prog(f, change + 8, 14)}>History shows records were not changed afterwards. It cannot show they were accurate. Each partner checks only against the fingerprints it received.</Fine>
+        <Fine o={prog(f, change + 8, 14)}>A fingerprint cannot show the records were accurate.</Fine>
       </div>
     </AbsoluteFill>
   );
